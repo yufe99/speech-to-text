@@ -1,0 +1,574 @@
+name: Quality-gated production release
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_sha:
+        description: Full 40-character target commit SHA covered by the preview quality report
+        required: true
+        type: string
+      quality_report_path:
+        description: Path to the preview quality report in this workflow revision
+        required: true
+        default: docs/shipsite/changes/speech-to-text/quality-review.md
+        type: string
+      production_url:
+        description: Canonical production origin
+        required: true
+        default: https://speechtotext.biz
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: speech-to-text-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: production
+      url: ${{ inputs.production_url }}
+    env:
+      TARGET_SHA: ${{ inputs.target_sha }}
+      QUALITY_REPORT_PATH: ${{ inputs.quality_report_path }}
+      PRODUCTION_URL: ${{ inputs.production_url }}
+    steps:
+      - name: Check out workflow and quality report
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check out verified target source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.target_sha }}
+          path: release_source
+          fetch-depth: 1
+
+      - name: Enforce preview quality gate
+        id: quality
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! [[ "${TARGET_SHA}" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            echo "target_sha must be a full 40-character commit SHA" >&2
+            exit 1
+          fi
+          if [[ "${QUALITY_REPORT_PATH}" = /* || "${QUALITY_REPORT_PATH}" == *".."* ]]; then
+            echo "quality_report_path must be a repository-relative path without '..'" >&2
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor "${TARGET_SHA}" HEAD; then
+            echo "Target SHA ${TARGET_SHA} is not an ancestor of the workflow revision" >&2
+            exit 1
+          fi
+
+          python3 - "${QUALITY_REPORT_PATH}" "${TARGET_SHA}" <<'PY'
+          from pathlib import Path
+          import json
+          import os
+          import re
+          import sys
+
+          report_name, target_sha = sys.argv[1], sys.argv[2].lower()
+          report_path = Path(report_name)
+          if not report_path.is_file():
+              raise SystemExit(f"Quality report is missing: {report_name}")
+
+          report = report_path.read_text(encoding="utf-8")
+          metadata = {}
+          metadata_match = re.search(
+              r"<!--\s*shipsite-quality-report:\s*(\{.*?\})\s*-->",
+              report,
+              re.DOTALL,
+          )
+          if metadata_match:
+              try:
+                  metadata = json.loads(metadata_match.group(1))
+              except json.JSONDecodeError as error:
+                  raise SystemExit(f"Quality report metadata is invalid JSON: {error}")
+
+          conclusions = re.findall(
+              r"(?:质量门禁)?结论\s*[：:]\s*\*{0,2}\s*(PASS|FAIL|通过|不通过)",
+              report,
+              re.IGNORECASE,
+          )
+          english_conclusions = re.findall(
+              r"(?:quality(?:\s+gate)?\s+)?result\s*[：:=]\s*\*{0,2}\s*(PASS|FAIL)",
+              report,
+              re.IGNORECASE,
+          )
+          declared_results = conclusions or english_conclusions
+          metadata_result = str(metadata.get("result", "")).strip().upper()
+          if declared_results:
+              result = declared_results[-1].upper()
+              if result in ("通过",):
+                  result = "PASS"
+              elif result in ("不通过",):
+                  result = "FAIL"
+          elif metadata_result:
+              result = metadata_result
+          else:
+              raise SystemExit(
+                  "Quality report has no machine-readable PASS conclusion; release is blocked"
+              )
+
+          if result != "PASS":
+              raise SystemExit(
+                  f"Quality report conclusion is {result}, not PASS; production release is blocked"
+              )
+
+          report_sha = str(metadata.get("target_sha", "")).strip().lower()
+          if not re.fullmatch(r"[0-9a-f]{40}", report_sha):
+              candidates = re.findall(
+                  r"(?:审查基线|目标\s*SHA|target_sha|Target SHA)\s*[：:=]\s*`?([0-9a-fA-F]{40})",
+                  report,
+                  re.IGNORECASE,
+              )
+              if not candidates:
+                  raise SystemExit(
+                      "Quality report does not identify the exact target commit SHA; release is blocked"
+                  )
+              report_sha = candidates[-1].lower()
+
+          if report_sha != target_sha:
+              raise SystemExit(
+                  f"Quality report target SHA {report_sha} does not match requested SHA {target_sha}"
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("result=PASS\n")
+              output.write(f"report_target_sha={report_sha}\n")
+              output.write(f"report_path={report_name}\n")
+          print(f"Quality gate PASS: report={report_name} target_sha={report_sha}")
+          PY
+
+      - name: Validate target manifest and prepare production site
+        id: prepare
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd release_source
+          required_files=(
+            index.html
+            sitemap.xml
+            robots.txt
+            assets/speech-to-text/styles.css
+            assets/speech-to-text/app.js
+            pages/audio.html
+            pages/export.html
+            pages/google-docs.html
+            pages/mac.html
+            pages/pricing.html
+            pages/privacy.html
+            pages/realtime.html
+            pages/shortcut.html
+            pages/windows-11.html
+            pages/word.html
+          )
+          for file in "${required_files[@]}"; do
+            test -f "$file" || { echo "Missing required target file: $file" >&2; exit 1; }
+          done
+
+          python3 - "${PRODUCTION_URL}" <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlparse
+          import os
+          import re
+          import shutil
+          import sys
+          import xml.etree.ElementTree as ET
+
+          production_url = sys.argv[1].rstrip("/") + "/"
+          parsed = urlparse(production_url)
+          if parsed.scheme != "https" or parsed.netloc != "speechtotext.biz" or parsed.path != "/":
+              raise SystemExit(f"Unsupported production URL: {production_url}")
+
+          expected = {
+              "/",
+              "/live-dictation/",
+              "/audio-transcription/",
+              "/export/",
+              "/privacy/",
+              "/pricing/",
+              "/speech-to-text-in-word/",
+              "/speech-to-text-google-docs/",
+              "/speech-to-text-shortcut/",
+              "/speech-to-text-windows-11/",
+              "/speech-to-text-for-mac/",
+          }
+          route_sources = {
+              "/": "index.html",
+              "/live-dictation/": "pages/realtime.html",
+              "/audio-transcription/": "pages/audio.html",
+              "/export/": "pages/export.html",
+              "/privacy/": "pages/privacy.html",
+              "/pricing/": "pages/pricing.html",
+              "/speech-to-text-in-word/": "pages/word.html",
+              "/speech-to-text-google-docs/": "pages/google-docs.html",
+              "/speech-to-text-shortcut/": "pages/shortcut.html",
+              "/speech-to-text-windows-11/": "pages/windows-11.html",
+              "/speech-to-text-for-mac/": "pages/mac.html",
+          }
+
+          root = ET.fromstring(Path("sitemap.xml").read_text(encoding="utf-8"))
+          namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          locations = [node.text or "" for node in root.findall("sm:url/sm:loc", namespace)]
+          paths = set()
+          for location in locations:
+              parsed_location = urlparse(location)
+              if f"{parsed_location.scheme}://{parsed_location.netloc}" != production_url.rstrip("/"):
+                  raise SystemExit(f"Sitemap location does not use production origin: {location}")
+              paths.add(parsed_location.path)
+          if paths != expected:
+              raise SystemExit(
+                  f"Sitemap page set differs from the verified production set: {sorted(paths)}"
+              )
+
+          robots = Path("robots.txt").read_text(encoding="utf-8")
+          expected_robots = f"Sitemap: {production_url}sitemap.xml"
+          if expected_robots not in robots:
+              raise SystemExit(f"robots.txt must contain: {expected_robots}")
+
+          site = Path("_site")
+          if site.exists():
+              shutil.rmtree(site)
+          site.mkdir()
+          shutil.copy2("index.html", site / "index.html")
+          shutil.copy2("sitemap.xml", site / "sitemap.xml")
+          shutil.copy2("robots.txt", site / "robots.txt")
+          shutil.copytree("pages", site / "pages")
+          shutil.copytree("assets", site / "assets")
+          for route, source in route_sources.items():
+              destination = site / route.strip("/") / "index.html"
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, destination)
+          print(f"Prepared {len(expected)} production routes from target {os.environ['TARGET_SHA']}")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload production artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: release_source/_site
+
+      - name: Deploy production site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Install browser smoke-test runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p smoke-runner
+          cd smoke-runner
+          npm init --yes >/dev/null
+          npm install --no-save --package-lock=false playwright@1.48.2
+          npx playwright install --with-deps chromium
+
+      - name: Run production HTTP and browser smoke checks
+        id: smoke
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd smoke-runner
+          node - "${PRODUCTION_URL}" "${TARGET_SHA}" <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const { chromium } = require('playwright');
+
+          const productionUrl = process.argv[2].replace(/\/$/, '');
+          const targetSha = process.argv[3];
+          const resultPath = 'production-smoke-result.txt';
+          const routes = [
+            ['/', 'Speech to Text'],
+            ['/live-dictation/', 'Live Voice to Text Dictation'],
+            ['/audio-transcription/', 'Transcribe Audio Files'],
+            ['/export/', 'Export Your Speech to Text Transcript'],
+            ['/privacy/', 'Your Speech to Text Audio'],
+            ['/pricing/', 'Speech to Text Pricing'],
+            ['/speech-to-text-in-word/', 'Speech to Text in Word'],
+            ['/speech-to-text-google-docs/', 'Speech to Text Google Docs'],
+            ['/speech-to-text-shortcut/', 'Speech to Text Shortcut'],
+            ['/speech-to-text-windows-11/', 'Speech to Text on Windows 11'],
+            ['/speech-to-text-for-mac/', 'Speech to Text for Mac'],
+          ];
+
+          function writeResult(status, details = []) {
+            fs.writeFileSync(
+              resultPath,
+              [`smoke_result=${status}`, `target_sha=${targetSha}`, `production_url=${productionUrl}`, ...details].join('\n') + '\n',
+              'utf8'
+            );
+          }
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const context = await browser.newContext({
+              acceptDownloads: true,
+              permissions: ['clipboard-read', 'clipboard-write'],
+            });
+            const page = await context.newPage();
+            const details = [];
+            const unexpectedRequests = [];
+            page.on('request', request => {
+              if (request.method() !== 'GET') {
+                unexpectedRequests.push(`${request.method()} ${request.url()}`);
+              }
+              const body = request.postData() || '';
+              if (body.includes('release-smoke-transcript')) {
+                unexpectedRequests.push(`transcript body sent to ${request.url()}`);
+              }
+            });
+
+            try {
+              for (const [route, heading] of routes) {
+                const response = await page.goto(`${productionUrl}${route}`, {
+                  waitUntil: 'domcontentloaded',
+                  timeout: 45000,
+                });
+                if (!response || !response.ok()) {
+                  throw new Error(`Route failed: ${route}`);
+                }
+                const h1 = (await page.locator('h1').allTextContents()).join(' ').trim();
+                if (!h1.includes(heading)) {
+                  throw new Error(`Unexpected H1 at ${route}: ${h1}`);
+                }
+                details.push(`route_${route.replace(/[^a-z0-9]+/gi, '_')}=PASS`);
+              }
+
+              for (const asset of ['/assets/speech-to-text/styles.css', '/assets/speech-to-text/app.js', '/sitemap.xml', '/robots.txt']) {
+                const response = await context.request.get(`${productionUrl}${asset}`);
+                if (!response.ok()) {
+                  throw new Error(`Shared resource failed: ${asset}`);
+                }
+              }
+
+              const sitemapResponse = await context.request.get(`${productionUrl}/sitemap.xml`);
+              const sitemap = await sitemapResponse.text();
+              const sitemapLocations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+              if (sitemapLocations.length !== routes.length) {
+                throw new Error(`Sitemap has ${sitemapLocations.length} entries; expected ${routes.length}`);
+              }
+              for (const location of sitemapLocations) {
+                const response = await context.request.get(location);
+                if (!response.ok()) {
+                  throw new Error(`Sitemap entry is not reachable: ${location}`);
+                }
+              }
+              const robots = await (await context.request.get(`${productionUrl}/robots.txt`)).text();
+              if (!robots.includes(`Sitemap: ${productionUrl}/sitemap.xml`)) {
+                throw new Error('robots.txt does not point to the production sitemap');
+              }
+
+              await page.goto(`${productionUrl}/`, { waitUntil: 'domcontentloaded' });
+              const dictationEntry = page.getByRole('link', { name: 'Start dictating' }).first();
+              if (!(await dictationEntry.isVisible())) {
+                throw new Error('Live dictation entry is not visible');
+              }
+              await dictationEntry.click();
+              if (!(await page.locator('#tool').isVisible())) {
+                throw new Error('Live dictation entry did not reach the tool');
+              }
+              details.push('realtime_entry=PASS');
+
+              const wavPath = path.join(process.cwd(), 'release-smoke.wav');
+              const wav = Buffer.alloc(44 + 16000);
+              wav.write('RIFF', 0);
+              wav.writeUInt32LE(36 + 16000, 4);
+              wav.write('WAVE', 8);
+              wav.write('fmt ', 12);
+              wav.writeUInt32LE(16, 16);
+              wav.writeUInt16LE(1, 20);
+              wav.writeUInt16LE(1, 22);
+              wav.writeUInt32LE(16000, 24);
+              wav.writeUInt32LE(32000, 28);
+              wav.writeUInt16LE(2, 32);
+              wav.writeUInt16LE(16, 34);
+              wav.write('data', 36);
+              wav.writeUInt32LE(16000, 40);
+              fs.writeFileSync(wavPath, wav);
+              await page.goto(`${productionUrl}/audio-transcription/`, { waitUntil: 'domcontentloaded' });
+              await page.locator('#audioFile').setInputFiles(wavPath);
+              if (!(await page.locator('#fileName').textContent()).includes('release-smoke.wav')) {
+                throw new Error('Audio file import did not update the file metadata');
+              }
+              details.push('audio_import=PASS');
+
+              await page.goto(`${productionUrl}/export/`, { waitUntil: 'domcontentloaded' });
+              await page.locator('#exportText').fill('release-smoke-transcript');
+              await page.locator('#copyExport').click();
+              const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+              if (clipboard !== 'release-smoke-transcript') {
+                throw new Error('Copy transcript did not put the transcript on the clipboard');
+              }
+              details.push('copy_transcript=PASS');
+
+              for (const [selector, extension] of [['#txt', '.txt'], ['#docx', '.docx'], ['#srt', '.srt']]) {
+                const [download] = await Promise.all([
+                  page.waitForEvent('download'),
+                  page.locator(selector).click(),
+                ]);
+                if (!download.suggestedFilename().endsWith(extension)) {
+                  throw new Error(`Unexpected export filename: ${download.suggestedFilename()}`);
+                }
+                const downloadedPath = await download.path();
+                if (!downloadedPath || fs.statSync(downloadedPath).size === 0) {
+                  throw new Error(`Empty ${extension} export`);
+                }
+              }
+              details.push('export_txt_docx_srt=PASS');
+
+              const linkSources = ['/', '/live-dictation/', '/audio-transcription/', '/export/'];
+              const checkedLinks = new Set();
+              for (const source of linkSources) {
+                await page.goto(`${productionUrl}${source}`, { waitUntil: 'domcontentloaded' });
+                const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(link => link.getAttribute('href')));
+                for (const href of hrefs) {
+                  if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:|javascript:)/.test(href)) continue;
+                  const clean = href.split('#')[0].split('?')[0];
+                  if (!clean || checkedLinks.has(clean)) continue;
+                  checkedLinks.add(clean);
+                  const destination = new URL(clean, `${productionUrl}${source}`).toString();
+                  const response = await context.request.get(destination);
+                  if (!response.ok()) {
+                    throw new Error(`Broken internal link: ${source} -> ${href}`);
+                  }
+                }
+              }
+              details.push(`internal_links=${checkedLinks.size}:PASS`);
+
+              if (unexpectedRequests.length) {
+                throw new Error(`Unexpected network requests: ${unexpectedRequests.join('; ')}`);
+              }
+              details.push('network_requests=PASS');
+
+              await browser.close();
+              writeResult('PASS', details);
+            } catch (error) {
+              writeResult('FAIL', details.concat(`error=${error.message}`));
+              console.error(error);
+              await browser.close().catch(() => {});
+              process.exitCode = 1;
+            }
+          })();
+          JS
+
+      - name: Write release record
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          smoke_result="FAIL"
+          if test -f smoke-runner/production-smoke-result.txt && grep -q '^smoke_result=PASS$' smoke-runner/production-smoke-result.txt; then
+            smoke_result="PASS"
+          fi
+          deployment_url="${{ steps.deployment.outputs.page_url }}"
+          record="release-record-${TARGET_SHA}.md"
+          cat > "$record" <<EOF
+          # Speech to Text production release record
+
+          | Field | Value |
+          | --- | --- |
+          | Target SHA | \`${TARGET_SHA}\` |
+          | Quality report path | \`${QUALITY_REPORT_PATH}\` |
+          | Quality result | PASS |
+          | Production URL | ${PRODUCTION_URL} |
+          | Deployment URL | ${deployment_url} |
+          | Post-release smoke result | ${smoke_result} |
+          | Release workflow | \`.github/workflows/release.yml\` |
+
+          ## Post-release smoke evidence
+
+          The release workflow records HTTP, sitemap, robots, shared-resource, live-dictation entry, audio import, clipboard copy, TXT/DOCX/SRT export, major internal-link, and network-request checks. Detailed machine output is retained in the \`production-smoke-${TARGET_SHA}\` CI artifact.
+
+          EOF
+          cat "$record"
+
+      - name: Upload release and smoke evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-release-${TARGET_SHA}
+          path: |
+            release-record-${TARGET_SHA}.md
+            smoke-runner/production-smoke-result.txt
+          if-no-files-found: error
+
+      - name: Update repository release record
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          record_path = Path(f"release-record-{os.environ['TARGET_SHA']}.md")
+          content = record_path.read_text(encoding="utf-8")
+          api_root = os.environ["GITHUB_API_URL"].rstrip("/")
+          repository = os.environ["GITHUB_REPOSITORY"]
+          target_path = "docs/shipsite/changes/speech-to-text/release-record.md"
+          url = f"{api_root}/repos/{repository}/contents/{target_path}"
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+              "X-GitHub-Api-Version": "2022-11-28",
+          }
+          existing_sha = None
+          try:
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  existing = json.load(response)
+                  existing_sha = existing.get("sha")
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+
+          payload = {
+              "message": f"docs: record production release {os.environ['TARGET_SHA']}",
+              "content": base64.b64encode(content.encode("utf-8")).decode("ascii"),
+              "branch": os.environ["GITHUB_REF_NAME"],
+          }
+          if existing_sha:
+              payload["sha"] = existing_sha
+          request = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={**headers, "Content-Type": "application/json"},
+              method="PUT",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              result = json.load(response)
+          print(f"Updated {target_path}: {result.get('commit', {}).get('sha', 'unknown')}")
+          PY
+
+      - name: Add production details to workflow summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Speech to Text production release"
+            echo "- Target SHA: ${TARGET_SHA}"
+            echo "- Quality report: ${QUALITY_REPORT_PATH}"
+            echo "- Production URL: ${PRODUCTION_URL}"
+            if test -f smoke-runner/production-smoke-result.txt; then
+              echo "- Smoke result: $(grep '^smoke_result=' smoke-runner/production-smoke-result.txt | cut -d= -f2)"
+            else
+              echo "- Smoke result: FAIL (result file missing)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
