@@ -1,0 +1,13 @@
+{
+  "name": "speech-to-text",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based speech to text and audio transcription site.",
+  "scripts": {
+    "build": "echo \"Static site; no build step required.\"",
+    "start": "python3 -m http.server 5173"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
