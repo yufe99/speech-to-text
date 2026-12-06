@@ -1,0 +1,282 @@
+name: Preview static site
+
+on:
+  push: {}
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: speech-to-text-preview
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.preview.outputs.url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Determine stable preview URL
+        id: preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          repository_name="${GITHUB_REPOSITORY#*/}"
+          preview_url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${repository_name,,}/"
+          echo "url=${preview_url}" >> "$GITHUB_OUTPUT"
+          echo "PREVIEW_URL=${preview_url}" >> "$GITHUB_ENV"
+          echo "Preview URL: ${preview_url}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Source SHA: ${GITHUB_SHA}" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Validate static site manifest and relative links
+        shell: bash
+        run: |
+          set -euo pipefail
+          required_files=(
+            index.html
+            sitemap.xml
+            robots.txt
+            assets/speech-to-text/styles.css
+            assets/speech-to-text/app.js
+            pages/audio.html
+            pages/export.html
+            pages/google-docs.html
+            pages/mac.html
+            pages/pricing.html
+            pages/privacy.html
+            pages/realtime.html
+            pages/shortcut.html
+            pages/windows-11.html
+            pages/word.html
+          )
+          for file in "${required_files[@]}"; do
+            test -f "$file" || { echo "Missing required file: $file" >&2; exit 1; }
+          done
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          html_files = [Path("index.html"), *sorted(Path("pages").glob("**/*.html"))]
+          attribute_pattern = re.compile(r"(?:href|src)=[\"']([^\"']+)[\"']", re.IGNORECASE)
+          failures = []
+
+          for html_file in html_files:
+              source = html_file.read_text(encoding="utf-8")
+              for target in attribute_pattern.findall(source):
+                  clean_target = target.split("#", 1)[0].split("?", 1)[0]
+                  if not clean_target or clean_target.startswith(("http://", "https://", "mailto:", "tel:", "javascript:", "data:")):
+                      continue
+                  resolved = (html_file.parent / clean_target).resolve()
+                  repository_root = Path.cwd().resolve()
+                  try:
+                      resolved.relative_to(repository_root)
+                  except ValueError:
+                      failures.append(f"{html_file}: link leaves the repository: {target}")
+                      continue
+                  if resolved.is_dir():
+                      resolved = resolved / "index.html"
+                  if not resolved.exists():
+                      failures.append(f"{html_file}: missing local target: {target}")
+
+          if failures:
+              print("\n".join(failures), file=sys.stderr)
+              raise SystemExit(1)
+          print(f"Validated {len(html_files)} HTML files and their local links.")
+          PY
+
+      - name: Prepare preview site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp index.html sitemap.xml robots.txt _site/
+          cp -R pages assets _site/
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          import os
+          import re
+
+          site = Path("_site")
+          base_url = os.environ["PREVIEW_URL"].rstrip("/") + "/"
+          route_map = {
+              "https://speechtotext.biz/": base_url,
+              "https://speechtotext.biz/live-dictation/": base_url + "pages/realtime.html",
+              "https://speechtotext.biz/audio-transcription/": base_url + "pages/audio.html",
+              "https://speechtotext.biz/export/": base_url + "pages/export.html",
+              "https://speechtotext.biz/privacy/": base_url + "pages/privacy.html",
+              "https://speechtotext.biz/pricing/": base_url + "pages/pricing.html",
+              "https://speechtotext.biz/speech-to-text-in-word/": base_url + "pages/word.html",
+              "https://speechtotext.biz/speech-to-text-google-docs/": base_url + "pages/google-docs.html",
+              "https://speechtotext.biz/speech-to-text-shortcut/": base_url + "pages/shortcut.html",
+              "https://speechtotext.biz/speech-to-text-windows-11/": base_url + "pages/windows-11.html",
+              "https://speechtotext.biz/speech-to-text-for-mac/": base_url + "pages/mac.html",
+          }
+
+          sitemap_path = site / "sitemap.xml"
+          sitemap = sitemap_path.read_text(encoding="utf-8")
+
+          def replace_location(match):
+              original = match.group(1)
+              replacement = route_map.get(original)
+              if replacement is None:
+                  raise SystemExit(f"No preview route configured for sitemap URL: {original}")
+              return f"<loc>{replacement}</loc>"
+
+          sitemap = re.sub(r"<loc>(.*?)</loc>", replace_location, sitemap)
+          sitemap_path.write_text(sitemap, encoding="utf-8")
+
+          robots_path = site / "robots.txt"
+          robots = re.sub(
+              r"(?m)^Sitemap:\s*\S+\s*$",
+              f"Sitemap: {base_url}sitemap.xml",
+              robots_path.read_text(encoding="utf-8"),
+          )
+          robots_path.write_text(robots, encoding="utf-8")
+
+          deployment_record = {
+              "previewUrl": base_url,
+              "sourceSha": os.environ["GITHUB_SHA"],
+              "verification": "recorded in the workflow verification artifact",
+          }
+          (site / "preview-deployment.json").write_text(
+              json.dumps(deployment_record, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload preview artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify deployed preview and key resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          record="preview-verification-${GITHUB_SHA}.txt"
+          failed=0
+          : > "$record"
+          {
+            echo "preview_url=${PREVIEW_URL}"
+            echo "source_sha=${GITHUB_SHA}"
+            echo "deployment_url=${{ steps.deployment.outputs.page_url }}"
+          } >> "$record"
+
+          check_resource() {
+            label="$1"
+            path="$2"
+            temporary_file="$(mktemp)"
+            if curl --fail --silent --show-error --location \
+              --retry 5 --retry-delay 2 --retry-all-errors \
+              --connect-timeout 15 --max-time 45 \
+              --output "$temporary_file" "${PREVIEW_URL}${path}" && test -s "$temporary_file"; then
+              echo "${label}=PASS path=${path}" | tee -a "$record"
+            else
+              echo "${label}=FAIL path=${path}" | tee -a "$record"
+              failed=1
+            fi
+            rm -f "$temporary_file"
+          }
+
+          check_resource "home" "index.html"
+          check_resource "core_realtime" "pages/realtime.html"
+          check_resource "core_audio" "pages/audio.html"
+          check_resource "core_export" "pages/export.html"
+          check_resource "core_privacy" "pages/privacy.html"
+          check_resource "core_pricing" "pages/pricing.html"
+          check_resource "scenario_word" "pages/word.html"
+          check_resource "scenario_google_docs" "pages/google-docs.html"
+          check_resource "scenario_shortcut" "pages/shortcut.html"
+          check_resource "scenario_windows_11" "pages/windows-11.html"
+          check_resource "scenario_mac" "pages/mac.html"
+          check_resource "shared_css" "assets/speech-to-text/styles.css"
+          check_resource "shared_javascript" "assets/speech-to-text/app.js"
+          check_resource "sitemap" "sitemap.xml"
+          check_resource "robots" "robots.txt"
+          check_resource "deployment_record" "preview-deployment.json"
+
+          sitemap_file="$(mktemp)"
+          robots_file="$(mktemp)"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            --output "$sitemap_file" "${PREVIEW_URL}sitemap.xml"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors \
+            --output "$robots_file" "${PREVIEW_URL}robots.txt"
+
+          for route in \
+            "index.html" \
+            "pages/realtime.html" \
+            "pages/audio.html" \
+            "pages/export.html" \
+            "pages/privacy.html" \
+            "pages/pricing.html" \
+            "pages/word.html" \
+            "pages/google-docs.html" \
+            "pages/shortcut.html" \
+            "pages/windows-11.html" \
+            "pages/mac.html"; do
+            if grep --fixed-strings --quiet "$route" "$sitemap_file"; then
+              echo "sitemap_route_${route//\//_}=PASS" >> "$record"
+            else
+              echo "sitemap_route_${route//\//_}=FAIL" >> "$record"
+              failed=1
+            fi
+          done
+
+          if grep --fixed-strings --quiet "Sitemap: ${PREVIEW_URL}sitemap.xml" "$robots_file"; then
+            echo "robots_sitemap_reference=PASS" >> "$record"
+          else
+            echo "robots_sitemap_reference=FAIL" >> "$record"
+            failed=1
+          fi
+          rm -f "$sitemap_file" "$robots_file"
+
+          if (( failed == 0 )); then
+            echo "verification_result=PASS" | tee -a "$record"
+          else
+            echo "verification_result=FAIL" | tee -a "$record"
+            exit 1
+          fi
+
+      - name: Upload preview verification record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-verification-${{ github.sha }}
+          path: preview-verification-${{ github.sha }}.txt
+          if-no-files-found: warn
+
+      - name: Add preview details to workflow summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "### Speech to Text preview"
+            echo "- URL: ${PREVIEW_URL}"
+            echo "- Source SHA: ${GITHUB_SHA}"
+            echo "- Verification artifact: preview-verification-${GITHUB_SHA}.txt"
+            if test -f "preview-verification-${GITHUB_SHA}.txt"; then
+              echo "- Verification result: $(grep '^verification_result=' "preview-verification-${GITHUB_SHA}.txt" | tail -n 1 | cut -d= -f2)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
