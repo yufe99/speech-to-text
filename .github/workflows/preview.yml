@@ -1,0 +1,142 @@
+name: Preview
+
+# Preview build for the Speech to Text site. It checks the site files and
+# their internal links, then publishes the preview to Cloudflare. It never
+# creates, configures or deploys a GitHub Pages site: the GitHub connection
+# used by this repository has no permission to create a Pages site, so the
+# preview is published through Cloudflare only.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check required site files
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(
+            index.html
+            sitemap.xml
+            robots.txt
+            assets/speech-to-text/styles.css
+            assets/speech-to-text/app.js
+            pages/realtime.html
+            pages/audio.html
+            pages/export.html
+            pages/privacy.html
+            pages/pricing.html
+            pages/word.html
+            pages/google-docs.html
+            pages/shortcut.html
+            pages/windows-11.html
+            pages/mac.html
+          )
+          for file in "${files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "::error file=$file::required site file is missing"
+              exit 1
+            fi
+          done
+          echo "All ${#files[@]} required site files are present."
+
+      - name: Check internal links
+        shell: bash
+        run: |
+          set -euo pipefail
+          broken=0
+          for page in index.html pages/*.html; do
+            [ -f "$page" ] || continue
+            links=$(grep -oE 'href="[^"]+"' "$page" \
+              | sed -E 's/^href="([^"]*)"$/\1/' || true)
+            for link in $links; do
+              case "$link" in
+                \#*|mailto:*|tel:*|javascript:*|https://*|http://*) continue ;;
+              esac
+              target=${link%%#*}
+              [ -n "$target" ] || continue
+              if [ ! -f "$target" ]; then
+                echo "::error file=$page::link does not resolve: $link"
+                broken=1
+              fi
+            done
+          done
+          if [ "$broken" -ne 0 ]; then
+            echo "Internal links are broken."
+            exit 1
+          fi
+          echo "All internal links resolve."
+
+      - name: Check cross-links between pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for page in pages/*.html; do
+            [ -f "$page" ] || continue
+            if ! grep -q 'href="[^"]*index\.html' "$page"; then
+              echo "::error file=$page::no link back to the home page"
+              exit 1
+            fi
+          done
+          for page in pages/*.html; do
+            [ -f "$page" ] || continue
+            name=$(basename "$page")
+            if ! grep -q "href=\"[^\"]*$name\"" index.html; then
+              echo "::error file=index.html::no link to $name"
+              exit 1
+            fi
+          done
+          echo "Tool and scene pages cross-link with the home page."
+
+      - name: Check sitemap and robots addresses
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'sitemap\.xml' robots.txt || {
+            echo "::error file=robots.txt::does not reference sitemap.xml"
+            exit 1
+          }
+          grep -q '<loc>' sitemap.xml || {
+            echo "::error file=sitemap.xml::contains no <loc> entries"
+            exit 1
+          }
+          entries=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml \
+            | sed -E 's#</?loc>##g' || true)
+          for url in $entries; do
+            path=$(printf '%s' "$url" | sed -E 's#^[a-zA-Z]+://[^/]+##; s#[?#].*$##')
+            if [ ! -f "$path" ] && [ ! -f "${path}index.html" ]; then
+              echo "::error file=sitemap.xml::entry does not resolve: $url"
+              exit 1
+            fi
+          done
+          echo "sitemap.xml and robots.txt point at real addresses."
+
+      - name: Deploy the preview to Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4 pages deploy . \
+            --project-name="${CLOUDFLARE_PAGES_PROJECT:-speechtotext-preview}" \
+            --branch=preview
