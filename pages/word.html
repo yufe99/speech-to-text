@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Speech to text for Microsoft Word: transcribe audio to text, then get it into a Word document you can edit — free, in your browser, files never uploaded." />
-<title>Speech to Text for Word — Transcribe Audio into Word</title>
+<meta name="description" content="How to use speech to text in Word: transcribe an audio recording to text, then paste it into a Word document you can edit — free, in your browser, files never uploaded." />
+<title>Speech to Text in Word — How to Transcribe Audio into a Word Document</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/word.html" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +34,17 @@ a{color:var(--accent)}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
 .callout p{margin:0}
 .page-pad{padding:56px 0 24px}
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin:20px 0}
+.step{display:flex;gap:18px;align-items:flex-start;border-bottom:1px solid var(--line);padding:20px 4px}
+.step .n{color:var(--accent);font-size:1.7rem;font-weight:800;line-height:1;flex:none;min-width:40px;font-variant-numeric:tabular-nums}
+.step h3{margin:2px 0 6px;font-size:1.08rem}
+.step p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.6}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.25rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--ink2);margin:0 0 16px;line-height:1.65}
 .related{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:8px 0 56px}
 .related h2{margin:0 0 6px;font-size:1.15rem}
 .related .rel-note{margin:0 0 14px;color:var(--ink2);font-size:.93rem}
@@ -86,26 +97,36 @@ footer .fl:hover{color:var(--accent)}
   <section class="hero">
     <div class="wrap">
       <h1>Get speech to text into Microsoft Word.</h1>
-      <p class="lede">Turn a recording into a Word document: transcribe audio to text here, copy the TXT export, and paste it into Word — timestamped and ready to edit.</p>
+      <p class="lede">Turn a recording into a Word document: transcribe the audio to text here, copy the TXT export, and paste it into Word — timestamped and ready to edit.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
-        <a class="btn ghost" href="audio.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Audio to text</a>
+        <a class="btn ghost" href="../index.html#tool" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Transcribe an audio file</a>
       </div>
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>The workflow</h2>
-    <ul>
-      <li><strong>Transcribe the recording</strong> — drop the MP3, M4A or MP4 into the transcriber and get an editable transcript with timestamps and speaker labels.</li>
-      <li><strong>Export TXT</strong> — the text export keeps a timestamp and speaker label on every line.</li>
-      <li><strong>Paste into Word</strong> — paste the transcript straight into a .docx and clean it up: fix names, drop the timestamps you do not need, keep the ones you do.</li>
-      <li><strong>Format as you go</strong> — speaker labels make natural paragraph breaks; timestamps in brackets let you jump back to the audio for any quote.</li>
-    </ul>
-    <h2>Audio to text first</h2>
-    <p>Every Word workflow starts with audio to text: the <a href="audio.html">audio to text guide</a> covers the formats, the 30-minute Free-plan file limit and the accuracy notes that apply before you paste anything into a document people will read.</p>
+    <h2>How to use speech to text in Word</h2>
+    <p>Speech to text in Word is a two-part job: get an accurate transcript of the recording first, then land it in a document you can edit. The first part is what this page's tool does — the second part is five minutes of pasting and tidying in Word itself.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Collect the recording</h3><p>Gather the audio or video you want in Word — an interview, a meeting recording, a lecture capture, a podcast master. MP3, M4A, WAV and MP4 all work. Make sure you have the right to record and transcribe it.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Transcribe it in your browser</h3><p>Open the transcriber on the homepage, drop the file in, and let Whisper run on your device. You get an editable transcript with a timestamp and a speaker label on every line. Nothing is uploaded — the file never leaves your machine.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Export the transcript as TXT</h3><p>Download the TXT export. It keeps the timestamp and speaker label on each line, so the text stays useful after it leaves the tool. SRT and VTT exports are there too if you also need subtitles.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>Paste into Word</h3><p>Open your .docx, paste the transcript, and clean it up: fix names and technical terms, drop the timestamps you do not need, and keep the ones that let you jump back to the audio for a quote.</p></div></div>
+      <div class="step"><span class="n">05</span><div><h3>Format it as a document</h3><p>Use the speaker labels as natural paragraph breaks. Keep bracketed timestamps like [04:12] where quotes matter — they let you return to the exact moment in the recording without re-listening to the whole file.</p></div></div>
+    </div>
+    <h2>Why not just use Word dictation?</h2>
+    <p>Word's built-in dictation is real-time voice typing: you speak into a live microphone and the words appear as you say them. It is great for drafting new text, but it cannot transcribe a recording you already have — an interview, a Zoom export, a lecture from last week. Speech to text in Word solves the other half of the job: it turns an existing file into text, on your device, with timestamps and speaker labels you can verify against the audio. Use dictation to write; use this to transcribe.</p>
     <h2>What Pro will add</h2>
-    <p>Pro is in development and not on sale yet. When it launches it adds DOCX export directly from the transcript, so speech to text lands in a Word file without the copy-paste — see the <a href="pricing.html">pricing page</a> for what each plan includes.</p>
+    <p>Pro is in development and not on sale yet. When it launches it adds DOCX export directly from the transcript, so speech to text lands in a Word file without the copy-paste step — see the <a href="pricing.html">pricing page</a> for what each plan includes.</p>
     <div class="callout"><p><strong>One rule:</strong> only transcribe recordings you have the right to make and share — interviews with consent, meetings everyone agreed to record, lectures your instructor allows.</p></div>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Can I dictate directly into Word instead?</summary><p>Yes, if you are writing new text. Word dictation types as you speak into the microphone. This page is for transcribing recordings you already have — files, not live voice — which dictation cannot do.</p></details>
+      <details><summary>Does the transcript keep its timestamps in Word?</summary><p>Yes. The TXT export carries a timestamp and speaker label on every line. After pasting, you can keep the ones you need for quotes and delete the rest — Word treats them as ordinary text.</p></details>
+      <details><summary>Does my audio get uploaded to a server?</summary><p>No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</p></details>
+      <details><summary>What about speaker labels?</summary><p>The tool guesses speaker turns from pauses in the conversation. They are a starting point, not studio diarization — correct any label with one tap in the tool, and the fix carries into the export you paste into Word.</p></details>
+      <details><summary>Is speech to text in Word free?</summary><p>The transcription step is: the Free plan gives 90 minutes a month, files up to 30 minutes, no account and no card. DOCX export arrives with Pro when it launches.</p></details>
+    </div>
     <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
   </div>
   <div class="wrap">
@@ -114,14 +135,13 @@ footer .fl:hover{color:var(--accent)}
       <p class="rel-note">Every way to use speech to text, one page each.</p>
       <ul>
         <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
-        <li><a href="realtime.html">Real-time voice typing</a></li>
+        <li><a href="../index.html#tool">The transcribe tool — drop in a recording</a></li>
         <li><a href="audio.html">Audio to text</a></li>
         <li><a href="export.html">Export transcripts: TXT, SRT, VTT</a></li>
         <li><a href="google-docs.html">Speech to text for Google Docs</a></li>
-        <li><a href="shortcut.html">Keyboard shortcuts</a></li>
         <li><a href="windows-11.html">Voice typing on Windows 11</a></li>
+        <li><a href="shortcut.html">Keyboard shortcuts</a></li>
         <li><a href="mac.html">Dictation on Mac</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
         <li><a href="pricing.html">Pricing</a></li>
       </ul>
     </div>
