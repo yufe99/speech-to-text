@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Voice typing on Windows 11: how Win+H dictation works, and when the speech to text transcriber is the better tool for recorded audio." />
-<title>Voice Typing on Windows 11 — Speech to Text</title>
+<meta name="description" content="Speech to text Windows 11: set up voice typing with Win+H, use dictation settings and punctuation commands, and learn when the browser transcriber beats built-in dictation." />
+<title>Speech to Text Windows 11 — Voice Typing Guide</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/windows-11.html" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,7 +30,13 @@ a{color:var(--accent)}
 .prose p,.prose li{color:var(--ink2);line-height:1.7}
 .prose strong{color:var(--ink)}
 .prose ul{padding-left:20px}
+.prose ol{padding-left:20px}
 .prose li{margin-bottom:7px}
+.prose ol li{margin-bottom:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{color:var(--ink2);margin:0 0 16px;line-height:1.65}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
 .callout p{margin:0}
 .page-pad{padding:56px 0 24px}
@@ -85,8 +91,8 @@ footer .fl:hover{color:var(--accent)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Voice typing on Windows 11, and when the transcriber wins.</h1>
-      <p class="lede">Windows 11 has built-in voice typing (Win+H) for typing as you speak. For recorded meetings, lectures and interviews, speech to text in your browser gives you timestamps, speaker labels and exports.</p>
+      <h1>Speech to text on Windows 11: voice typing, step by step.</h1>
+      <p class="lede">Windows 11 ships with built-in voice typing (Win+H) for typing as you speak. This guide shows how to set it up, use the dictation settings and punctuation commands, and when the in-browser speech to text transcriber is the better tool for recorded meetings, lectures and interviews.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
         <a class="btn ghost" href="realtime.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Voice typing</a>
@@ -94,12 +100,21 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>How Win+H voice typing works</h2>
+    <h2>Set up voice typing on Windows 11</h2>
+    <ol class="steps">
+      <li><strong>Check your microphone.</strong> Open Settings &gt; System &gt; Sound &gt; Input, pick your microphone, and watch the input level bar while you speak. If it does not move, the mic is muted or unplugged.</li>
+      <li><strong>Find the voice typing icon.</strong> Click the microphone icon on the taskbar (near the clock). If it is missing, search "Voice typing" in the Start menu, or right-click the taskbar and turn the icon on.</li>
+      <li><strong>Focus a text field.</strong> A search box, an email, a Word document, a browser input — anywhere Windows accepts text.</li>
+      <li><strong>Press Win+H.</strong> The voice typing panel opens and starts listening. If it is paused, click the microphone button in the panel.</li>
+      <li><strong>Speak.</strong> Windows auto-punctuates as you talk. Say "period", "comma", "question mark" or "new line" yourself when you want exact control.</li>
+      <li><strong>Stop.</strong> Press Win+H again, press Esc, or click the mic to close the panel — the text stays exactly where you typed it.</li>
+    </ol>
+    <h2>Dial in the dictation settings</h2>
     <ul>
-      <li><strong>Focus a text field</strong> — a search box, an email, a document — anywhere Windows accepts text.</li>
-      <li><strong>Press Win+H</strong> — the voice typing panel opens and starts listening; a microphone icon shows it is on.</li>
-      <li><strong>Speak</strong> — Windows auto-punctuates as you talk, and you can say "period" or "comma" yourself for control.</li>
-      <li><strong>Press Win+H again (or Esc)</strong> to stop and leave the text where you typed it.</li>
+      <li><strong>Input language.</strong> Settings &gt; Time &amp; language &gt; Typing &gt; Speech — pick the language you want dictated in; voice typing speaks that language back to you.</li>
+      <li><strong>Auto-punctuation.</strong> Same page — turn auto-punctuation on for hands-free writing, or off if you prefer to say every comma yourself.</li>
+      <li><strong>Microphone privacy.</strong> Settings &gt; Privacy &amp; security &gt; Microphone — allow desktop apps to access the microphone, or voice typing will stay silent no matter how many times you press Win+H.</li>
+      <li><strong>Shortcut.</strong> The default launcher is Win+H; you can reassign it under Settings &gt; Accessibility &gt; Keyboard if you share the machine with other dictation tools.</li>
     </ul>
     <h2>Built-in dictation vs. this transcriber</h2>
     <ul>
@@ -107,11 +122,20 @@ footer .fl:hover{color:var(--accent)}
       <li><strong>This tool transcribes files</strong> — meetings, lectures, interviews and voice memos already recorded, with a timestamp on every line and TXT, SRT and VTT downloads.</li>
       <li><strong>Both are private in their own way</strong> — Win+H runs on your PC; this transcriber runs in your browser, and your file is never uploaded.</li>
       <li><strong>The two compose:</strong> dictate a first draft with Win+H, then drop that recording into the transcriber to get a clean, editable transcript.</li>
+      <li><strong>Word and Google Docs:</strong> if you dictate straight into a document, see <a href="word.html">speech to text for Word</a> and <a href="google-docs.html">speech to text for Google Docs</a> for the workflows that fit each app.</li>
     </ul>
     <h2>Voice to text for long recordings</h2>
-    <p>Win+H is not built for a forty-minute recording. Drop the file into the transcriber instead — free plan covers up to 30 minutes per file and 90 minutes a month — then export TXT for notes or SRT for subtitles. See the <a href="audio.html">audio to text guide</a> and the <a href="export.html">export guide</a>.</p>
+    <p>Win+H is not built for a forty-minute recording. Drop the file into the transcriber instead — the free plan covers up to 30 minutes per file and 90 minutes a month — then export TXT for notes or SRT for subtitles. See the <a href="audio.html">audio to text guide</a>, the <a href="export.html">export guide</a>, and the <a href="pricing.html">pricing page</a> for what the paid plans will add. Ready to start? <a href="../index.html">Open the transcriber</a>.</p>
     <div class="callout"><p><strong>Privacy:</strong> nothing you transcribe here is uploaded — the Whisper model runs in your browser, so there is no server copy of your meeting.</p></div>
-    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Does Win+H work in every app?</summary><p>Voice typing works in most text fields — browsers, Microsoft Office, Notepad and most email clients. A few apps block it, and password fields never accept dictation. If nothing happens, click inside a plain text field first and try again.</p></details>
+      <details><summary>Why is voice typing not hearing me?</summary><p>Usually the microphone privacy toggle (Settings &gt; Privacy &amp; security &gt; Microphone) is off, or the wrong microphone is selected. Check the input level bar in Sound settings, make sure the panel is listening and not paused, and restart the panel with Win+H.</p></details>
+      <details><summary>Can Win+H transcribe a recorded file?</summary><p>No — voice typing types as you speak, in real time. For recordings you already have, use the transcriber: upload the file and get a timestamped transcript with speaker labels.</p></details>
+      <details><summary>Is voice typing private?</summary><p>Win+H runs locally on your PC and does not send your dictation anywhere. This transcriber is private the other way: it runs in your browser, and your file is never uploaded — see the <a href="privacy.html">privacy page</a>.</p></details>
+      <details><summary>Which export formats does the transcriber give me?</summary><p>TXT for documents and notes, SRT for most video platforms, and VTT for web players — see the <a href="export.html">export guide</a>.</p></details>
+    </div>
+    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a> &nbsp; <a class="btn ghost" href="pricing.html">See pricing</a></p>
   </div>
   <div class="wrap">
     <div class="related">
