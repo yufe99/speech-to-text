@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="The Speech to Text transcriber: drop an MP3, MP4, WAV or M4A file and get a timestamped, editable transcript in your browser. Whisper runs on your device — files never uploaded." />
-<title>The Browser Transcriber — Speech to Text</title>
+<meta name="description" content="Meet the transcriber behind Speech to Text: who the transcriber is, the transcription workflow from recording to export, and the quality guarantees on every transcript — all on your device." />
+<title>The Transcriber — Who Turns Your Recordings Into Text | Speech to Text</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/transcriber.html" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -85,8 +85,8 @@ footer .fl:hover{color:var(--accent)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>The transcriber: recordings in, text out — in your browser.</h1>
-      <p class="lede">Drop an MP3, MP4, WAV or M4A file and get a timestamped, editable transcript. OpenAI's Whisper model runs on your device, so nothing is ever uploaded.</p>
+      <h1>Meet the transcriber: who it is, how a recording becomes text, and what every transcript guarantees.</h1>
+      <p class="lede">The transcriber is the on-device Whisper engine behind Speech to Text. This page introduces it: the workflow from drop-in to export, and the guarantees on every transcript — all on your device.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
         <a class="btn ghost" href="audio.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Audio to text</a>
@@ -94,33 +94,35 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>What the transcriber does</h2>
-    <p>Speech to Text turns recorded audio and video into searchable text: lectures, interviews, podcasts, meetings and voice memos. You drop a file in, the Whisper model transcribes it locally in this tab, and you get a transcript with a timestamp on every line — text you can search, skim, edit and export.</p>
-    <h2>How it works</h2>
+    <h2>Who the transcriber is</h2>
+    <p>The transcriber is the transcription engine behind Speech to Text. It is not a cloud service and not a person in a booth somewhere — it is OpenAI's open-source <strong>Whisper</strong> model, running locally in your browser through the Transformers.js library, on your own hardware. When you open the tool on the <a href="../index.html">homepage</a>, the transcriber is what reads your recording and writes out the text: no upload, no queue, no account, no server for your file to travel to.</p>
+    <p>The transcriber offers two models. <strong>Whisper Tiny</strong> (about 40 MB) is the default and the fastest — good on clear speech in quiet rooms. <strong>Whisper Base</strong> (about 75 MB) is slower but more accurate with accents, quieter speakers and some background noise. Both are downloaded once from a public model host and cached by your browser, so only the model ever travels over the network — never your audio.</p>
+    <h2>The transcription workflow</h2>
     <ul>
-      <li><strong>Drop in a recording</strong> — MP3, MP4, WAV, M4A, WebM or MOV. Your browser reads the file locally; there is no upload and no transcription server.</li>
-      <li><strong>Whisper transcribes on your device</strong> — the model is downloaded once (about 40–75 MB) from a public model host and cached by your browser. Only the model travels over the network — never your audio.</li>
-      <li><strong>Edit and export</strong> — fix names, correct speaker labels, then download TXT, SRT or VTT. Every export is generated in your browser.</li>
+      <li><strong>1. Drop in a recording.</strong> MP3, MP4, WAV, M4A, WebM or MOV — a lecture capture, an interview, a podcast master, a meeting export. Your browser reads the file locally; nothing is uploaded.</li>
+      <li><strong>2. The transcriber takes over.</strong> Whisper transcribes on your device, writing the recording out in short timestamped chunks so you can watch progress as it goes. Speed depends on your hardware, not on a server.</li>
+      <li><strong>3. Review and correct.</strong> Every line carries a timestamp; segments are labeled Speaker 1 to 4, guessed from pauses. Tap a label to fix attribution and click any sentence to correct a word or a name.</li>
+      <li><strong>4. Export.</strong> Download a clean TXT transcript for documents and notes, SRT for video platforms, or VTT for web players and accessibility. Every export is generated in your browser, and your corrections carry into all of them.</li>
     </ul>
-    <h2>What you get</h2>
+    <h2>Quality guarantees on every transcript</h2>
     <ul>
-      <li><strong>A timestamp on every line</strong> — tap it to jump the audio player to that exact moment and hear the wording for yourself.</li>
-      <li><strong>Speaker labels you can fix</strong> — segments are labeled Speaker 1 to 4, guessed from pauses; tap a label to correct it, and the correction carries into every export.</li>
-      <li><strong>Editing in place</strong> — click any sentence and fix a word or a name before exporting. What you see is exactly what downloads.</li>
-      <li><strong>TXT, SRT and VTT export</strong> — clean text for documents and notes, SRT for video platforms, VTT for web players and accessibility.</li>
+      <li><strong>A timestamp on every line.</strong> Tap it to jump the audio player to that exact moment and hear the wording for yourself before you quote it.</li>
+      <li><strong>Speaker labels you can fix.</strong> Labels are a starting point inferred from pauses, not studio diarization — one tap corrects any line, and the correction carries into every export.</li>
+      <li><strong>Editing in place.</strong> What you see in the transcript is exactly what downloads; nothing is changed after you export it.</li>
+      <li><strong>Privacy by design.</strong> Your recording never leaves your device. Close the tab and the audio and transcript are gone — see the <a href="privacy.html">privacy page</a> for the full explanation.</li>
+      <li><strong>Honest accuracy.</strong> Automatic transcription is not a court reporter. Errors cluster around names, places and jargon, so the transcriber's transcripts are built to be verified — every line is timestamped to make that take seconds.</li>
     </ul>
-    <h2>The two models</h2>
-    <p><strong>Whisper Tiny</strong> (about 40 MB) is the default: fastest, good on clear speech in quiet rooms. <strong>Whisper Base</strong> (about 75 MB) is slower but more accurate with accents, quieter speakers and some background noise. Both run entirely on your device — see the <a href="../index.html">homepage tool</a> to switch models and transcribe a file.</p>
-    <h2>Free plan limits</h2>
-    <p>The Free plan gives you 90 minutes of transcription a month and files up to 30 minutes each — no sign-up, no credit card, no account. The minute counter lives in this tab's memory only; closing the tab resets it. Pro (600 minutes a month, files up to 3 hours, cloud high-accuracy model) is in development — see the <a href="pricing.html">pricing page</a>.</p>
-    <div class="callout"><p><strong>Privacy:</strong> your recording never leaves your device. Close the tab and the audio and transcript are gone. See the <a href="privacy.html">privacy page</a> for the full explanation.</p></div>
-    <h2>Common questions</h2>
+    <div class="callout"><p><strong>Trust page:</strong> every guarantee above is backed by the site's legal pages — read the <a href="refund.html">refund policy</a>, <a href="terms.html">terms of use</a> and <a href="contact.html">contact page</a> for the formal wording.</p></div>
+    <h2>Common questions about the transcriber</h2>
     <ul>
-      <li><strong>Is it really free?</strong> Yes — 90 minutes a month, no account and no card, and the core features stay free.</li>
-      <li><strong>Where does my recording go?</strong> Nowhere — it is decoded and transcribed inside this browser tab and never uploaded.</li>
-      <li><strong>How accurate is it?</strong> Strong on clear speech; errors cluster around names, places and jargon. Proof those, and verify important quotes against the audio at their timestamps.</li>
+      <li><strong>Who is the transcriber?</strong> The transcriber is the on-device Whisper engine behind Speech to Text — it runs in your browser, on your hardware, and your recordings never leave your device.</li>
+      <li><strong>Where does my recording go?</strong> Nowhere. It is decoded and transcribed inside this browser tab; close the tab and everything is gone.</li>
+      <li><strong>How accurate is the transcriber?</strong> Strong on clear speech in quiet rooms; the Base model handles accents and noise better. Proof names and jargon, and verify important quotes against the audio at their timestamps.</li>
+      <li><strong>Can I correct mistakes?</strong> Yes — click any sentence to fix a word, tap a speaker label to reassign a line. Corrections carry into every export.</li>
+      <li><strong>What do I get on export?</strong> TXT for documents and notes, SRT for video platforms, VTT for web players and accessibility — all generated in your browser.</li>
+      <li><strong>Is the transcriber free?</strong> The Free plan gives 90 minutes a month with files up to 30 minutes each, no account and no card. Longer files and higher-accuracy cloud models come with the paid plans — see the <a href="pricing.html">pricing page</a>.</li>
     </ul>
-    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
+    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a> <a class="btn ghost" href="audio.html" style="margin-left:10px">Audio to text</a></p>
   </div>
   <div class="wrap">
     <div class="related">
@@ -137,6 +139,9 @@ footer .fl:hover{color:var(--accent)}
         <li><a href="mac.html">Dictation on Mac</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="refund.html">Refunds</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
   </div>
