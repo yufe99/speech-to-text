@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
-<meta name="description" content="Speech to text for Google Docs: transcribe audio to text and paste it into a Doc — free, in your browser, files never uploaded." />
-<title>Speech to Text for Google Docs</title>
-<link rel="canonical" href="https://speechtotext.biz/pages/google-docs.html" />
-<link rel="icon" href="data:," />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/speech-to-text/styles.css" />
+<meta charset='utf-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1, viewport-fit=cover' />
+<meta name='color-scheme' content='light' />
+<meta name='description' content='Learn how to use speech to text in Google Docs: dictate live with Google Docs voice typing, or transcribe a recording and paste a timestamped transcript into a Doc. Step-by-step tutorial, tips and FAQ.' />
+<title>Speech to Text in Google Docs: Step-by-Step Tutorial</title>
+<link rel='canonical' href='https://speechtotext.biz/pages/google-docs.html' />
+<link rel='icon' href='data:,' />
+<link rel='preconnect' href='https://fonts.googleapis.com' />
+<link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+<link href='https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap' rel='stylesheet' />
+<link rel='stylesheet' href='../assets/speech-to-text/styles.css' />
 <style>
 :root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#111;--ink2:#666;--line:#d8dad3;--accent:#b3122b;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
@@ -29,11 +29,18 @@ a{color:var(--accent)}
 .prose h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.015em;font-weight:800}
 .prose p,.prose li{color:var(--ink2);line-height:1.7}
 .prose strong{color:var(--ink)}
-.prose ul{padding-left:20px}
+.prose ul,.prose ol{padding-left:20px}
 .prose li{margin-bottom:7px}
+.prose ol li{margin-bottom:10px}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
 .callout p{margin:0}
 .page-pad{padding:56px 0 24px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--accent);font-weight:800;font-size:1.25rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:'–'}
+.faq details p{color:var(--ink2);margin:0 0 16px;line-height:1.65}
 .related{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:8px 0 56px}
 .related h2{margin:0 0 6px;font-size:1.15rem}
 .related .rel-note{margin:0 0 14px;color:var(--ink2);font-size:.93rem}
@@ -65,96 +72,116 @@ footer .fl:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="nav">
-    <a class="brand" href="../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
-    <nav class="nav-mid" aria-label="Tools">
-      <a class="nl" href="realtime.html">Realtime</a>
-      <a class="nl" href="audio.html">Audio</a>
-      <a class="nl" href="export.html">Export</a>
-      <a class="nl" href="word.html">Word</a>
-      <a class="nl" href="google-docs.html">Google Docs</a>
-      <a class="nl" href="shortcut.html">Shortcuts</a>
-      <a class="nl" href="windows-11.html">Windows 11</a>
-      <a class="nl" href="mac.html">Mac</a>
-      <a class="nl" href="privacy.html">Privacy</a>
-      <a class="nl" href="pricing.html">Pricing</a>
+<header class='site'>
+  <div class='nav'>
+    <a class='brand' href='../index.html'><span class='bars' aria-hidden='true'><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
+    <nav class='nav-mid' aria-label='Tools'>
+      <a class='nl' href='realtime.html'>Realtime</a>
+      <a class='nl' href='audio.html'>Audio</a>
+      <a class='nl' href='export.html'>Export</a>
+      <a class='nl' href='word.html'>Word</a>
+      <a class='nl' href='google-docs.html'>Google Docs</a>
+      <a class='nl' href='shortcut.html'>Shortcuts</a>
+      <a class='nl' href='windows-11.html'>Windows 11</a>
+      <a class='nl' href='mac.html'>Mac</a>
+      <a class='nl' href='privacy.html'>Privacy</a>
+      <a class='nl' href='pricing.html'>Pricing</a>
     </nav>
   </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <h1>Speech to text that feeds Google Docs.</h1>
-      <p class="lede">Transcribe audio to text on your device, then paste the transcript into a Google Doc — speaker labels, timestamps and all, ready to share.</p>
-      <div class="hero-actions">
-        <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
-        <a class="btn ghost" href="audio.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Audio to text</a>
+  <section class='hero'>
+    <div class='wrap'>
+      <h1>Speech to Text in Google Docs: A Practical Tutorial</h1>
+      <p class='lede'>Use Google Docs voice typing for live dictation, or transcribe a recording with the in-browser Speech to Text tool and paste a clean, timestamped transcript into a Doc. This tutorial covers both workflows.</p>
+      <div class='hero-actions'>
+        <a class='btn hero-btn' href='../index.html#home'>Open the /transcribe/ tool</a>
+        <a class='btn ghost' href='pricing.html' style='background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff'>Pricing</a>
       </div>
     </div>
   </section>
-  <div class="wrap prose page-pad">
-    <h2>The workflow</h2>
+  <div class='wrap prose page-pad'>
+    <h2>What speech to text in Google Docs actually means</h2>
+    <p>Speech to text in Google Docs can mean two different jobs. The first is live dictation: you speak, and Google Docs types your words into the document as you say them. That is built into Google Docs as voice typing. The second is transcription: an audio or video file already exists—a meeting, interview, lecture or voice memo—and you want the words from that recording inside a Google Doc. Live voice typing cannot process a file you recorded yesterday, so the practical workflow is to transcribe the file first and then paste the transcript into the Doc.</p>
+    <p>The in-browser transcriber is built for the second job. Drop an MP3, MP4, WAV or M4A file into the <a href='../index.html#home'>/transcribe/ tool</a>, and Whisper writes out a transcript with a timestamp on every line and speaker labels you can correct. You then copy that text and paste it into Google Docs, where you can edit, format and share it like any other document.</p>
+
+    <h2>Step-by-step: get speech to text into a Google Doc</h2>
+    <ol>
+      <li><strong>Choose live dictation or file transcription.</strong> If you are speaking right now, use Google Docs voice typing. If you have a recording, use the transcriber first.</li>
+      <li><strong>For live dictation, open Google Docs and select Tools &gt; Voice typing.</strong> Click the microphone icon, allow microphone access, and speak clearly. The words appear at the cursor. Use voice commands such as 'new line' or 'period' when needed.</li>
+      <li><strong>For a recorded file, open the transcriber.</strong> Go to the <a href='../index.html#home'>/transcribe/ tool</a> on the homepage, drop in the file, and press Transcribe. The model runs on your device; the file is not uploaded.</li>
+      <li><strong>Correct the transcript before pasting.</strong> Fix names, technical terms and speaker labels while the text is still in the transcriber. Click a timestamp to check the wording against the audio.</li>
+      <li><strong>Copy and paste into Google Docs.</strong> Use the Copy text button, then paste into the Doc. Keep the timestamps in brackets if you need to verify quotes later.</li>
+      <li><strong>Format the Doc.</strong> Promote speaker labels to paragraph breaks, remove timestamps if the document is for readers, and use Google Docs' comments or sharing to collaborate.</li>
+    </ol>
+
+    <h2>Why use the transcriber instead of voice typing?</h2>
+    <p>Google Docs voice typing is useful for dictation, but it does not create timestamps, speaker labels or TXT/SRT/VTT exports. The transcriber is for recordings: it gives you a searchable, editable transcript with a timestamp on every line, speaker labels you can fix, and export formats for documents or subtitles. You can then paste the text into Google Docs and use the Doc for collaboration, commenting and sharing.</p>
+    <div class='callout'><p><strong>Consent matters:</strong> only transcribe recordings everyone present agreed to have recorded. The transcript never leaves your device in the first place.</p></div>
+
+    <h2>Tips for accurate speech to text in Google Docs</h2>
     <ul>
-      <li><strong>Transcribe the recording</strong> — drop the file in and get an editable transcript with a timestamp and speaker label on every line.</li>
-      <li><strong>Copy the text</strong> — the Copy text button puts the transcript on your clipboard, timestamps included.</li>
-      <li><strong>Paste into a Doc</strong> — paste into Google Docs and clean it up: fix names, promote speaker labels to paragraph breaks, keep timestamps where a quote needs verifying.</li>
-      <li><strong>Share</strong> — a Doc is shareable and commentable, which a recording buried in a Drive folder is not.</li>
+      <li>Speak close to the microphone and reduce background noise before recording.</li>
+      <li>For meetings, label speakers before exporting so the Doc is easy to skim.</li>
+      <li>Do a find-and-replace pass for names, product names and jargon after pasting into Google Docs.</li>
+      <li>Keep timestamps in square brackets while editing; remove them for the final reader-facing version.</li>
+      <li>If you need speech to text for Word instead, see the <a href='word.html'>Word tutorial</a>. For Windows 11 voice typing, see the <a href='windows-11.html'>Windows 11 guide</a>.</li>
     </ul>
-    <h2>Audio to text first</h2>
-    <p>Every Docs workflow starts with audio to text: the <a href="audio.html">audio to text guide</a> covers supported formats, the 30-minute Free-plan file limit, and the accuracy notes that matter before a transcript goes into a document other people will read.</p>
-    <h2>Why not Google's own voice typing?</h2>
-    <p>Google Docs has dictation built in, and it is fine for typing as you speak. This tool is for everything that is already recorded — meetings, interviews, lectures and voice memos — with timestamps, speaker labels and TXT/SRT/VTT exports that live dictation does not produce. See also the <a href="shortcut.html">keyboard shortcuts</a> page for working across both.</p>
-    <div class="callout"><p><strong>Consent matters:</strong> only transcribe recordings everyone present agreed to have recorded — and remember the transcript never leaves your device in the first place.</p></div>
-    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
+
+    <h2>FAQ</h2>
+    <div class='faq'>
+      <details><summary>Can I use speech to text in Google Docs without a microphone?</summary><p>Yes. Use the transcriber for an existing audio or video file, then paste the transcript into Google Docs. You do not need a microphone for that workflow.</p></details>
+      <details><summary>Does Google Docs voice typing add timestamps?</summary><p>No. Google Docs voice typing types live speech as plain text at the cursor. The transcriber adds timestamps and speaker labels to a recording before you paste it into a Doc.</p></details>
+      <details><summary>Can I transcribe a meeting recording into Google Docs?</summary><p>Yes. Upload the recording to the transcriber, correct the speaker labels and text, copy the transcript, and paste it into a Google Doc. The file is processed on your device.</p></details>
+      <details><summary>Is my audio uploaded to Google Docs?</summary><p>No. The recording is decoded and transcribed in your browser by the Speech to Text tool. Only the resulting text is pasted into Google Docs.</p></details>
+      <details><summary>What languages are supported?</summary><p>The default model is English, and the multilingual Whisper Tiny model supports 99 languages. Check the model dropdown in the transcriber before you start.</p></details>
+    </div>
+
+    <p style='margin-top:26px'><a class='btn primary' href='../index.html#home'>Open the transcriber</a> &middot; <a href='../index.html'>Homepage</a> &middot; <a href='pricing.html'>Pricing</a></p>
   </div>
-  <div class="wrap">
-    <div class="related">
+  <div class='wrap'>
+    <div class='related'>
       <h2>Related pages</h2>
-      <p class="rel-note">Every way to use speech to text, one page each.</p>
+      <p class='rel-note'>Every way to use speech to text, one page each.</p>
       <ul>
-        <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
-        <li><a href="realtime.html">Real-time voice typing</a></li>
-        <li><a href="audio.html">Audio to text</a></li>
-        <li><a href="export.html">Export transcripts: TXT, SRT, VTT</a></li>
-        <li><a href="word.html">Speech to text for Word</a></li>
-        <li><a href="shortcut.html">Keyboard shortcuts</a></li>
-        <li><a href="windows-11.html">Voice typing on Windows 11</a></li>
-        <li><a href="mac.html">Dictation on Mac</a></li>
-        <li><a href="privacy.html">Privacy</a></li>
-        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href='../index.html'>The transcriber — upload a file, get text</a></li>
+        <li><a href='word.html'>Speech to text for Word</a></li>
+        <li><a href='windows-11.html'>Voice typing on Windows 11</a></li>
+        <li><a href='shortcut.html'>Keyboard shortcuts</a></li>
+        <li><a href='privacy.html'>Privacy</a></li>
+        <li><a href='pricing.html'>Pricing</a></li>
       </ul>
     </div>
   </div>
 </main>
-<footer class="site">
-  <div class="foot-inner">
+<footer class='site'>
+  <div class='foot-inner'>
     <div>
-      <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
-      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+      <div class='foot-brand'><span class='bars' aria-hidden='true'><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
+      <p class='fine'>Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
     </div>
     <div>
       <h4>Tools</h4>
-      <a class="fl" href="realtime.html">Real-time voice typing</a>
-      <a class="fl" href="audio.html">Audio to text</a>
-      <a class="fl" href="export.html">Export transcripts</a>
-      <a class="fl" href="privacy.html">Privacy</a>
-      <a class="fl" href="pricing.html">Pricing</a>
+      <a class='fl' href='realtime.html'>Real-time voice typing</a>
+      <a class='fl' href='audio.html'>Audio to text</a>
+      <a class='fl' href='export.html'>Export transcripts</a>
+      <a class='fl' href='privacy.html'>Privacy</a>
+      <a class='fl' href='pricing.html'>Pricing</a>
     </div>
     <div>
       <h4>Scenarios</h4>
-      <a class="fl" href="word.html">Speech to text for Word</a>
-      <a class="fl" href="google-docs.html">Speech to text for Google Docs</a>
-      <a class="fl" href="shortcut.html">Keyboard shortcuts</a>
-      <a class="fl" href="windows-11.html">Voice typing on Windows 11</a>
-      <a class="fl" href="mac.html">Dictation on Mac</a>
+      <a class='fl' href='word.html'>Speech to text for Word</a>
+      <a class='fl' href='google-docs.html'>Speech to text for Google Docs</a>
+      <a class='fl' href='shortcut.html'>Keyboard shortcuts</a>
+      <a class='fl' href='windows-11.html'>Voice typing on Windows 11</a>
+      <a class='fl' href='mac.html'>Dictation on Mac</a>
     </div>
     <div>
       <h4>Support &amp; legal</h4>
-      <a class="fl" href="../index.html#about">About</a>
-      <a class="fl" href="../index.html#privacy">Privacy</a>
-      <a class="fl" href="../index.html#terms">Terms</a>
-      <a class="fl" href="../index.html#contact">Contact</a>
+      <a class='fl' href='../index.html#about'>About</a>
+      <a class='fl' href='../index.html#privacy'>Privacy</a>
+      <a class='fl' href='../index.html#terms'>Terms</a>
+      <a class='fl' href='../index.html#contact'>Contact</a>
     </div>
   </div>
 </footer>
