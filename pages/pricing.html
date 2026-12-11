@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Speech to text pricing: the Free plan gives 90 minutes a month in your browser; Pro and Studio add cloud high-accuracy models, long files and batch work — in development." />
+<meta name="description" content="Speech to text pricing: the Free plan gives 90 minutes a month in your browser; Pro and Studio add cloud high-accuracy models, long files and batch work — paid checkout is open in Waffo test mode." />
 <title>Pricing — Speech to Text</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/pricing.html" />
 <link rel="icon" href="data:," />
@@ -62,6 +62,21 @@ footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;
 footer .fl:hover{color:var(--accent)}
 .foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin:26px 0 8px}
+@media(min-width:820px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+.plan.hot{border:2px solid var(--accent)}
+.plan .pop{position:absolute;top:-12px;right:20px;background:var(--card);border:1.5px solid var(--accent);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.plan .tag{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.plan h3{margin:8px 0 2px;font-size:1.2rem;letter-spacing:-.01em}
+.plan .price{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;line-height:1.05;font-variant-numeric:tabular-nums}
+.plan .price span{font-size:.95rem;font-weight:600;color:var(--ink2);letter-spacing:0}
+.plan .hint{font-size:.85rem;color:var(--ink2);margin:4px 0 0}
+.plan ul{margin:14px 0 18px;padding:0;list-style:none;font-size:.92rem;color:var(--ink2)}
+.plan ul li{padding:4px 0 4px 22px;position:relative;line-height:1.5}
+.plan ul li::before{content:"";position:absolute;left:2px;top:12px;width:8px;height:5px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+.plan .btn{margin-top:auto;width:100%}
+.plan .btn+.btn{margin-top:10px}
 </style>
 </head>
 <body>
@@ -86,7 +101,7 @@ footer .fl:hover{color:var(--accent)}
   <section class="hero">
     <div class="wrap">
       <h1>Free in your browser. Pro when you outgrow it.</h1>
-      <p class="lede">The Free plan runs entirely on your device, which is why it can be generous: 90 minutes a month, no account, no card. Paid plans add cloud high-accuracy models, long files and batch work — they are in development and not on sale yet.</p>
+      <p class="lede">The Free plan runs entirely on your device, which is why it can be generous: 90 minutes a month, no account, no card. Paid plans add cloud high-accuracy models, long files and batch work — checkout for Pro and Studio is open in Waffo test mode.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Start transcribing — free</a>
         <a class="btn ghost" href="export.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Export formats</a>
@@ -97,12 +112,61 @@ footer .fl:hover{color:var(--accent)}
     <h2>The plans</h2>
     <ul>
       <li><strong>Free — $0.</strong> In-browser Whisper transcription: 90 minutes per month, single file up to 30 minutes, MP3/MP4/WAV/M4A/WebM, timestamps and speaker labels, TXT/SRT/VTT export, files never leave your device. Available now.</li>
-      <li><strong>Pro — in development.</strong> $9.99/month or $99/year at launch: 600 minutes per month, cloud high-accuracy model, single file up to 3 hours, unlimited speakers, batch uploads, summaries and action items, DOCX and PDF export.</li>
-      <li><strong>Studio — in development.</strong> $19.99/month or $199/year at launch: 2,000 minutes per month, single file up to 8 hours, 3 team seats, custom dictionary, API access and a commercial license.</li>
+      <li><strong>Pro — $9.99/month or $99/year.</strong> 600 minutes per month, cloud high-accuracy model, single file up to 3 hours, unlimited speakers, batch uploads, summaries and action items, DOCX and PDF export. Get this plan below — checkout runs in Waffo test mode.</li>
+      <li><strong>Studio — $19.99/month or $199/year.</strong> 2,000 minutes per month, single file up to 8 hours, 3 team seats, custom dictionary, API access and a commercial license. Get this plan below — checkout runs in Waffo test mode.</li>
     </ul>
+    <div class="plans">
+      <div class="plan">
+        <span class="tag">Available now</span>
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>90 minutes per month, no sign-up</li>
+          <li>Single file up to 30 minutes</li>
+          <li>MP3, MP4, WAV, M4A, WebM</li>
+          <li>Timestamps and speaker labels</li>
+          <li>Export TXT, SRT and VTT</li>
+          <li>Files never leave your device</li>
+        </ul>
+        <a class="btn primary" href="../index.html">Start transcribing</a>
+      </div>
+      <div class="plan hot">
+        <span class="pop">Most popular</span>
+        <span class="tag">Pro</span>
+        <h3>Pro</h3>
+        <div class="price">$9.99<span> / month</span></div>
+        <p class="hint">or $99/year — about $8.25/month at launch</p>
+        <ul>
+          <li>600 minutes per month</li>
+          <li>Cloud high-accuracy model</li>
+          <li>Single file up to 3 hours</li>
+          <li>Unlimited speakers, batch uploads</li>
+          <li>Summaries, keywords and action items</li>
+          <li>DOCX and PDF export, history and share links</li>
+        </ul>
+        <a class="btn primary" href="/api/pay/checkout?plan=pro&provider=waffo" data-shipsite-checkout>Get this plan — monthly</a>
+        <a class="btn ghost" href="/api/pay/checkout?plan=pro&provider=waffo" data-shipsite-checkout>Get this plan — yearly</a>
+      </div>
+      <div class="plan">
+        <span class="tag">Studio</span>
+        <h3>Studio</h3>
+        <div class="price">$19.99<span> / month</span></div>
+        <p class="hint">or $199/year — about $16.58/month at launch</p>
+        <ul>
+          <li>2,000 minutes per month</li>
+          <li>Everything in Pro</li>
+          <li>Single file up to 8 hours</li>
+          <li>3 team seats included</li>
+          <li>Custom dictionary for names and terms</li>
+          <li>API access and commercial license</li>
+        </ul>
+        <a class="btn primary" href="/api/pay/checkout?plan=studio&provider=waffo" data-shipsite-checkout>Get this plan — monthly</a>
+        <a class="btn ghost" href="/api/pay/checkout?plan=studio&provider=waffo" data-shipsite-checkout>Get this plan — yearly</a>
+      </div>
+    </div>
     <h2>What you pay for</h2>
     <p>The Free plan gives you the complete core tool — upload, transcription, timestamps, speaker labels, editing and all three export formats — and everything in it stays free, because the Whisper model runs on your device and there is no server bill to pass on. Pro and Studio charge for the work your device cannot do: a much larger cloud model on a GPU server, files up to 3 or 8 hours, batch work, summaries, team seats and an API. You are paying for compute and convenience, never for the basics.</p>
-    <div class="callout"><p><strong>Checkout is not open yet.</strong> Pro and Studio are in development; there is nothing to buy and no payment to make on this page. When they launch, this page will say so plainly.</p></div>
+    <div class="callout"><p><strong>Test checkout is open.</strong> Pro and Studio are billed through Waffo in test mode — a test purchase will not be charged, and live billing is not enabled yet. Free needs no checkout at all.</p></div>
     <h2>Compare the export formats</h2>
     <p>Every plan exports TXT, SRT and VTT today. DOCX and PDF export is part of the Pro plan when it launches — see the <a href="export.html">export guide</a> for what each format is for.</p>
     <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
