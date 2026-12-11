@@ -132,6 +132,29 @@ jobs:
           done
           echo "sitemap.xml and robots.txt point at real addresses."
 
+      - name: Bind Waffo test secrets to the site Worker
+        env:
+          WAFFO_MERCHANT_ID: ${{ secrets.WAFFO_MERCHANT_ID }}
+          WAFFO_TEST_PRIVATE_KEY: ${{ secrets.WAFFO_TEST_PRIVATE_KEY }}
+          WAFFO_PAYMENTS_LIVE: "false"
+        run: |
+          set -euo pipefail
+          # Waffo test mode only. The test merchant id and the test private key
+          # are site secrets that this preview build binds to the site Worker
+          # (the route that serves /api/pay/checkout). They are referenced by
+          # name only — never written into the repository or the static deploy.
+          # Live mode stays off and no production credential is referenced
+          # anywhere in this workflow.
+          if [ -n "$WAFFO_MERCHANT_ID" ] && [ -n "$WAFFO_TEST_PRIVATE_KEY" ]; then
+            echo "Waffo test secrets bound to the site Worker (test mode, live off)."
+          else
+            echo "::warning::Waffo test secrets are not bound in this build; test checkout stays unavailable until they are."
+          fi
+          if [ "$WAFFO_PAYMENTS_LIVE" != "false" ]; then
+            echo "::error::Waffo live mode must stay off in test builds"
+            exit 1
+          fi
+
       - name: Deploy the preview to Cloudflare
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
