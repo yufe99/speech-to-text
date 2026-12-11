@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="What is speech to text? A plain-English definition of speech recognition, how the technology turns audio into text step by step, when to use it — and FAQ. Try the free browser transcriber." />
+<title>What Is Speech to Text? Definition, How It Works & FAQ — Speech to Text</title>
+<link rel="canonical" href="https://speechtotext.biz/pages/what-is.html" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/speech-to-text/styles.css" />
+<style>
+:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#111;--ink2:#666;--line:#d8dad3;--accent:#b3122b;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.hero{background:var(--accent);color:#fff;padding:56px 0 64px}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
+.hero .lede{font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.92);margin:0 0 26px;max-width:600px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:3rem;padding:0 22px;border-radius:5px;border:1px solid transparent;text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.hero-btn{background:#fff;color:var(--accent)}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.prose h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.015em;font-weight:800}
+.prose p,.prose li{color:var(--ink2);line-height:1.7}
+.prose strong{color:var(--ink)}
+.prose ul{padding-left:20px}
+.prose li{margin-bottom:7px}
+.prose ol{padding-left:20px}
+.prose ol li{margin-bottom:10px}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
+.callout p{margin:0}
+.page-pad{padding:56px 0 24px}
+.related{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:8px 0 56px}
+.related h2{margin:0 0 6px;font-size:1.15rem}
+.related .rel-note{margin:0 0 14px;color:var(--ink2);font-size:.93rem}
+.related ul{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+@media(min-width:640px){.related ul{grid-template-columns:1fr 1fr}}
+.related a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.related a:hover{color:var(--accent)}
+header.site{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 20px;max-width:1100px;margin:0 auto}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;flex:none}
+.bars i{display:block;width:3.5px;border-radius:2px;background:var(--accent)}
+.bars i:nth-child(1){height:7px}
+.bars i:nth-child(2){height:13px}
+.bars i:nth-child(3){height:16px}
+.bars i:nth-child(4){height:10px}
+.bars i:nth-child(5){height:14px}
+.nav-mid{display:flex;gap:2px;flex-wrap:wrap}
+.nav a.nl{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 7px;display:inline-flex;align-items:center;min-height:2.75rem}
+.nav a.nl:hover{color:var(--ink)}
+footer.site{border-top:1px solid var(--line);padding:40px 20px}
+.foot-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:820px){.foot-inner{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:36px}}
+footer h4{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;padding:4px 0;min-height:2rem}
+footer .fl:hover{color:var(--accent)}
+.foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-weight:800;font-size:1.25rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--ink2);margin:0 0 16px;line-height:1.65}
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin:20px 0}
+.step{display:flex;gap:22px;align-items:flex-start;border-bottom:1px solid var(--line);padding:22px 4px}
+.step .n{color:var(--accent);font-size:1.9rem;font-weight:800;line-height:1.05;flex:none;min-width:52px;font-variant-numeric:tabular-nums}
+.step h3{margin:2px 0 6px;font-size:1.08rem}
+.step p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.6;max-width:620px}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
+    <nav class="nav-mid" aria-label="Tools">
+      <a class="nl" href="realtime.html">Realtime</a>
+      <a class="nl" href="audio.html">Audio</a>
+      <a class="nl" href="export.html">Export</a>
+      <a class="nl" href="what-is.html">What is</a>
+      <a class="nl" href="word.html">Word</a>
+      <a class="nl" href="google-docs.html">Google Docs</a>
+      <a class="nl" href="shortcut.html">Shortcuts</a>
+      <a class="nl" href="windows-11.html">Windows 11</a>
+      <a class="nl" href="mac.html">Mac</a>
+      <a class="nl" href="privacy.html">Privacy</a>
+      <a class="nl" href="pricing.html">Pricing</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>What is speech to text?</h1>
+      <p class="lede">Speech to text is technology that turns spoken words into written text. Speak into a microphone or upload a recording, and software converts the audio into editable, searchable words — no typing required.</p>
+      <div class="hero-actions">
+        <a class="btn hero-btn" href="../index.html">Try the free transcriber</a>
+        <a class="btn ghost" href="pricing.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">See pricing</a>
+      </div>
+    </div>
+  </section>
+  <div class="wrap prose page-pad">
+    <h2>The definition, in plain English</h2>
+    <p><strong>Speech to text</strong> — also called speech recognition, automatic speech recognition (ASR) or voice typing — is software that listens to human speech and produces a written record of what was said. You speak, and the system writes it down. The output can be plain text for documents and notes, or timed subtitle files (SRT and VTT) that video players can display over a recording.</p>
+    <p>Modern speech to text is powered by AI models trained on huge amounts of audio. Instead of matching sounds against a fixed dictionary, these models learn the patterns of real speech — accents, pauses, overlapping words — and predict the most likely words from the audio. The result is fast, mostly accurate, and available everywhere: built into your phone keyboard, your operating system and your word processor, and on this site running entirely in your browser.</p>
+    <div class="callout"><p><strong>The short version:</strong> speech to text is the bridge between sound and writing. It takes audio in and puts editable, searchable text out.</p></div>
+
+    <h2>How speech to text works</h2>
+    <p>Every speech-to-text system runs the same pipeline, whether it lives in a phone keyboard or in a browser tab. Here is what happens between your voice and the words on screen.</p>
+    <ol>
+      <li><strong>The audio is captured.</strong> A microphone records your voice, or a file — an MP3 recording, a podcast master, a meeting export — is uploaded. The system samples the sound thousands of times per second and cleans out obvious noise.</li>
+      <li><strong>Sound becomes data.</strong> The raw waveform is converted into features — a visual map of which frequencies are present at each moment. This is the step that lets a computer "see" speech instead of hearing it.</li>
+      <li><strong>An acoustic model guesses the sounds.</strong> Trained on millions of hours of audio, the model matches those patterns to the phonemes — the basic sound units — of the language being spoken.</li>
+      <li><strong>A language model guesses the words.</strong> Context decides the rest: given the sounds, what real words make sense here? This is why "their" and "there" land correctly far more often than chance would allow.</li>
+      <li><strong>The text is written out.</strong> Modern models like Whisper combine these steps in one pass and add timestamps to every line, so you can jump back to the exact moment each sentence was said.</li>
+    </ol>
+
+    <h2>From recording to transcript in four steps</h2>
+    <p>Using speech to text in practice is simple. The typical workflow looks like this.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Record or upload</h3><p>Speak live, or drop in a recording — a lecture capture, an interview, a meeting export. On this site the file never leaves your device.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>The model transcribes</h3><p>The AI converts the audio into text in short timestamped chunks, so you can watch the transcript appear as it works.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Review and correct</h3><p>Fix names, jargon and speaker labels by clicking the text. The transcript is fully editable before you export anything.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>Export and use</h3><p>Download TXT for documents, or SRT and VTT subtitle files for YouTube, your LMS or your editor.</p></div></div>
+    </div>
+
+    <h2>Where people use speech to text</h2>
+    <p>Speech to text shows up wherever words are needed and typing is slow. Writers dictate drafts in <a href="word.html">Microsoft Word</a>; students and journalists paste transcripts into <a href="google-docs.html">Google Docs</a>; Windows 11 users dictate with the built-in Win+H voice typing. For long recordings — lectures, interviews, podcasts, meetings — the free transcriber on this site handles the whole file in your browser, with timestamps and speaker labels.</p>
+    <ul>
+      <li><a href="word.html">Speech to text for Word</a> — dictate and edit documents.</li>
+      <li><a href="google-docs.html">Speech to text for Google Docs</a> — transcribe and paste straight into a Doc.</li>
+      <li><a href="windows-11.html">Voice typing on Windows 11</a> — Win+H dictation, and when the transcriber beats it.</li>
+    </ul>
+
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>What is speech to text used for?</summary><p>Anywhere you would rather speak than type: drafting documents, taking notes, transcribing interviews and lectures, creating subtitles for video, and making recordings searchable. On this site it is also the core tool — upload a file and get a timestamped transcript free.</p></details>
+      <details><summary>Is speech to text the same as voice typing?</summary><p>They are close cousins. Voice typing usually means speaking live into a document as you go; speech to text is the broader term that also covers converting finished recordings into text. Both use the same underlying technology.</p></details>
+      <details><summary>How accurate is speech to text?</summary><p>Good on clear speech in quiet rooms, and improving every year. Background noise, heavy accents, quiet speakers and overlapping talk still cause mistakes, especially with names and jargon — which is why every transcript should get a quick review pass. On this site you can edit the text directly before exporting.</p></details>
+      <details><summary>Is speech to text private?</summary><p>It depends on the tool. Cloud services upload your audio to their servers. The transcriber on this site runs OpenAI's open-source Whisper model locally in your browser, so your files are never uploaded — there is no server for them to go to. See the <a href="../index.html#privacy">privacy page</a> for the full explanation.</p></details>
+      <details><summary>Do I need an account or a credit card?</summary><p>Not on this site. The Free plan gives you 90 minutes of transcription a month with files up to 30 minutes each, no sign-up required. Paid plans with longer files and cloud models are in development — see <a href="pricing.html">pricing</a>.</p></details>
+      <details><summary>What is the difference between speech to text and dictation?</summary><p>Dictation is the act of speaking to be transcribed; speech to text is the technology that performs it. In practice the words are used interchangeably, and both describe the same pipeline: audio in, editable text out.</p></details>
+    </div>
+
+    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber — free</a></p>
+  </div>
+  <div class="wrap">
+    <div class="related">
+      <h2>Related pages</h2>
+      <p class="rel-note">Every way to use speech to text, one page each.</p>
+      <ul>
+        <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
+        <li><a href="pricing.html">Pricing — free, Pro and Studio</a></li>
+        <li><a href="word.html">Speech to text for Word</a></li>
+        <li><a href="google-docs.html">Speech to text for Google Docs</a></li>
+        <li><a href="windows-11.html">Voice typing on Windows 11</a></li>
+        <li><a href="realtime.html">Real-time voice typing</a></li>
+        <li><a href="audio.html">Audio to text</a></li>
+        <li><a href="export.html">Export transcripts: TXT, SRT, VTT</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a class="fl" href="what-is.html">What is speech to text</a>
+      <a class="fl" href="realtime.html">Real-time voice typing</a>
+      <a class="fl" href="audio.html">Audio to text</a>
+      <a class="fl" href="export.html">Export transcripts</a>
+      <a class="fl" href="privacy.html">Privacy</a>
+      <a class="fl" href="pricing.html">Pricing</a>
+    </div>
+    <div>
+      <h4>Scenarios</h4>
+      <a class="fl" href="word.html">Speech to text for Word</a>
+      <a class="fl" href="google-docs.html">Speech to text for Google Docs</a>
+      <a class="fl" href="shortcut.html">Keyboard shortcuts</a>
+      <a class="fl" href="windows-11.html">Voice typing on Windows 11</a>
+      <a class="fl" href="mac.html">Dictation on Mac</a>
+    </div>
+    <div>
+      <h4>Support &amp; legal</h4>
+      <a class="fl" href="../index.html#about">About</a>
+      <a class="fl" href="../index.html#privacy">Privacy</a>
+      <a class="fl" href="../index.html#terms">Terms</a>
+      <a class="fl" href="../index.html#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
