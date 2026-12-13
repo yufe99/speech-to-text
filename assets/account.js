@@ -117,26 +117,33 @@
   }
 
   /* ---------- Pro checkout button ---------- */
-  function priceLabel() {
-    return state.billing === "yearly" ? "$39/year" : "$4.99/month";
+  function priceLabel(plan) {
+    return plan === "yearly" ? "$39/year" : "$4.99/month";
+  }
+  function checkoutButtons() {
+    var btns = Array.prototype.slice.call(document.querySelectorAll("[data-checkout-plan]"));
+    var legacy = $("proCheckoutBtn");
+    if (legacy && btns.indexOf(legacy) === -1) btns.push(legacy);
+    return btns;
   }
   function renderProButton() {
-    var btn = $("proCheckoutBtn");
-    if (!btn) return;
-    if (state.status === "signed-in" && state.plan === "pro") {
-      btn.disabled = true;
-      btn.textContent = "Current plan: Pro";
-      return;
-    }
-    if (!state.payReady) {
-      btn.disabled = true;
-      btn.textContent = "Coming soon";
-      return;
-    }
-    btn.disabled = false;
-    btn.textContent = state.payTest
-      ? "Test checkout — " + priceLabel()
-      : "Upgrade to Pro — " + priceLabel();
+    checkoutButtons().forEach(function (btn) {
+      var plan = btn.getAttribute("data-checkout-plan") || state.billing;
+      if (state.status === "signed-in" && state.plan === "pro") {
+        btn.disabled = true;
+        btn.textContent = "Current plan: Pro";
+        return;
+      }
+      if (!state.payReady) {
+        btn.disabled = true;
+        btn.textContent = (plan === "yearly" ? "Yearly" : "Monthly") + " — Coming soon";
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = state.payTest
+        ? "Test checkout — " + priceLabel(plan) + (plan === "yearly" ? " (best value)" : "")
+        : "Upgrade to Pro — " + priceLabel(plan) + (plan === "yearly" ? " (best value)" : "");
+    });
   }
   function payNotice(msg) {
     var el = $("payNotice");
@@ -144,8 +151,9 @@
     el.textContent = msg || "";
     el.classList.toggle("show", !!msg);
   }
-  function checkout() {
-    var btn = $("proCheckoutBtn");
+  function checkout(plan) {
+    plan = plan === "yearly" ? "yearly" : "monthly";
+    state.billing = plan;
     if (state.status === "signed-out") {
       if (state.signInReady) {
         window.location.href = "/api/auth/google/start?returnTo=/pages/pricing.html";
@@ -154,13 +162,13 @@
       }
       return;
     }
-    if (btn) btn.disabled = true;
+    checkoutButtons().forEach(function (b) { b.disabled = true; });
     payNotice("");
     fetch("/api/waffo/checkout", {
       method: "POST",
       credentials: "same-origin",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ plan: state.billing })
+      body: JSON.stringify({ plan: plan })
     }).then(function (r) {
       if (r.status === 401) {
         window.location.href = "/api/auth/google/start?returnTo=/pages/pricing.html";
@@ -266,8 +274,11 @@
     var bm = $("billMonthly"), by = $("billYearly");
     if (bm) bm.addEventListener("click", function () { setBilling("monthly"); });
     if (by) by.addEventListener("click", function () { setBilling("yearly"); });
-    var btn = $("proCheckoutBtn");
-    if (btn) btn.addEventListener("click", checkout);
+    checkoutButtons().forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        checkout(btn.getAttribute("data-checkout-plan") || state.billing);
+      });
+    });
     renderAccount();
     renderProButton();
     refresh();
