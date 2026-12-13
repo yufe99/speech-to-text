@@ -214,6 +214,7 @@
       .plan ul li{padding:5px 0 5px 24px;position:relative;line-height:1.5}
       .plan ul li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:5px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
       .plan .btn{margin-top:auto;width:100%}
+      .plan .btn+.btn{margin-top:10px}
       .soon{display:inline-block;border:1px solid var(--line);background:var(--bg);color:var(--ink2);font-size:.72rem;font-weight:700;border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:middle}
       .plan .hint{font-size:.88rem;color:var(--ink2);margin:4px 0 0}
       .guide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:880px;margin:28px auto 0}
@@ -642,7 +643,8 @@
                 <li>Export TXT and SRT from cloud results</li>
                 <li>Cloud files deleted after processing</li>
               </ul>
-              <button type="button" class="btn primary" id="proCheckoutBtn" disabled>Coming soon</button>
+              <button type="button" class="btn primary" data-checkout-plan="yearly" disabled>Yearly — $39/year (best value)</button>
+              <button type="button" class="btn ghost" data-checkout-plan="monthly" disabled>Monthly — $4.99/month</button>
               <p class="pay-notice" id="payNotice" role="status"></p>
             </div>
           </div>
@@ -1270,7 +1272,7 @@
       route();
     })();
     </script>
-    <script src="/assets/account.js"></script>
+    <script src="/assets/account.js?v=20261213-yearly"></script>
     <script>
     (function(){
       "use strict";
