@@ -21,10 +21,17 @@ const PRICING_PATH = "/pages/pricing.html";
 const WAFFO_SUCCESS_URL = `${SITE_ORIGIN}${PRICING_PATH}?waffo_success=1`;
 const WAFFO_WEBHOOK_URL = `${SITE_ORIGIN}/api/waffo/webhook`;
 
-// Cloud transcription limits (the pricing contract's own numbers).
-const CLOUD_LIMITS = { free: 60, pro: 3000 }; // minutes per month
+// Pricing contract (2026-12-13): browser mode is the free main path
+// (Free 60 min/month, Pro unlimited — enforced client-side, zero server
+// cost); cloud minutes are the paid meter (real Groq cost), so the free
+// cloud allowance is a 10-minute trial and Pro caps differ by billing
+// period: monthly 300, yearly 600. Single cloud file: free 15 min,
+// monthly 60 min, yearly 180 min.
+const CLOUD_LIMITS = { free: 10, monthly: 300, yearly: 600 }; // cloud minutes per month
+const CLOUD_FILE_MAX_MIN = { free: 15, monthly: 60, yearly: 180 }; // single cloud file, minutes
+const BROWSER_LIMITS = { free: 60, monthly: null, yearly: null }; // browser minutes/month, null = unlimited
 const MAX_FILE_BYTES = 25 * 1024 * 1024; // Groq upload cap
-const MAX_DURATION_SEC = 180 * 60;
+const MAX_DURATION_SEC = 180 * 60; // absolute ceiling (yearly single-file cap)
 const GROQ_MODEL = "whisper-large-v3-turbo";
 
 function json(body, status = 200, extraHeaders = {}) {
@@ -144,11 +151,23 @@ function planOf(user, env) {
   return "free";
 }
 
-async function usageOf(env, email, plan) {
+// Entitlement tier: "free" | "monthly" | "yearly". The billing period is
+// written on the user record by the Waffo webhook / reconcile
+// (waffo_plan + billing_period); a legacy Pro record without a period
+// reads as monthly (the smaller allowance), never yearly.
+function tierOf(user, env) {
+  if (planOf(user, env) !== "pro") return "free";
+  return (user.waffo_plan === "yearly" || user.billing_period === "yearly") ? "yearly" : "monthly";
+}
+
+async function usageOf(env, email, tier) {
   const rec = await kvJson(env, usageKey(email));
   return {
     cloud_used: rec?.cloud_used ?? 0,
-    cloud_limit: CLOUD_LIMITS[plan] ?? CLOUD_LIMITS.free,
+    cloud_limit: CLOUD_LIMITS[tier] ?? CLOUD_LIMITS.free,
+    cloud_file_max_minutes: CLOUD_FILE_MAX_MIN[tier] ?? CLOUD_FILE_MAX_MIN.free,
+    browser_limit: tier in BROWSER_LIMITS ? BROWSER_LIMITS[tier] : BROWSER_LIMITS.free, // null = unlimited
+    tier,
     month: monthOf(),
   };
 }
@@ -162,14 +181,17 @@ async function authMe(request, env) {
   if (!session) return json({ signedIn: false, error: "no_session" }, 401);
   const user = await loadUser(env, session.email);
   const plan = planOf(user, env);
+  const tier = tierOf(user, env);
   return json({
     signedIn: true,
     user: { email: user.email, name: user.name ?? null, picture: user.picture ?? null },
     plan,
+    tier,
+    billing_period: plan === "pro" ? tier : null,
     pro_until: plan === "pro" ? (user.pro_until ?? null) : null,
-    waffo_plan: user.waffo_plan ?? null,
+    waffo_plan: plan === "pro" ? tier : null,
     subscription: plan === "pro",
-    usage: await usageOf(env, user.email, plan),
+    usage: await usageOf(env, user.email, tier),
   });
 }
 
@@ -262,14 +284,17 @@ async function usageGet(request, env) {
   if (!session) return json({ error: "auth_required" }, 401);
   const user = await loadUser(env, session.email);
   const plan = planOf(user, env);
-  const usage = await usageOf(env, session.email, plan);
-  return json({ ok: true, plan, usage, ...usage });
+  const tier = tierOf(user, env);
+  const usage = await usageOf(env, session.email, tier);
+  return json({ ok: true, plan, tier, usage, ...usage });
 }
 
 // --- Cloud transcription (Groq Whisper) -------------------------------------
 // POST multipart: file + duration_sec (+ optional language). Login required.
 // Minutes are charged (ceil) only after a successful transcription, against
-// the monthly cloud allowance (Free 60 / Pro 3000). No diarization: the
+// the monthly cloud allowance (Free trial 10 / Pro Monthly 300 / Pro
+// Yearly 600) and the per-tier single-file cap (15 / 60 / 180 minutes),
+// both enforced here before any Groq call. No diarization: the
 // response says so explicitly and segments carry timestamps only.
 async function transcribe(request, env) {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
@@ -304,27 +329,35 @@ async function transcribe(request, env) {
   if (!Number.isFinite(durationSec) || durationSec <= 0) {
     return json({ error: "duration_required", hint: "Send duration_sec (the recording length in seconds) with the file." }, 400);
   }
-  if (durationSec > MAX_DURATION_SEC) {
-    return json({
-      error: "duration_too_long",
-      max_duration_sec: MAX_DURATION_SEC,
-      hint: "Cloud transcription accepts recordings up to 180 minutes. Split longer recordings into parts under 180 minutes (and under 25 MB each) and transcribe them separately.",
-    }, 413);
-  }
-
   const user = await loadUser(env, session.email);
   const plan = planOf(user, env);
-  const usage = await usageOf(env, session.email, plan);
+  const tier = tierOf(user, env);
+  const fileMaxMin = CLOUD_FILE_MAX_MIN[tier] ?? CLOUD_FILE_MAX_MIN.free;
+  if (durationSec > fileMaxMin * 60) {
+    return json({
+      error: "duration_too_long",
+      plan,
+      tier,
+      max_duration_sec: fileMaxMin * 60,
+      hint: tier === "free"
+        ? "The free cloud trial covers single files up to 15 minutes. Use browser mode (60 free minutes a month), split the recording, or upgrade: Pro Monthly takes single cloud files up to 1 hour, Pro Yearly up to 3 hours."
+        : tier === "monthly"
+          ? "Pro Monthly covers single cloud files up to 1 hour. Split longer recordings into parts under 1 hour (and under 25 MB each), or switch to Pro Yearly for single files up to 3 hours."
+          : "Pro Yearly covers single cloud files up to 3 hours. Split longer recordings into parts under 3 hours (and under 25 MB each) and transcribe them separately.",
+    }, 413);
+  }
+  const usage = await usageOf(env, session.email, tier);
   const minutes = Math.ceil(durationSec / 60);
   if (usage.cloud_used + minutes > usage.cloud_limit) {
     return json({
       error: "cloud_limit_reached",
       plan,
+      tier,
       usage,
       minutes_required: minutes,
-      hint: plan === "free"
-        ? "Free includes 60 cloud minutes a month. Upgrade to Pro for 3,000, or use the in-browser transcription, which does not count against this limit."
-        : "Pro includes 3,000 cloud minutes a month; the allowance resets next month. In-browser transcription does not count against this limit.",
+      hint: tier === "free"
+        ? "The free cloud trial is 10 minutes a month. Browser transcription (60 free minutes a month) does not count against it, or upgrade: Pro Monthly includes 300 cloud minutes a month, Pro Yearly 600."
+        : `Pro ${tier === "yearly" ? "Yearly" : "Monthly"} includes ${CLOUD_LIMITS[tier]} cloud minutes a month; the allowance resets next month. Browser transcription is unlimited on Pro and does not count against this limit.`,
     }, 402);
   }
 
@@ -388,6 +421,7 @@ async function transcribe(request, env) {
     duration_sec: actualSec,
     minutes_charged: minutesCharged,
     plan,
+    tier,
     usage: nextUsage,
     diarization: false,
     diarization_note: "Speaker diarization is not available; segments carry timestamps only, without speaker labels.",
@@ -602,6 +636,7 @@ async function waffoWebhook(request, env) {
   user.plan = "pro";
   user.pro_until = cappedProUntil(planKey, periodEnd, user, hookEnv, ["subscription.renewed", "subscription.recovered"].includes(type));
   user.waffo_plan = planKey;
+  user.billing_period = planKey;
   user.pro_source = hookEnv === "test" ? "test" : "waffo";
   user.pro_environment = hookEnv;
   user.updated_at = new Date().toISOString();
@@ -638,7 +673,7 @@ async function waffoReconcile(request, env) {
   const periodEnd = Date.parse(best.currentPeriodEnd || "");
   user.plan = "pro";
   user.pro_until = cappedProUntil(planKey, periodEnd, user, mode.environment, false);
-  user.waffo_plan = planKey; user.waffo_subscription_id = best.id;
+  user.waffo_plan = planKey; user.billing_period = planKey; user.waffo_subscription_id = best.id;
   user.pro_source = mode.test ? "test" : "waffo"; user.pro_environment = mode.environment;
   user.updated_at = new Date().toISOString();
   await kvPut(env, userKey(email), user);
@@ -660,6 +695,8 @@ async function payStatus(env) {
       ? Object.entries(WAFFO_PRODUCTS).map(([plan, p]) => ({ plan, name: p.name, amount: p.amount, currency: "USD", billingPeriod: p.billingPeriod }))
       : [],
     cloud_limits: { ...CLOUD_LIMITS },
+    cloud_file_max_minutes: { ...CLOUD_FILE_MAX_MIN },
+    browser_limits: { ...BROWSER_LIMITS },
   });
 }
 
@@ -675,6 +712,8 @@ export async function handleApi(request, env) {
       google: googleConnected(env) ? { clientId: env.GOOGLE_CLIENT_ID } : null,
       transcribe_ready: Boolean(String(env.GROQ_API_KEY || "").trim()),
       cloud_limits: { ...CLOUD_LIMITS },
+      cloud_file_max_minutes: { ...CLOUD_FILE_MAX_MIN },
+      browser_limits: { ...BROWSER_LIMITS },
     });
   }
   if (path === "/api/auth/google/start" || path === "/api/auth/google") return googleStart(request, env, url);
