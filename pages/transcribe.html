@@ -464,7 +464,7 @@ footer .fl:hover{color:var(--accent)}
     if (busy || !currentFile) return;
     hideErr(); hideWarn();
     var remaining = FREE_LIMIT_SEC - usedSec;
-    if (remaining <= 0){ showErr("You have used up your 90 free minutes. Pro (600 minutes/month) is coming soon."); return; }
+    if (remaining <= 0){ showErr("You have used up your 90 free minutes. Sign in for 60 free cloud minutes, or go Pro for 3,000 cloud minutes a month."); return; }
     busy = true; transcribeBtn.disabled = true;
     var modelId = $("modelSel").value;
     var t0 = Date.now();
