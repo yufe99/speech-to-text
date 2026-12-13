@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Privacy for speech to text: your recordings never leave your device. No upload, no server, no account — transcription happens in your browser." />
+<meta name="description" content="Privacy for speech to text: browser mode never uploads your recording; cloud mode uploads it for transcription, is processed by Groq, and is deleted after processing." />
 <title>Privacy — Speech to Text</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/privacy.html" />
 <link rel="icon" href="data:," />
@@ -85,8 +85,8 @@ footer .fl:hover{color:var(--accent)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Your files never leave your device.</h1>
-      <p class="lede">This is not a promise kept with policy. It is how the tool is built: speech to text runs on your device, so there is nothing to upload.</p>
+      <h1>Browser mode never uploads. Cloud mode deletes after.</h1>
+      <p class="lede">Speech to text has two modes. Browser mode runs on your device, so there is nothing to upload. Cloud mode uploads your file for transcription and deletes it after processing. You choose per file.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
         <a class="btn ghost" href="realtime.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Voice typing</a>
@@ -94,17 +94,24 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>What happens to your recording</h2>
+    <h2>Browser mode: what happens to your recording</h2>
     <ul>
-      <li>When you choose a file, your browser reads it locally. It is <strong>not uploaded</strong> — this site has no transcription server.</li>
+      <li>When you choose a file for browser mode, your browser reads it locally. It is <strong>not uploaded</strong>.</li>
       <li>The Whisper AI model is downloaded from this site (the default model is self-hosted; optional larger models come from Hugging Face's CDN) the first time you transcribe, and cached by your browser. Only the model travels over the network — never your audio.</li>
       <li>Decoding, transcription and exports all happen inside this browser tab. When you close the tab, the audio and transcript are gone from memory.</li>
-      <li>We do not store, sell, share or listen to your recordings or transcripts, because we never receive them.</li>
+      <li>We never receive browser-mode recordings or transcripts, so there is nothing for us to store, sell, share or listen to.</li>
+    </ul>
+    <h2>Cloud mode: what happens to your recording</h2>
+    <ul>
+      <li>When you choose cloud transcription, your file is <strong>uploaded for transcription and deleted after processing</strong>. The audio is <strong>processed by Groq</strong>, our cloud transcription provider, to produce the transcript you see.</li>
+      <li>Cloud mode needs an account. We keep the account details from Google sign-in (name, email and avatar), your plan, and your monthly cloud-minute usage so the plan limits work.</li>
+      <li>Payments are handled at checkout by our payment provider; card details are entered on their checkout page and are not stored here.</li>
+      <li>We do not sell your recordings or transcripts.</li>
     </ul>
     <h2>What we can see</h2>
     <ul>
       <li>Like most websites, the hosting provider may record standard server logs (page requests, browser type, approximate region) when you load the page itself.</li>
-      <li>Your free-plan minute counter lives in this tab's memory only. It is not an account and is not sent anywhere.</li>
+      <li>Your browser-mode minute counter lives in this tab's memory only and is not sent anywhere. Cloud minutes are counted on the server against your account.</li>
     </ul>
     <h2>Your responsibilities</h2>
     <p>Only transcribe recordings you have the legal right to record and process. Recording consent laws differ by US state and by country; when in doubt, ask the people being recorded.</p>
@@ -134,7 +141,7 @@ footer .fl:hover{color:var(--accent)}
   <div class="foot-inner">
     <div>
       <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
-      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js in browser mode — files are never uploaded. Cloud mode uploads your file for transcription and deletes it after processing. Free plan: 90 browser minutes/month plus 60 cloud minutes/month with sign-in.</p>
     </div>
     <div>
       <h4>Tools</h4>
