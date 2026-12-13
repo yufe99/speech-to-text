@@ -66,8 +66,8 @@ footer .fl:hover{color:var(--accent)}
 .plans{display:grid;grid-template-columns:1fr;gap:16px;margin:26px 0 8px;max-width:880px}
 .bill-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 4px}
 .bill-toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px}
-.bill-toggle button{font-family:var(--sans);font-weight:700;font-size:.93rem;border:1.5px solid transparent;border-radius:99px;background:none;color:var(--ink2);cursor:pointer;padding:0 20px;min-height:2.5rem}
-.bill-toggle button.on{border-color:var(--accent);color:var(--accent)}
+.bill-toggle button{font-family:var(--sans);font-weight:800;font-size:1.02rem;border:1.5px solid transparent;border-radius:99px;background:none;color:var(--ink2);cursor:pointer;padding:0 26px;min-height:2.9rem}
+.bill-toggle button.on{background:var(--accent);border-color:var(--accent);color:#fff}.bill-toggle .save{font-size:.78rem;font-weight:800;opacity:.85;margin-left:6px}
 .bill-note{font-size:.9rem;color:var(--ink2)}
 .guide{display:grid;grid-template-columns:1fr;gap:16px;max-width:880px;margin:28px 0 8px}
 @media(min-width:820px){.guide{grid-template-columns:repeat(3,1fr)}}
@@ -81,8 +81,8 @@ footer .fl:hover{color:var(--accent)}
 .plan .pop{position:absolute;top:-12px;right:20px;background:var(--card);border:1.5px solid var(--accent);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
 .plan .tag{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .plan h3{margin:8px 0 2px;font-size:1.2rem;letter-spacing:-.01em}
-.plan .price{font-size:2.3rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;line-height:1.05;font-variant-numeric:tabular-nums}
-.plan .price span{font-size:.95rem;font-weight:600;color:var(--ink2);letter-spacing:0}
+.plan .price{font-size:3rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px;line-height:1.05;font-variant-numeric:tabular-nums}
+.plan .price .amt{font-size:inherit;font-weight:800;color:inherit}.plan .price .per{font-size:1.05rem;font-weight:700;color:var(--ink2);letter-spacing:0}
 .plan .hint{font-size:.85rem;color:var(--ink2);margin:4px 0 0}
 .plan ul{margin:14px 0 18px;padding:0;list-style:none;font-size:.92rem;color:var(--ink2)}
 .plan ul li{padding:4px 0 4px 22px;position:relative;line-height:1.5}
@@ -130,7 +130,7 @@ footer .fl:hover{color:var(--accent)}
     <div class="bill-row">
       <div class="bill-toggle" role="group" aria-label="Billing period">
         <button type="button" id="billMonthly" class="on" aria-pressed="true">Monthly</button>
-        <button type="button" id="billYearly" aria-pressed="false">Yearly</button>
+        <button type="button" id="billYearly" aria-pressed="false">Yearly<span class="save">−35%</span></button>
       </div>
       <span class="bill-note">Yearly Pro is $39 — about $3.25 a month, the best value if you transcribe all year.</span>
     </div>
@@ -155,7 +155,7 @@ footer .fl:hover{color:var(--accent)}
         <span class="pop">Most popular</span>
         <span class="tag">Cloud transcription</span>
         <h3>Pro</h3>
-        <div class="price"><span data-m="$4.99" data-y="$39">$4.99</span><span data-m=" / month" data-y=" / year"> / month</span></div>
+        <div class="price"><span class="amt" data-m="$4.99" data-y="$39">$4.99</span><span class="per" data-m=" / month" data-y=" / year"> / month</span></div>
         <p class="hint" data-m="$39/year (about $3.25/month) — best value all year" data-y="Billed once a year — about $3.25/month">$39/year (about $3.25/month) — best value all year</p>
         <ul>
           <li>3,000 cloud minutes per month</li>
