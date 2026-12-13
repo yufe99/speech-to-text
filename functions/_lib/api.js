@@ -162,9 +162,12 @@ function tierOf(user, env) {
 
 async function usageOf(env, email, tier) {
   const rec = await kvJson(env, usageKey(email));
+  const cloudUsed = rec?.cloud_used ?? 0;
+  const cloudLimit = CLOUD_LIMITS[tier] ?? CLOUD_LIMITS.free;
   return {
-    cloud_used: rec?.cloud_used ?? 0,
-    cloud_limit: CLOUD_LIMITS[tier] ?? CLOUD_LIMITS.free,
+    cloud_used: cloudUsed,
+    cloud_limit: cloudLimit,
+    cloud_remaining: Math.max(0, cloudLimit - cloudUsed),
     cloud_file_max_minutes: CLOUD_FILE_MAX_MIN[tier] ?? CLOUD_FILE_MAX_MIN.free,
     browser_limit: tier in BROWSER_LIMITS ? BROWSER_LIMITS[tier] : BROWSER_LIMITS.free, // null = unlimited
     tier,
@@ -182,16 +185,29 @@ async function authMe(request, env) {
   const user = await loadUser(env, session.email);
   const plan = planOf(user, env);
   const tier = tierOf(user, env);
+  const usage = await usageOf(env, user.email, tier);
+  const proUntil = plan === "pro" ? (user.pro_until ?? null) : null;
   return json({
     signedIn: true,
     user: { email: user.email, name: user.name ?? null, picture: user.picture ?? null },
+    // Flat mirrors of the entitlement fields so the account panel (and any
+    // other client) can read them without digging into user/usage.
+    email: user.email,
+    name: user.name ?? null,
+    picture: user.picture ?? null,
     plan,
     tier,
     billing_period: plan === "pro" ? tier : null,
-    pro_until: plan === "pro" ? (user.pro_until ?? null) : null,
+    pro_until: proUntil,
+    pro_until_iso: proUntil ? new Date(proUntil).toISOString() : null,
     waffo_plan: plan === "pro" ? tier : null,
     subscription: plan === "pro",
-    usage: await usageOf(env, user.email, tier),
+    cloud_used: usage.cloud_used,
+    cloud_limit: usage.cloud_limit,
+    cloud_remaining: usage.cloud_remaining,
+    cloud_file_max_minutes: usage.cloud_file_max_minutes,
+    browser_limit: usage.browser_limit, // minutes/month, null = unlimited
+    usage,
   });
 }
 
