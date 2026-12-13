@@ -354,13 +354,32 @@ footer .fl:hover{color:var(--accent)}
   function loadLibrary(){
     if (typeof transformers !== "undefined") return Promise.resolve();
     if (libPromise) return libPromise;
+    /* transformers.min.js is an ES module (it uses `export`), so it must be
+       loaded with dynamic import() -- a classic <script> tag throws
+       "Unexpected token 'export'" and leaves `transformers` undefined. */
     libPromise = (function tryNext(i){
-      if (i >= LIB_URLS.length){ return Promise.reject(new Error("The transcription library could not be loaded from any source. Check your connection and try again.")); }
-      return new Promise(function(resolve, reject){ var s = document.createElement("script"); s.src = LIB_URLS[i]; s.async = true; s.onload = function(){ resolve(); }; s.onerror = function(){ reject(new Error("CDN failed")); }; document.head.appendChild(s); }).then(function(){ if (typeof transformers === "undefined") return tryNext(i+1); }, function(){ return tryNext(i+1); });
+      if (i >= LIB_URLS.length){
+        libPromise = null; /* do not cache the failure: next click retries */
+        return Promise.reject(new Error("The transcription library could not be loaded from any source. Check your connection and try again."));
+      }
+      var url = LIB_URLS[i];
+      var timeout = new Promise(function(resolve, reject){
+        setTimeout(function(){ reject(new Error("CDN timeout")); }, 25000);
+      });
+      return Promise.race([import(url), timeout]).then(function(mod){
+        if (!mod || !mod.pipeline) return tryNext(i+1);
+        window.transformers = mod;
+        /* Point the ONNX WASM runtime at the CDN that actually answered,
+           instead of the library default (jsdelivr). */
+        try {
+          var wasm = mod.env.backends && mod.env.backends.onnx && mod.env.backends.onnx.wasm;
+          if (wasm) wasm.wasmPaths = url.replace(/transformers\.min\.js$/, "");
+        } catch(e){}
+      }, function(){ return tryNext(i+1); });
     })(0);
     return libPromise;
   }
-  function loadModel(modelId){
+    function loadModel(modelId){
     if (transcriber && loadedModel===modelId) return Promise.resolve(transcriber);
     setStage("Loading the transcription engine…", null, true);
     return loadLibrary().then(function(){
