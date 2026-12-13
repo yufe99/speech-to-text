@@ -2,7 +2,9 @@
    Backend contract (Pages Functions):
      GET  /api/auth/config   -> { sign_in_ready: boolean }
      GET  /api/auth/me       -> { signedIn, user: { email, name, picture }, plan: "free"|"pro",
-                                  pro_until?, usage: { cloud_used, cloud_limit } }   (cloud minutes)
+                                  tier: "free"|"monthly"|"yearly", pro_until?,
+                                  usage: { cloud_used, cloud_limit } }   (cloud minutes:
+                                  free trial 10/mo, monthly 300, yearly 600)
      POST /api/auth/logout   -> ends the session
      GET  /api/pay/status    -> { ready: boolean, test_mode: boolean }
      POST /api/waffo/checkout { plan: "monthly"|"yearly" } -> { checkout_url }
@@ -17,6 +19,7 @@
     signInReady: false,
     user: null,
     plan: "free",
+    tier: "free",             // free | monthly | yearly (billing period)
     proUntil: null,
     usage: null,              // { used, limit } cloud minutes this month
     payReady: false,
@@ -36,7 +39,11 @@
   }
   function cloudLimit() {
     if (state.usage && state.usage.limit != null) return state.usage.limit;
-    return state.plan === "pro" ? 3000 : 60;
+    return state.tier === "yearly" ? 600 : state.tier === "monthly" ? 300 : 10;
+  }
+  function planLabel() {
+    if (state.plan !== "pro") return "Free";
+    return state.tier === "yearly" ? "Pro Yearly" : "Pro Monthly";
   }
   function publish() {
     try {
@@ -80,7 +87,7 @@
       area.innerHTML =
         '<span class="stt-user" data-shipsite-account="signed-in">' + avatar +
         '<span class="stt-name">' + esc(name) + "</span>" +
-        '<span class="stt-badge">' + (state.plan === "pro" ? "Pro" : "Free") + "</span>" +
+        '<span class="stt-badge">' + planLabel() + "</span>" +
         '<span class="stt-usage" title="Cloud transcription minutes used this month">Cloud ' +
           fmtNum(used) + "/" + fmtNum(cloudLimit()) + " min</span>" +
         '<button type="button" class="stt-signout" id="sttSignOut" data-shipsite-sign-out="true">Sign out</button></span>';
@@ -108,6 +115,7 @@
         state.status = "signed-out";
         state.user = null;
         state.plan = "free";
+        state.tier = "free";
         state.proUntil = null;
         state.usage = null;
         renderAccount();
@@ -131,7 +139,7 @@
       var plan = btn.getAttribute("data-checkout-plan") || state.billing;
       if (state.status === "signed-in" && state.plan === "pro") {
         btn.disabled = true;
-        btn.textContent = "Current plan: Pro";
+        btn.textContent = "Current plan: " + planLabel();
         return;
       }
       if (!state.payReady) {
@@ -224,6 +232,8 @@
       picture: raw && typeof raw.picture === "string" ? raw.picture : null
     };
     state.plan = String(d.plan || (raw && raw.plan) || "free").toLowerCase() === "pro" ? "pro" : "free";
+    var tier = String(d.tier || d.billing_period || d.waffo_plan || "").toLowerCase();
+    state.tier = state.plan === "pro" ? (tier === "yearly" ? "yearly" : "monthly") : "free";
     state.proUntil = typeof d.pro_until === "number" ? d.pro_until : null;
     state.usage = readUsage(d);
     return true;
@@ -254,6 +264,7 @@
         state.status = "signed-out";
         state.user = null;
         state.plan = "free";
+        state.tier = "free";
         state.usage = null;
       }
       if (returned) {
