@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Speech to text pricing: the Free plan gives 90 minutes a month in your browser; Pro ($9.99/month) and Studio ($19.99/month) add cloud high-accuracy models, long files and batch work — both are coming soon and checkout is not open yet." />
+<meta name="description" content="Speech to text pricing: Free gives 90 browser minutes a month plus 60 cloud minutes when you sign in; Pro is $4.99/month or $39/year for 3,000 cloud minutes a month and single files up to 3 hours." />
 <title>Pricing — Speech to Text</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/pricing.html" />
 <link rel="icon" href="data:," />
@@ -63,8 +63,19 @@ footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;
 footer .fl:hover{color:var(--accent)}
 .foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
-.plans{display:grid;grid-template-columns:1fr;gap:16px;margin:26px 0 8px}
-@media(min-width:820px){.plans{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin:26px 0 8px;max-width:880px}
+.bill-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:26px 0 4px}
+.bill-toggle{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px;gap:4px}
+.bill-toggle button{font-family:var(--sans);font-weight:700;font-size:.93rem;border:1.5px solid transparent;border-radius:99px;background:none;color:var(--ink2);cursor:pointer;padding:0 20px;min-height:2.5rem}
+.bill-toggle button.on{border-color:var(--accent);color:var(--accent)}
+.bill-note{font-size:.9rem;color:var(--ink2)}
+.guide{display:grid;grid-template-columns:1fr;gap:16px;max-width:880px;margin:28px 0 8px}
+@media(min-width:820px){.guide{grid-template-columns:repeat(3,1fr)}}
+.guide>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.guide h3{margin:0 0 6px;font-size:1.05rem}
+.guide p{margin:0;color:var(--ink2);font-size:.93rem;line-height:1.6}
+#account-area{margin-left:auto}
+@media(min-width:820px){.plans{grid-template-columns:repeat(2,1fr);align-items:stretch}}
 .plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
 .plan.hot{border:2px solid var(--accent)}
 .plan .pop{position:absolute;top:-12px;right:20px;background:var(--card);border:1.5px solid var(--accent);color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
@@ -96,13 +107,14 @@ footer .fl:hover{color:var(--accent)}
       <a class="nl" href="privacy.html">Privacy</a>
       <a class="nl" href="pricing.html">Pricing</a>
     </nav>
+    <span id="account-area"></span>
   </div>
 </header>
 <main>
   <section class="hero">
     <div class="wrap">
       <h1>Free in your browser. Pro when you outgrow it.</h1>
-      <p class="lede">The Free plan runs entirely on your device, which is why it can be generous: 90 minutes a month, no account, no card. Paid plans add cloud high-accuracy models, long files and batch work — they are in development and not on sale yet: Pro $9.99/month, Studio $19.99/month, both coming soon.</p>
+      <p class="lede">Free gives you 90 browser minutes a month on your device — no account, no card — plus 60 cloud minutes a month when you sign in. Pro is cloud transcription for long files: $4.99/month or $39/year for 3,000 minutes a month, single files up to 3 hours.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="../index.html">Start transcribing — free</a>
         <a class="btn ghost" href="export.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Export formats</a>
@@ -112,62 +124,61 @@ footer .fl:hover{color:var(--accent)}
   <div class="wrap prose page-pad">
     <h2>The plans</h2>
     <ul>
-      <li><strong>Free — $0.</strong> In-browser Whisper transcription: 90 minutes per month, single file up to 30 minutes, MP3/MP4/WAV/M4A/WebM, timestamps and speaker labels, TXT/SRT/VTT export, files never leave your device. Available now.</li>
-      <li><strong>Pro — $9.99/month or $99/year.</strong> 600 minutes per month, cloud high-accuracy model, single file up to 3 hours, unlimited speakers, batch uploads, summaries and action items, DOCX and PDF export. Coming soon — checkout is not open yet.</li>
-      <li><strong>Studio — $19.99/month or $199/year.</strong> 2,000 minutes per month, single file up to 8 hours, 3 team seats, custom dictionary, API access and a commercial license. Coming soon — checkout is not open yet.</li>
+      <li><strong>Free — $0.</strong> Browser Whisper transcription: 90 minutes per month, single file up to 30 minutes, files never leave your device — plus 60 cloud minutes per month when you sign in, for trying long files.</li>
+      <li><strong>Pro — $4.99/month or $39/year.</strong> 3,000 cloud minutes per month, single cloud file up to 3 hours, timestamps on every line, TXT and SRT export from cloud results, and everything in Free.</li>
     </ul>
+    <div class="bill-row">
+      <div class="bill-toggle" role="group" aria-label="Billing period">
+        <button type="button" id="billMonthly" class="on" aria-pressed="true">Monthly</button>
+        <button type="button" id="billYearly" aria-pressed="false">Yearly</button>
+      </div>
+      <span class="bill-note">Yearly Pro is $39 — about $3.25 a month, the best value if you transcribe all year.</span>
+    </div>
     <div class="plans">
       <div class="plan">
         <span class="tag">Available now</span>
         <h3>Free</h3>
         <div class="price">$0</div>
+        <p class="hint">Browser transcription, plus a cloud trial</p>
         <ul>
-          <li>90 minutes per month, no sign-up</li>
-          <li>Single file up to 30 minutes</li>
+          <li>90 browser minutes per month, no sign-up</li>
+          <li>Single browser file up to 30 minutes</li>
+          <li>60 cloud minutes per month when you sign in</li>
           <li>MP3, MP4, WAV, M4A, WebM</li>
-          <li>Timestamps and speaker labels</li>
+          <li>Timestamps and speaker labels in browser mode</li>
           <li>Export TXT, SRT and VTT</li>
-          <li>Files never leave your device</li>
+          <li>Browser mode: files never leave your device</li>
         </ul>
         <a class="btn primary" href="../index.html">Start transcribing</a>
       </div>
       <div class="plan hot">
         <span class="pop">Most popular</span>
-        <span class="tag">Coming soon</span>
+        <span class="tag">Cloud transcription</span>
         <h3>Pro</h3>
-        <div class="price">$9.99<span> / month</span></div>
-        <p class="hint">or $99/year — about $8.25/month at launch</p>
+        <div class="price"><span data-m="$4.99" data-y="$39">$4.99</span><span data-m=" / month" data-y=" / year"> / month</span></div>
+        <p class="hint" data-m="$39/year (about $3.25/month) — best value all year" data-y="Billed once a year — about $3.25/month">$39/year (about $3.25/month) — best value all year</p>
         <ul>
-          <li>600 minutes per month</li>
-          <li>Cloud high-accuracy model</li>
-          <li>Single file up to 3 hours</li>
-          <li>Unlimited speakers, batch uploads</li>
-          <li>Summaries, keywords and action items</li>
-          <li>DOCX and PDF export, history and share links</li>
+          <li>3,000 cloud minutes per month</li>
+          <li>Single cloud file up to 3 hours (25 MB max)</li>
+          <li>Everything in Free, including browser mode</li>
+          <li>Timestamps on every line</li>
+          <li>Export TXT and SRT from cloud results</li>
+          <li>Cloud files deleted after processing</li>
         </ul>
-        <button class="btn ghost" disabled>Coming soon — not on sale yet</button>
-      </div>
-      <div class="plan">
-        <span class="tag">Coming soon</span>
-        <h3>Studio</h3>
-        <div class="price">$19.99<span> / month</span></div>
-        <p class="hint">or $199/year — about $16.58/month at launch</p>
-        <ul>
-          <li>2,000 minutes per month</li>
-          <li>Everything in Pro</li>
-          <li>Single file up to 8 hours</li>
-          <li>3 team seats included</li>
-          <li>Custom dictionary for names and terms</li>
-          <li>API access and commercial license</li>
-        </ul>
-        <button class="btn ghost" disabled>Coming soon — not on sale yet</button>
+        <button type="button" class="btn primary" id="proCheckoutBtn" disabled>Coming soon</button>
+        <p class="pay-notice" id="payNotice" role="status"></p>
       </div>
     </div>
+    <section class="guide" aria-label="Which plan fits">
+      <div><h3>Occasional recording?</h3><p>Stay on Free. Browser mode covers 90 minutes a month with nothing uploaded, and signing in adds 60 cloud minutes for the odd long file.</p></div>
+      <div><h3>Long files every month?</h3><p>Pro monthly at $4.99 gives you 3,000 cloud minutes and single files up to 3 hours — pay month by month while the work lasts.</p></div>
+      <div><h3>Transcribing all year?</h3><p>Pro yearly at $39 works out to about $3.25 a month for the same 3,000 cloud minutes — the best value if this is a weekly habit.</p></div>
+    </section>
     <h2>What you pay for</h2>
-    <p>The Free plan gives you the complete core tool — upload, transcription, timestamps, speaker labels, editing and all three export formats — and everything in it stays free, because the Whisper model runs on your device and there is no server bill to pass on. Pro and Studio charge for the work your device cannot do: a much larger cloud model on a GPU server, files up to 3 or 8 hours, batch work, summaries, team seats and an API. You are paying for compute and convenience, never for the basics.</p>
-    <div class="callout"><p><strong>Checkout is not open yet.</strong> Pro ($9.99/month) and Studio ($19.99/month) are coming soon — there is nothing to buy and no payment to make on this page. Free needs no checkout at all: 90 minutes a month, no account, no card. When Pro and Studio launch, this page will say so plainly.</p></div>
+    <p>The Free plan gives you the complete core tool — transcription, timestamps, speaker labels, editing and all three export formats — and everything in it stays free, because in browser mode the Whisper model runs on your device and there is no server bill to pass on. Pro charges for the work your device cannot do well: a larger cloud model, 3,000 cloud minutes a month and single files up to 3 hours. You are paying for compute and convenience, never for the basics.</p>
+    <div class="callout"><p><strong>Two modes, stated plainly.</strong> Browser mode never uploads your file. Cloud mode uploads it for transcription and deletes it after processing. Start with the 60 free cloud minutes a month when you sign in, and upgrade to Pro only when that stops being enough.</p></div>
     <h2>Compare the export formats</h2>
-    <p>Every plan exports TXT, SRT and VTT today. DOCX and PDF export is part of the Pro plan when it launches — see the <a href="export.html">export guide</a> for what each format is for.</p>
+    <p>Browser mode exports TXT, SRT and VTT on every plan; cloud results export TXT and SRT with timestamps. See the <a href="export.html">export guide</a> for what each format is for.</p>
     <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
   </div>
   <div class="wrap">
@@ -193,7 +204,7 @@ footer .fl:hover{color:var(--accent)}
   <div class="foot-inner">
     <div>
       <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
-      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js in browser mode — files are never uploaded. Cloud mode uploads your file for transcription and deletes it after processing. Free plan: 90 browser minutes/month plus 60 cloud minutes/month with sign-in.</p>
     </div>
     <div>
       <h4>Tools</h4>
@@ -220,5 +231,6 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </div>
 </footer>
+  <script src="../assets/account.js"></script>
 </body>
 </html>
