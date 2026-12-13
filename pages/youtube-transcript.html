@@ -302,7 +302,7 @@ footer .fl:hover{color:var(--accent)}
     transcribeBtn.disabled = true;
     probeDuration(file).then(function(d){
       fileDuration = d;
-      $("fmeta").textContent = fmtSize(file.size) + (d ? " ﾷ "+fmtTime(d) : "");
+      $("fmeta").textContent = fmtSize(file.size) + (d ? " · "+fmtTime(d) : "");
       if (d > FREE_FILE_MAX_SEC){ showWarn("This file is "+fmtTime(d)+" long. Files can be up to 30 minutes each — trim it to continue. You can still transcribe the first 30 minutes."); }
       transcribeBtn.disabled = false;
     });
@@ -496,7 +496,7 @@ footer .fl:hover{color:var(--accent)}
         usedSec += limitSec; updateUsage();
         var mins = Math.round((Date.now()-t0)/1000);
         setStage("Done — "+segments.length+" lines transcribed in "+mins+"s.", 100, false);
-        $("resultMeta").textContent = currentFile.name+" ﾷ "+fmtTime(limitSec)+" transcribed ﾷ Whisper runs on your device";
+        $("resultMeta").textContent = currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
         if (dec.duration > limitSec + 0.5){ showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (30-minute file limit)."); }
       });
     }).catch(function(e){
