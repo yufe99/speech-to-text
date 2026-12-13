@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Free speech to text in two modes: browser Whisper transcription that never uploads your file (90 minutes a month), plus cloud transcription for long files — 60 free minutes a month when you sign in, Pro $4.99/month for 3,000 cloud minutes." />
+    <meta name="description" content="Free speech to text in two modes: browser Whisper transcription that never uploads your file (60 minutes a month), plus cloud transcription for long files — 10 free trial minutes a month when you sign in, Pro Monthly $4.99 for 300 cloud minutes or Pro Yearly $39 for 600." />
     <link rel="icon" href="data:," />
     <title>Speech to Text — Free Browser Transcription</title>
     <link rel="canonical" href="https://speechtotext.biz/" />
@@ -335,7 +335,7 @@
                   <button class="btn primary block" id="transcribeBtn" disabled>Transcribe</button>
                   <button class="btn ghost block" id="demoBtn" type="button">Try a demo transcript</button>
                   <div class="usage">
-                    Free plan: <b id="usageText">0 of 90 min used</b> (per month)
+                    Free plan: <b id="usageText">0 of 60 min used</b> (browser minutes per month)
                     <div class="bar"><i id="usageBar"></i></div>
                   </div>
                 </div>
@@ -382,7 +382,7 @@
 
           <div class="tool cloud-tool" id="cloudTool">
             <h2 class="col-title">Cloud transcription</h2>
-            <p class="hint">Cloud mode is for long files and a larger model: your file is <strong>uploaded for transcription and deleted after processing</strong>. Sign in for 60 free cloud minutes a month; Pro raises that to 3,000 cloud minutes a month with single files up to 3 hours (25 MB max per file — compress long recordings to mono MP3/Opus first). Cloud results carry timestamps without speaker labels. Browser mode above never uploads anything.</p>
+            <p class="hint">Cloud mode is for long files and a larger model: your file is <strong>uploaded for transcription and deleted after processing</strong>. Sign in for a 10-minute cloud trial each month (single file up to 15 minutes); Pro Monthly includes 300 cloud minutes a month with single files up to 1 hour, Pro Yearly 600 cloud minutes with single files up to 3 hours (25 MB max per file — compress long recordings to mono MP3/Opus first). Browser minutes are unlimited on Pro. Cloud results carry timestamps without speaker labels. Browser mode above never uploads anything.</p>
             <p class="hint" id="cloudLogin" role="status"></p>
             <div class="cloud-row">
               <button type="button" class="btn ghost" id="cloudChoose">Choose a file for cloud</button>
@@ -415,7 +415,7 @@
               <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Speaker labels you can fix</h3><p>Speech segments are labeled Speaker 1 to 4, guessed from pauses in the conversation. Tap a label to correct it — the correction carries into every export.</p></div></div>
               <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Editing in place</h3><p>Click any sentence in the transcript and fix a word or a name before you export. What you see is exactly what downloads.</p></div></div>
               <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>TXT, SRT and VTT export</h3><p>Download a clean TXT transcript for notes and documents, or SRT / VTT subtitle files ready for YouTube, your LMS or your video editor.</p></div></div>
-              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>90 browser minutes + 60 cloud minutes free</h3><p>The Free plan covers 90 browser minutes a month with files up to 30 minutes each — no sign-up and no credit card. Sign in and you also get 60 cloud minutes a month to try long files.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>60 browser minutes + 10 cloud trial minutes free</h3><p>The Free plan covers 60 browser minutes a month with files up to 30 minutes each — no sign-up and no credit card. Sign in and you also get 10 cloud trial minutes a month to try long files.</p></div></div>
             </div>
           </section>
 
@@ -451,8 +451,8 @@
             <p>Automatic transcription is not a court reporter, and this tool would rather say so plainly than oversell itself.</p>
             <ul>
               <li><strong>The first browser transcription downloads the model.</strong> Whisper is fetched once (about 40–75 MB depending on the model) and cached by your browser, so later visits start immediately. In browser mode only the model travels over the network — never your audio.</li>
-              <li><strong>The 90-minute counter lives in this tab.</strong> Your free-plan minute counter is kept in this tab's memory only. It is not an account, it is not sent anywhere, and closing the tab resets it.</li>
-              <li><strong>Browser files are capped at 30 minutes.</strong> In browser mode a single file can be up to 30 minutes long and a longer file is transcribed up to the limit. Cloud mode takes single files up to 3 hours on Pro.</li>
+              <li><strong>The 60-minute counter lives in this tab.</strong> Your free-plan minute counter is kept in this tab's memory only. It is not an account, it is not sent anywhere, and closing the tab resets it.</li>
+              <li><strong>Browser files are capped at 30 minutes.</strong> In browser mode a single file can be up to 30 minutes long and a longer file is transcribed up to the limit. Cloud mode takes single files up to 1 hour on Pro Monthly and 3 hours on Pro Yearly.</li>
               <li><strong>Clear speech transcribes best.</strong> Background noise, heavy accents, quiet speakers and people talking over each other will lower accuracy on any model. Names, places and jargon are where mistakes cluster — do a find-and-replace pass for key terms.</li>
               <li><strong>Speaker labels are a starting point.</strong> They are inferred from pauses, not professional diarization, and are meant to be corrected by you with one tap.</li>
               <li><strong>Your device sets the speed.</strong> Transcription runs on your hardware, so a long file on an older phone can be slow, and very large files can exceed a device's memory — the Tiny model or a shorter file usually fixes that.</li>
@@ -494,10 +494,10 @@
 
           <section class="block faq">
             <h2 class="sec">Questions</h2>
-            <details><summary>Is it really free?</summary><p>Yes — the Free plan gives you 90 browser minutes a month, no account and no credit card, because the AI runs on your own device. Sign in and you also get 60 cloud minutes a month free. Pro ($4.99/month or $39/year) raises cloud transcription to 3,000 minutes a month.</p></details>
+            <details><summary>Is it really free?</summary><p>Yes — the Free plan gives you 60 browser minutes a month, no account and no credit card, because the AI runs on your own device. Sign in and you also get a 10-minute cloud trial each month. Pro makes browser minutes unlimited and raises cloud transcription to 300 minutes a month on Monthly ($4.99/month) or 600 on Yearly ($39/year).</p></details>
             <details><summary>Where does my recording go?</summary><p>In browser mode, nowhere: the file stays on your device and is decoded and transcribed inside this browser tab. In cloud mode, the file is uploaded for transcription and deleted after processing. See the Privacy page for the full explanation.</p></details>
             <details><summary>How accurate is it?</summary><p>Whisper is strong on clear speech in quiet rooms. The Tiny model is the fastest and works best for clean English; the Base model in the dropdown is slower but more accurate. Background noise, heavy accents and overlapping speakers will lower accuracy on any plan.</p></details>
-            <details><summary>What is the 30-minute file limit?</summary><p>That is the browser-mode limit: a single file up to 30 minutes, 90 minutes total per month. Cloud mode takes longer files — up to 3 hours for a single file on Pro, with 60 free cloud minutes a month when you sign in.</p></details>
+            <details><summary>What is the 30-minute file limit?</summary><p>That is the browser-mode limit on Free: a single file up to 30 minutes, 60 minutes total per month (Pro browser minutes are unlimited). Cloud mode takes longer files — a 10-minute trial each month when you sign in (single file up to 15 minutes), up to 1 hour per file on Pro Monthly and 3 hours on Pro Yearly.</p></details>
             <details><summary>Can it tell speakers apart?</summary><p>The on-device model labels speech segments and guesses speaker turns from pauses in the conversation. It is a starting point, not professional diarization — you can correct any label with one tap, and the correction carries into your exports.</p></details>
           </section>
         </div>
@@ -593,7 +593,7 @@
           <div class="wrap-wide hero-grid single">
             <div class="hero-copy">
               <h1>Free in your browser. Pro when you outgrow it.</h1>
-              <p class="hero-lede">Free gives you 90 browser minutes a month on your device — no account, no card — plus 60 cloud minutes a month when you sign in. Pro is cloud transcription for long files: 3,000 minutes a month, single files up to 3 hours.</p>
+              <p class="hero-lede">Free gives you 60 browser minutes a month on your device — no account, no card — plus a 10-minute cloud trial each month when you sign in. Pro makes browser minutes unlimited and adds cloud transcription for long files: 300 minutes a month on Monthly, 600 on Yearly.</p>
             </div>
           </div>
         </section>
@@ -606,9 +606,9 @@
               <div class="price">$0</div>
               <p class="hint">Browser transcription, plus a cloud trial</p>
               <ul>
-                <li>90 browser minutes per month, no sign-up</li>
+                <li>60 browser minutes per month, no sign-up</li>
                 <li>Single browser file up to 30 minutes</li>
-                <li>60 cloud minutes per month when you sign in</li>
+                <li>10 cloud trial minutes per month when you sign in (single file up to 15 minutes)</li>
                 <li>MP3, MP4, WAV, M4A, WebM</li>
                 <li>Timestamps and speaker labels in browser mode</li>
                 <li>Export TXT, SRT and VTT</li>
@@ -622,9 +622,10 @@
               <div class="price"><span class="amt">$4.99</span><span class="per"> / month</span></div>
               <p class="hint">Billed monthly — cancel anytime</p>
               <ul>
-                <li>3,000 cloud minutes per month</li>
-                <li>Single cloud file up to 3 hours (25 MB max)</li>
-                <li>Everything in Free, including browser mode</li>
+                <li>Unlimited browser minutes</li>
+                <li>300 cloud minutes per month</li>
+                <li>Single cloud file up to 1 hour (25 MB max)</li>
+                <li>Everything in Free</li>
                 <li>Timestamps on every line</li>
                 <li>Export TXT and SRT from cloud results</li>
                 <li>Cloud files deleted after processing</li>
@@ -638,9 +639,10 @@
               <div class="price"><span class="amt">$39</span><span class="per"> / year</span></div>
               <p class="hint">About $3.25/month, billed once a year</p>
               <ul>
-                <li>3,000 cloud minutes per month</li>
+                <li>Unlimited browser minutes</li>
+                <li>600 cloud minutes per month</li>
                 <li>Single cloud file up to 3 hours (25 MB max)</li>
-                <li>Everything in Free, including browser mode</li>
+                <li>Everything in Free</li>
                 <li>Timestamps on every line</li>
                 <li>Export TXT and SRT from cloud results</li>
                 <li>Cloud files deleted after processing</li>
@@ -651,9 +653,9 @@
           <p class="pay-notice" id="payNotice" role="status"></p>
 
           <section class="guide" aria-label="Which plan fits">
-            <div><h3>Occasional recording?</h3><p>Stay on Free. Browser mode covers 90 minutes a month with nothing uploaded, and signing in adds 60 cloud minutes for the odd long file.</p></div>
-            <div><h3>Long files every month?</h3><p>Pro monthly at $4.99 gives you 3,000 cloud minutes and single files up to 3 hours — pay month by month while the work lasts.</p></div>
-            <div><h3>Transcribing all year?</h3><p>Pro yearly at $39 works out to about $3.25 a month for the same 3,000 cloud minutes — the best value if this is a weekly habit.</p></div>
+            <div><h3>Occasional recording?</h3><p>Stay on Free. Browser mode covers 60 minutes a month with nothing uploaded, and signing in adds a 10-minute cloud trial for the odd file.</p></div>
+            <div><h3>Long files every month?</h3><p>Pro Monthly at $4.99 gives you unlimited browser minutes, 300 cloud minutes and single cloud files up to 1 hour — pay month by month while the work lasts.</p></div>
+            <div><h3>Transcribing all year?</h3><p>Pro Yearly at $39 works out to about $3.25 a month for double the cloud minutes (600 a month) and single files up to 3 hours — the best value if this is a weekly habit.</p></div>
           </section>
         </div>
 
@@ -665,9 +667,9 @@
                 <thead><tr><th scope="col">&nbsp;</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
                 <tbody>
                   <tr><th scope="row">Price</th><td>$0</td><td>$4.99/month or $39/year</td></tr>
-                  <tr><th scope="row">Browser minutes per month</th><td>90</td><td>90</td></tr>
-                  <tr><th scope="row">Cloud minutes per month</th><td>60 with sign-in</td><td>3,000</td></tr>
-                  <tr><th scope="row">Single file up to</th><td>30 minutes in browser mode</td><td>3 hours in cloud mode</td></tr>
+                  <tr><th scope="row">Browser minutes per month</th><td>60</td><td>Unlimited</td></tr>
+                  <tr><th scope="row">Cloud minutes per month</th><td>10 trial minutes with sign-in</td><td>300 Monthly / 600 Yearly</td></tr>
+                  <tr><th scope="row">Single file up to</th><td>30 minutes in browser mode, 15 minutes in cloud trial</td><td>1 hour Monthly / 3 hours Yearly in cloud mode</td></tr>
                   <tr><th scope="row">Where your file goes</th><td>Browser mode: never uploaded. Cloud mode: uploaded, deleted after processing</td><td>Same two modes, with the full cloud allowance</td></tr>
                   <tr><th scope="row">Timestamps</th><td class="yes">✓</td><td class="yes">✓</td></tr>
                   <tr><th scope="row">Export</th><td>TXT, SRT &amp; VTT</td><td>TXT, SRT &amp; VTT</td></tr>
@@ -679,14 +681,14 @@
           <section class="block limits">
             <h2 class="sec">A note on what you pay for</h2>
             <p>The Free plan gives you the complete core tool — transcription, timestamps, speaker labels, editing and all three export formats — and <strong>everything in the Free plan stays free</strong>. Browser mode can afford to be generous: the Whisper model runs on your device, so there is no server bill to pass on to you.</p>
-            <p>What Pro charges for is the work your device cannot do well: a larger cloud model, 3,000 cloud minutes a month and single files up to 3 hours. You are paying for compute and convenience, never for the basics.</p>
-            <p>Start with the free cloud trial: sign in, run a long file through cloud mode, and upgrade only when 60 minutes a month stops being enough.</p>
+            <p>What Pro charges for is the work your device cannot do well: unlimited browser minutes, a larger cloud model (300 cloud minutes a month on Monthly, 600 on Yearly) and longer single files. You are paying for compute and convenience, never for the basics.</p>
+            <p>Start with the free cloud trial: sign in, try cloud mode on a short file, and upgrade when the 10 trial minutes or the 60 browser minutes stop being enough.</p>
           </section>
 
           <section class="block faq">
             <h2 class="sec">Pricing questions</h2>
-            <details><summary>Is the Free plan really free?</summary><p>Yes — 90 minutes a month, no account and no credit card, and the core features in it stay free. Because the AI runs on your own device, there is no server bill to pass on to you.</p></details>
-            <details><summary>Monthly or yearly Pro?</summary><p>Monthly at $4.99 suits a busy season — pay while the long files last. Yearly at $39 (about $3.25 a month) is the best value if you transcribe all year. Both include the same 3,000 cloud minutes a month.</p></details>
+            <details><summary>Is the Free plan really free?</summary><p>Yes — 60 browser minutes a month, no account and no credit card, and the core features in it stay free. Because the AI runs on your own device, there is no server bill to pass on to you.</p></details>
+            <details><summary>Monthly or yearly Pro?</summary><p>Monthly at $4.99 suits a busy season — unlimited browser minutes plus 300 cloud minutes a month, single cloud files up to 1 hour. Yearly at $39 (about $3.25 a month) doubles cloud minutes to 600 a month and takes single files up to 3 hours — the best value if you transcribe all year.</p></details>
             <details><summary>Why does the paid plan exist at all?</summary><p>A larger cloud model is faster on long files and more accurate with noise and accents, and running it costs real money per minute. That compute is what the subscription pays for.</p></details>
             <details><summary>Does paying change where my files go?</summary><p>Only when you choose cloud mode: the file is uploaded for transcription and deleted after processing. Browser mode never uploads anything, on Free or Pro.</p></details>
           </section>
@@ -702,7 +704,7 @@
           <h2>Browser model vs. cloud model</h2>
           <ul>
             <li><strong>Browser model (this site, Free):</strong> Whisper Tiny or Base, downloaded once and cached by your browser. Private and free, but limited by your device's speed and memory — hence the 30-minute file limit.</li>
-            <li><strong>Cloud model (free trial, then Pro):</strong> a larger Whisper model on a server. Faster on long files, more accurate with noise and accents, single files up to 3 hours on Pro — and what the subscription pays for. Files are uploaded for transcription and deleted after processing.</li>
+            <li><strong>Cloud model (free trial, then Pro):</strong> a larger Whisper model on a server. Faster on long files, more accurate with noise and accents, single files up to 1 hour on Pro Monthly and 3 hours on Pro Yearly — and what the subscription pays for. Files are uploaded for transcription and deleted after processing.</li>
           </ul>
           <h2>Honest limits</h2>
           <p>Automatic transcription is not a court reporter. Expect errors with background noise, crosstalk, quiet speakers and specialized vocabulary. Speaker labels here are inferred from pauses and are meant to be corrected by you. Always verify important quotes against the original audio — every line of the transcript is timestamped to make that easy.</p>
@@ -747,8 +749,8 @@
           <p>By using Speech to Text you agree to these terms. If you do not agree, please do not use the service.</p>
           <h2>The service</h2>
           <ul>
-            <li>Speech to Text provides automatic speech transcription in two modes: browser mode, which runs on your device, and cloud mode, which uploads your file for transcription and deletes it after processing. The Free plan includes 90 browser minutes per month (30-minute single-file limit) and 60 cloud minutes per month when you sign in, provided as-is and at no charge.</li>
-            <li>Pro is $4.99/month or $39/year for 3,000 cloud minutes per month with single cloud files up to 3 hours, billed as a subscription until cancelled.</li>
+            <li>Speech to Text provides automatic speech transcription in two modes: browser mode, which runs on your device, and cloud mode, which uploads your file for transcription and deletes it after processing. The Free plan includes 60 browser minutes per month (30-minute single-file limit) and a 10-minute cloud trial per month when you sign in (15-minute single-file limit), provided as-is and at no charge.</li>
+            <li>Pro Monthly is $4.99/month for unlimited browser minutes and 300 cloud minutes per month (single cloud file up to 1 hour); Pro Yearly is $39/year for unlimited browser minutes and 600 cloud minutes per month (single cloud file up to 3 hours), billed as a subscription until cancelled.</li>
             <li>We may change features, limits or pricing for future versions with notice on this page.</li>
           </ul>
           <h2>Acceptable use</h2>
@@ -785,7 +787,7 @@
       <div class="wrap-wide foot-grid">
         <div>
           <div class="foot-brand"><span class="brand" style="padding:0"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>Speech to Text</div>
-          <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js in browser mode — files are never uploaded. Cloud mode uploads your file for transcription and deletes it after processing. Free plan: 90 browser minutes/month plus 60 cloud minutes/month with sign-in.</p>
+          <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js in browser mode — files are never uploaded. Cloud mode uploads your file for transcription and deletes it after processing. Free plan: 60 browser minutes/month plus 10 cloud trial minutes/month with sign-in.</p>
         </div>
         <div>
           <h4>Transcription</h4>
@@ -872,7 +874,8 @@
 
 
       /* ---------- State ---------- */
-      var FREE_LIMIT_SEC = 90*60, FREE_FILE_MAX_SEC = 30*60;
+      var FREE_LIMIT_SEC = 60*60, FREE_FILE_MAX_SEC = 30*60;
+      var browserUnlimited = false; // Pro: unlimited browser minutes (account.js event)
       var usedSec = 0;
       var currentFile = null, fileDuration = 0, objectUrl = null;
       var segments = []; // {start,end,speaker,text}
@@ -915,10 +918,19 @@
         $("statWords").textContent = words.toLocaleString("en-US");
       }
       function updateUsage(){
-        $("usageText").textContent = Math.floor(usedSec/60)+" of 90 min used";
-        $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%";
+        if (browserUnlimited){
+          $("usageText").textContent = "Pro — unlimited browser minutes";
+          $("usageBar").style.width = "0%";
+        } else {
+          $("usageText").textContent = Math.floor(usedSec/60)+" of 60 min used";
+          $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%";
+        }
         updateStats();
       }
+      document.addEventListener("stt:account", function(e){
+        browserUnlimited = !!(e.detail && e.detail.plan === "pro");
+        updateUsage();
+      });
 
       /* ---------- File handling ---------- */
       function probeDuration(file){
@@ -948,7 +960,7 @@
           fileDuration = d;
           $("fmeta").textContent = fmtSize(file.size) + (d ? " · "+fmtTime(d) : "");
           if (d > FREE_FILE_MAX_SEC){
-            showWarn("This file is "+fmtTime(d)+" long. Browser mode covers up to 30 minutes per file — trim it, transcribe the first 30 minutes here, or use cloud transcription below (single files up to 3 hours on Pro).");
+            showWarn("This file is "+fmtTime(d)+" long. Browser mode covers up to 30 minutes per file — trim it, transcribe the first 30 minutes here, or use cloud transcription below (single files up to 1 hour on Pro Monthly, 3 hours on Pro Yearly).");
           }
           transcribeBtn.disabled = false;
         });
@@ -1138,8 +1150,8 @@
       function transcribe(){
         if (busy || !currentFile) return;
         hideErr(); hideWarn();
-        var remaining = FREE_LIMIT_SEC - usedSec;
-        if (remaining <= 0){ showErr("You have used up your 90 free browser minutes for this month. Sign in for 60 free cloud minutes, or upgrade to Pro for 3,000 cloud minutes a month."); return; }
+        var remaining = browserUnlimited ? Infinity : FREE_LIMIT_SEC - usedSec;
+        if (remaining <= 0){ showErr("You have used up your 60 free browser minutes for this month. Sign in for a 10-minute cloud trial, or upgrade to Pro for unlimited browser minutes plus 300 cloud minutes a month (600 on Yearly)."); return; }
         busy = true; transcribeBtn.disabled = true;
         var modelId = $("modelSel").value;
         var t0 = Date.now();
@@ -1183,7 +1195,7 @@
             setStage("Done — "+segments.length+" lines transcribed in "+mins+"s.", 100, false);
             $("resultMeta").textContent = currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
             if (dec.duration > limitSec + 0.5){
-              showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (browser-mode limit). Cloud transcription below covers full-length files — up to 3 hours on Pro.");
+              showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (browser-mode limit). Cloud transcription below covers full-length files — up to 1 hour on Pro Monthly, 3 hours on Pro Yearly.");
             }
           });
         }).catch(function(e){
@@ -1259,7 +1271,7 @@
       route();
     })();
     </script>
-    <script src="/assets/account.js?v=20261213-yearly"></script>
+    <script src="/assets/account.js?v=20261213-limits"></script>
     <script>
     (function(){
       "use strict";
@@ -1287,17 +1299,20 @@
         var a = account();
         if (a.status === "signed-in"){
           var used = a.usage ? a.usage.used : 0;
-          var limit = a.usage && a.usage.limit != null ? a.usage.limit : (a.plan === "pro" ? 3000 : 60);
-          login.textContent = "Signed in (" + (a.plan === "pro" ? "Pro" : "Free") + ") — cloud usage " +
+          var limit = a.usage && a.usage.limit != null ? a.usage.limit
+            : (a.tier === "yearly" ? 600 : a.tier === "monthly" ? 300 : 10);
+          var label = a.plan === "pro" ? (a.tier === "yearly" ? "Pro Yearly" : "Pro Monthly") : "Free";
+          login.textContent = "Signed in (" + label + ") — cloud usage " +
             used + "/" + limit + " minutes this month.";
         } else if (a.status === "signed-out" && a.signInReady){
-          login.innerHTML = 'Cloud transcription needs an account: <a href="/api/auth/google/start?returnTo=/">sign in</a> for 60 free cloud minutes a month.';
+          login.innerHTML = 'Cloud transcription needs an account: <a href="/api/auth/google/start?returnTo=/">sign in</a> for 10 free cloud trial minutes a month.';
         } else if (a.status === "signed-out"){
           login.textContent = "Cloud sign-in is coming soon — browser mode above works now, no account needed.";
         } else {
           login.textContent = "";
         }
-        btn.disabled = busy || !file || a.status !== "signed-in" || duration > 3*3600;
+        var fileMaxSec = a.tier === "yearly" ? 3*3600 : a.tier === "monthly" ? 3600 : 15*60;
+        btn.disabled = busy || !file || a.status !== "signed-in" || duration > fileMaxSec;
       }
       document.addEventListener("stt:account", renderLogin);
 
@@ -1315,7 +1330,7 @@
           meta.textContent = file.name + " · " + fmtSize(file.size) +
             (duration ? " · " + fmtTime(duration) : "");
           if (duration > 3*3600) showErr("This file is " + fmtTime(duration) +
-            " long — cloud transcription takes single files up to 3 hours. Please split it and try again.");
+            " long — cloud transcription takes single files up to 15 minutes on the free trial, 1 hour on Pro Monthly and 3 hours on Pro Yearly. Please split it and try again.");
           renderLogin();
         };
         probe.onloadedmetadata = function(){
@@ -1384,7 +1399,7 @@
               return;
             }
             if (res.status === 402){
-              showErr(d.hint || "You have used up your cloud minutes for this month. Pro gives you 3,000 cloud minutes a month — see Pricing above.");
+              showErr(d.hint || "You have used up your cloud minutes for this month. Pro Monthly gives you 300 cloud minutes a month, Pro Yearly 600 — see Pricing above.");
               return;
             }
             if (!res.ok){
@@ -1392,7 +1407,7 @@
                 transcription_not_configured: "Cloud transcription is being activated — please try again soon. Browser mode above works now.",
                 rate_limited: "Too many cloud requests in the last hour — please wait a bit and try again.",
                 file_too_large: "Cloud transcription accepts files up to 25 MB. Compress or split the recording and try again.",
-                duration_too_long: "Cloud transcription accepts single files up to 3 hours. Split longer recordings into parts.",
+                duration_too_long: "That file is longer than your plan's single-file cloud limit (15 minutes free trial, 1 hour Pro Monthly, 3 hours Pro Yearly). Split it into parts or upgrade.",
                 file_empty: "That file appears to be empty — please choose another recording."
               };
               showErr(d.hint || friendly[d.error] || d.message ||
