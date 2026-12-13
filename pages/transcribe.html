@@ -310,7 +310,7 @@ footer .fl:hover{color:var(--accent)}
     transcribeBtn.disabled = true;
     probeDuration(file).then(function(d){
       fileDuration = d;
-      $("fmeta").textContent = fmtSize(file.size) + (d ? " ﾷ "+fmtTime(d) : "");
+      $("fmeta").textContent = fmtSize(file.size) + (d ? " · "+fmtTime(d) : "");
       if (d > FREE_FILE_MAX_SEC){ showWarn("This file is "+fmtTime(d)+" long. The Free plan covers up to 30 minutes per file — trim it, or wait for Pro (up to 3 hours, coming soon). You can still transcribe the first 30 minutes."); }
       transcribeBtn.disabled = false;
     });
@@ -504,7 +504,7 @@ footer .fl:hover{color:var(--accent)}
         usedSec += limitSec; updateUsage();
         var mins = Math.round((Date.now()-t0)/1000);
         setStage("Done — "+segments.length+" lines transcribed in "+mins+"s.", 100, false);
-        $("resultMeta").textContent = currentFile.name+" ﾷ "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
+        $("resultMeta").textContent = currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
         if (dec.duration > limitSec + 0.5){ showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (Free plan limit). Pro will cover full-length files — coming soon."); }
       });
     }).catch(function(e){
