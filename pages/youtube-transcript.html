@@ -113,7 +113,7 @@ footer .fl:hover{color:var(--accent)}
             <button class="btn primary block" id="transcribeBtn" disabled>Transcribe</button>
             <button class="btn ghost block" id="demoBtn" type="button">Try a demo transcript</button>
             <div class="usage">
-              Usage this month: <b id="usageText">0 of 90 min used</b>
+              Usage this month: <b id="usageText">0 of 60 min used</b>
               <div class="bar"><i id="usageBar"></i></div>
             </div>
           </div>
@@ -187,7 +187,7 @@ footer .fl:hover{color:var(--accent)}
       <li><strong>Can I paste a YouTube URL instead of uploading a file?</strong> No. The tool requires a video file on your device — MP4, WebM or MOV. We do not fetch or download videos from YouTube links.</li>
       <li><strong>Does the transcript keep its timestamps in the export?</strong> Yes. The TXT export carries a timestamp and speaker label on every line; the SRT and VTT exports carry the timestamps the player needs to sync subtitles.</li>
       <li><strong>Does my video get uploaded to a server?</strong> No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</li>
-      <li><strong>How long a video can I transcribe?</strong> The Free plan covers files up to 30 minutes each, 90 minutes per month. Longer videos can be trimmed into parts, or transcribed up to the limit.</li>
+      <li><strong>How long a video can I transcribe?</strong> The Free plan covers files up to 30 minutes each, 60 browser minutes per month. Longer videos can be trimmed into parts, or transcribed up to the limit.</li>
       <li><strong>Why does my youtube transcript have speaker labels?</strong> The tool guesses speaker turns from pauses in the conversation. They are a starting point, not studio diarization — correct any label with one tap and the fix carries into every export.</li>
       <li><strong>Which export should I use for YouTube?</strong> SRT for maximum compatibility, VTT if your player prefers it. Both are accepted by YouTube's subtitle uploader.</li>
     </ul>
@@ -223,7 +223,7 @@ footer .fl:hover{color:var(--accent)}
   <div class="foot-inner">
     <div>
       <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
-      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 60 browser minutes/month, single file up to 30 minutes, no account required.</p>
     </div>
     <div>
       <h4>Tools</h4>
@@ -255,7 +255,7 @@ footer .fl:hover{color:var(--accent)}
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var FREE_LIMIT_SEC = 90*60, FREE_FILE_MAX_SEC = 30*60;
+  var FREE_LIMIT_SEC = 60*60, FREE_FILE_MAX_SEC = 30*60;
   var usedSec = 0;
   var currentFile = null, fileDuration = 0, objectUrl = null;
   var segments = [];
@@ -275,7 +275,7 @@ footer .fl:hover{color:var(--accent)}
   function fmtClock(s){ var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = Math.floor(s%60); function p(n,l){ n=""+n; while(n.length<l) n="0"+n; return n; } return p(h,2)+":"+p(m,2)+":"+p(sec,2); }
   function fmtSize(b){ if (b>1048576) return (b/1048576).toFixed(1)+" MB"; if (b>1024) return Math.round(b/1024)+" KB"; return b+" B"; }
   function updateStats(){ var mins = usedSec/60; $("statMinutes").textContent = (Math.round(mins*10)/10).toLocaleString("en-US"); var words = 0; for (var i=0;i<segments.length;i++){ var t = (segments[i].text||"").trim(); if (t) words += t.split(/\s+/).length; } $("statWords").textContent = words.toLocaleString("en-US"); }
-  function updateUsage(){ $("usageText").textContent = Math.floor(usedSec/60)+" of 90 min used"; $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%"; updateStats(); }
+  function updateUsage(){ $("usageText").textContent = Math.floor(usedSec/60)+" of 60 min used"; $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%"; updateStats(); }
 
   function probeDuration(file){
     return new Promise(function(resolve){
@@ -456,7 +456,7 @@ footer .fl:hover{color:var(--accent)}
     if (busy || !currentFile) return;
     hideErr(); hideWarn();
     var remaining = FREE_LIMIT_SEC - usedSec;
-    if (remaining <= 0){ showErr("You have used up your 90 minutes this month. Try again next month."); return; }
+    if (remaining <= 0){ showErr("You have used up your 60 browser minutes this month. Try again next month."); return; }
     busy = true; transcribeBtn.disabled = true;
     var modelId = $("modelSel").value;
     var t0 = Date.now();
