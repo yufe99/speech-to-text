@@ -115,7 +115,7 @@ footer .fl:hover{color:var(--accent)}
             <button class="btn primary block" id="transcribeBtn" disabled>Transcribe</button>
             <button class="btn ghost block" id="demoBtn" type="button">Try a demo transcript</button>
             <div class="usage">
-              Free plan: <b id="usageText">0 of 90 min used</b> (per month)
+              Free plan: <b id="usageText">0 of 60 min used</b> (per month)
               <div class="bar"><i id="usageBar"></i></div>
             </div>
           </div>
@@ -168,7 +168,7 @@ footer .fl:hover{color:var(--accent)}
       <li><strong>M4A</strong> — voice memos and masters from phones and Apple tools; the format most voice-memo apps export.</li>
       <li><strong>WAV</strong> — uncompressed masters and recordings straight from a recorder or editing session.</li>
       <li><strong>Video files work too</strong> — MP4, WebM and MOV exports from Zoom, Meet or Teams; the audio track is what gets transcribed.</li>
-      <li><strong>Up to 30 minutes per file</strong> on the Free plan, with 90 minutes of transcription a month — no account and no credit card.</li>
+      <li><strong>Up to 30 minutes per file</strong> on the Free plan, with 60 browser minutes of transcription a month — no account and no credit card.</li>
     </ul>
 
     <h2>How to transcribe audio</h2>
@@ -196,7 +196,7 @@ footer .fl:hover{color:var(--accent)}
       <details><summary>Is my audio uploaded to a server?</summary><p>No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</p></details>
       <details><summary>How long does transcription take?</summary><p>The first run downloads the model once (about 40–75 MB), then your browser caches it. After that, speed depends on your device — the Tiny model is fastest, the Base model is slower but more accurate.</p></details>
       <details><summary>Can I get captions or subtitles from the audio?</summary><p>Yes. Export SRT or VTT from the transcript and attach the file in whatever platform you publish to.</p></details>
-      <details><summary>Is it free?</summary><p>The Free plan gives 90 minutes a month, files up to 30 minutes, no account. See the pricing page for plan details.</p></details>
+      <details><summary>Is it free?</summary><p>The Free plan gives 60 browser minutes a month, files up to 30 minutes, no account. See the pricing page for plan details.</p></details>
     </div>
     <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the full transcriber</a> <a class="btn ghost" href="export.html" style="margin-left:10px">Export formats</a></p>
   </div>
@@ -226,7 +226,7 @@ footer .fl:hover{color:var(--accent)}
   <div class="foot-inner">
     <div>
       <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
-      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 90 minutes/month, single file up to 30 minutes, no account required.</p>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js. Transcription happens on your device; your files are never uploaded. Free plan: 60 browser minutes/month, single file up to 30 minutes, no account required.</p>
     </div>
     <div>
       <h4>Tools</h4>
@@ -263,7 +263,7 @@ footer .fl:hover{color:var(--accent)}
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  var FREE_LIMIT_SEC = 90*60, FREE_FILE_MAX_SEC = 30*60;
+  var FREE_LIMIT_SEC = 60*60, FREE_FILE_MAX_SEC = 30*60;
   var usedSec = 0;
   var currentFile = null, fileDuration = 0, objectUrl = null;
   var segments = [];
@@ -283,7 +283,7 @@ footer .fl:hover{color:var(--accent)}
   function fmtClock(s){ var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = Math.floor(s%60); function p(n,l){ n=""+n; while(n.length<l) n="0"+n; return n; } return p(h,2)+":"+p(m,2)+":"+p(sec,2); }
   function fmtSize(b){ if (b>1048576) return (b/1048576).toFixed(1)+" MB"; if (b>1024) return Math.round(b/1024)+" KB"; return b+" B"; }
   function updateStats(){ var mins = usedSec/60; $("statMinutes").textContent = (Math.round(mins*10)/10).toLocaleString("en-US"); var words = 0; for (var i=0;i<segments.length;i++){ var t = (segments[i].text||"").trim(); if (t) words += t.split(/\s+/).length; } $("statWords").textContent = words.toLocaleString("en-US"); }
-  function updateUsage(){ $("usageText").textContent = Math.floor(usedSec/60)+" of 90 min used"; $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%"; updateStats(); }
+  function updateUsage(){ $("usageText").textContent = Math.floor(usedSec/60)+" of 60 min used"; $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%"; updateStats(); }
 
   function probeDuration(file){
     return new Promise(function(resolve){
@@ -311,7 +311,7 @@ footer .fl:hover{color:var(--accent)}
     probeDuration(file).then(function(d){
       fileDuration = d;
       $("fmeta").textContent = fmtSize(file.size) + (d ? " · "+fmtTime(d) : "");
-      if (d > FREE_FILE_MAX_SEC){ showWarn("This file is "+fmtTime(d)+" long. The Free plan covers up to 30 minutes per file — trim it, or wait for Pro (up to 3 hours, coming soon). You can still transcribe the first 30 minutes."); }
+      if (d > FREE_FILE_MAX_SEC){ showWarn("This file is "+fmtTime(d)+" long. The Free plan covers up to 30 minutes per file — trim it, or use Pro cloud mode (single files up to 1 hour on Monthly, 3 hours on Yearly). You can still transcribe the first 30 minutes."); }
       transcribeBtn.disabled = false;
     });
   }
@@ -464,7 +464,7 @@ footer .fl:hover{color:var(--accent)}
     if (busy || !currentFile) return;
     hideErr(); hideWarn();
     var remaining = FREE_LIMIT_SEC - usedSec;
-    if (remaining <= 0){ showErr("You have used up your 90 free minutes. Sign in for 60 free cloud minutes, or go Pro for 3,000 cloud minutes a month."); return; }
+    if (remaining <= 0){ showErr("You have used up your 60 free browser minutes. Sign in for a 10-minute cloud trial, or go Pro for unlimited browser minutes plus 300 cloud minutes a month (600 on Yearly)."); return; }
     busy = true; transcribeBtn.disabled = true;
     var modelId = $("modelSel").value;
     var t0 = Date.now();
@@ -505,7 +505,7 @@ footer .fl:hover{color:var(--accent)}
         var mins = Math.round((Date.now()-t0)/1000);
         setStage("Done — "+segments.length+" lines transcribed in "+mins+"s.", 100, false);
         $("resultMeta").textContent = currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
-        if (dec.duration > limitSec + 0.5){ showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (Free plan limit). Pro will cover full-length files — coming soon."); }
+        if (dec.duration > limitSec + 0.5){ showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (Free plan limit). Pro cloud mode covers full-length files."); }
       });
     }).catch(function(e){
       console.error(e);
