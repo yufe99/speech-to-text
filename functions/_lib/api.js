@@ -21,12 +21,11 @@ const PRICING_PATH = "/pages/pricing.html";
 const WAFFO_SUCCESS_URL = `${SITE_ORIGIN}${PRICING_PATH}?waffo_success=1`;
 const WAFFO_WEBHOOK_URL = `${SITE_ORIGIN}/api/waffo/webhook`;
 
-// Pricing contract (2026-12-13): browser mode is the free main path
-// (Free 60 min/month, Pro unlimited — enforced client-side, zero server
-// cost); cloud minutes are the paid meter (real Groq cost), so the free
-// cloud allowance is a 10-minute trial and Pro caps differ by billing
-// period: monthly 300, yearly 600. Single cloud file: free 15 min,
-// monthly 60 min, yearly 180 min.
+// Pricing contract (2026-12-12): monthly transcription allowances are
+// owned by the server. Free includes 90 minutes/month; Pro and Studio have
+// distinct higher limits. Existing cloud/browser limits remain independent
+// metered products and are not replaced by a monthly-plan purchase.
+const MONTHLY_MINUTE_LIMITS = Object.freeze({ free: 90, pro: 300, studio: 600 });
 const CLOUD_LIMITS = { free: 10, monthly: 300, yearly: 600 }; // cloud minutes per month
 const CLOUD_FILE_MAX_MIN = { free: 15, monthly: 60, yearly: 180 }; // single cloud file, minutes
 const BROWSER_LIMITS = { free: 60, monthly: null, yearly: null }; // browser minutes/month, null = unlimited
@@ -140,7 +139,7 @@ function safeReturnTo(value) {
 }
 
 function planOf(user, env) {
-  if (user?.plan !== "pro") return "free";
+  if (!user || user.plan !== "pro") return "free";
   // A Pro granted by a Waffo TEST payment (pro_source/pro_environment=test)
   // must not carry into production: once WAFFO_ENVIRONMENT=prod it reads as
   // free again until a real payment credits it. The record itself is left
@@ -149,6 +148,19 @@ function planOf(user, env) {
   if (testGranted && env && String(env.WAFFO_ENVIRONMENT || "test").trim().toLowerCase() === "prod") return "free";
   if (!user.pro_until || user.pro_until > Date.now()) return "pro";
   return "free";
+}
+
+// The monthly plan is derived only from the authenticated server-side user
+// record. In particular, a query/body parameter named "plan" is never
+// consulted here, so changing a request cannot grant a paid allowance.
+function monthlyPlanOf(user, env) {
+  const purchasedPlan = String(user?.purchased_plan || user?.subscription_plan || "").trim().toLowerCase();
+  const legacyPro = planOf(user, env) === "pro";
+  if (purchasedPlan === "studio" || user?.plan === "studio") return "studio";
+  if (purchasedPlan === "studio" || user?.plan === "studio") return "studio";
+  if (purchasedPlan === "pro" || user?.plan === "pro") return "pro";
+  if (purchasedPlan === "free" || user?.plan === "free") return "free";
+  return legacyPro ? "pro" : "free";
 }
 
 // Entitlement tier: "free" | "monthly" | "yearly". The billing period is
@@ -175,6 +187,21 @@ async function usageOf(env, email, tier) {
   };
 }
 
+async function monthlyUsageOf(env, email, user) {
+  const plan = monthlyPlanOf(user, env);
+  const limit = MONTHLY_MINUTE_LIMITS[plan] ?? MONTHLY_MINUTE_LIMITS.free;
+  const rec = await kvJson(env, usageKey(email));
+  const used = Number(rec?.minutes_used ?? rec?.browser_minutes_used ?? 0);
+  const safeUsed = Number.isFinite(used) && used >= 0 ? used : 0;
+  return {
+    plan,
+    monthly_limit: limit,
+    monthly_used: safeUsed,
+    monthly_remaining: Math.max(0, limit - safeUsed),
+    month: monthOf(),
+  };
+}
+
 async function loadUser(env, email) {
   return (await kvJson(env, userKey(email))) ?? { email: email.toLowerCase(), plan: "free" };
 }
@@ -186,6 +213,7 @@ async function authMe(request, env) {
   const plan = planOf(user, env);
   const tier = tierOf(user, env);
   const usage = await usageOf(env, user.email, tier);
+  const monthlyUsage = await monthlyUsageOf(env, user.email, user);
   const proUntil = plan === "pro" ? (user.pro_until ?? null) : null;
   return json({
     signedIn: true,
@@ -197,6 +225,11 @@ async function authMe(request, env) {
     picture: user.picture ?? null,
     plan,
     tier,
+    monthly_plan: monthlyUsage.plan,
+    monthly_limit: monthlyUsage.monthly_limit,
+    monthly_used: monthlyUsage.monthly_used,
+    monthly_remaining: monthlyUsage.monthly_remaining,
+    monthly_usage: monthlyUsage,
     billing_period: plan === "pro" ? tier : null,
     pro_until: proUntil,
     pro_until_iso: proUntil ? new Date(proUntil).toISOString() : null,
@@ -208,6 +241,7 @@ async function authMe(request, env) {
     cloud_file_max_minutes: usage.cloud_file_max_minutes,
     browser_limit: usage.browser_limit, // minutes/month, null = unlimited
     usage,
+    monthly_usage: monthlyUsage,
   });
 }
 
@@ -302,7 +336,19 @@ async function usageGet(request, env) {
   const plan = planOf(user, env);
   const tier = tierOf(user, env);
   const usage = await usageOf(env, session.email, tier);
-  return json({ ok: true, plan, tier, usage, ...usage });
+  const monthlyUsage = await monthlyUsageOf(env, session.email, user);
+  return json({
+    ok: true,
+    plan,
+    tier,
+    monthly_plan: monthlyUsage.plan,
+    monthly_limit: monthlyUsage.monthly_limit,
+    monthly_used: monthlyUsage.monthly_used,
+    monthly_remaining: monthlyUsage.monthly_remaining,
+    monthly_usage: monthlyUsage,
+    usage,
+    ...usage,
+  });
 }
 
 // --- Cloud transcription (Groq Whisper) -------------------------------------
@@ -348,6 +394,7 @@ async function transcribe(request, env) {
   const user = await loadUser(env, session.email);
   const plan = planOf(user, env);
   const tier = tierOf(user, env);
+  const monthlyUsage = await monthlyUsageOf(env, session.email, user);
   const fileMaxMin = CLOUD_FILE_MAX_MIN[tier] ?? CLOUD_FILE_MAX_MIN.free;
   if (durationSec > fileMaxMin * 60) {
     return json({
@@ -368,9 +415,13 @@ async function transcribe(request, env) {
     return json({
       error: "cloud_limit_reached",
       plan,
-      tier,
-      usage,
-      minutes_required: minutes,
+    tier,
+    monthly_plan: monthlyUsage.plan,
+    monthly_limit: monthlyUsage.monthly_limit,
+    monthly_used: monthlyUsage.monthly_used,
+    monthly_remaining: monthlyUsage.monthly_remaining,
+    usage: { ...usage, monthly_usage: monthlyUsage },
+    minutes_required: minutes,
       hint: tier === "free"
         ? "The free cloud trial is 10 minutes a month. Browser transcription (60 free minutes a month) does not count against it, or upgrade: Pro Monthly includes 300 cloud minutes a month, Pro Yearly 600."
         : `Pro ${tier === "yearly" ? "Yearly" : "Monthly"} includes ${CLOUD_LIMITS[tier]} cloud minutes a month; the allowance resets next month. Browser transcription is unlimited on Pro and does not count against this limit.`,
@@ -438,7 +489,11 @@ async function transcribe(request, env) {
     minutes_charged: minutesCharged,
     plan,
     tier,
-    usage: nextUsage,
+    monthly_plan: monthlyUsage.plan,
+    monthly_limit: monthlyUsage.monthly_limit,
+    monthly_used: monthlyUsage.monthly_used,
+    monthly_remaining: monthlyUsage.monthly_remaining,
+    usage: { ...nextUsage, monthly_usage: monthlyUsage },
     diarization: false,
     diarization_note: "Speaker diarization is not available; segments carry timestamps only, without speaker labels.",
   });
