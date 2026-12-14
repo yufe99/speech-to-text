@@ -21,9 +21,9 @@
     signInReady: false,
     user: null,
     plan: "free",
-    tier: "free",             // free | monthly | yearly (billing period)
+    tier: "free",             // free | pro | studio
     proUntil: null,
-    usage: null,              // { used, limit } cloud minutes this month
+    usage: null,              // { used, limit } minutes this month
     browserLimit: 60,         // browser minutes/month, null = unlimited (Pro)
     fileMaxMinutes: 15,       // single cloud file cap for the current tier
     panelOpen: false,
@@ -44,11 +44,12 @@
   }
   function cloudLimit() {
     if (state.usage && state.usage.limit != null) return state.usage.limit;
-    return state.tier === "yearly" ? 600 : state.tier === "monthly" ? 300 : 10;
+    return state.tier === "studio" ? 300 : state.tier === "pro" ? 180 : 90;
   }
   function planLabel() {
-    if (state.plan !== "pro") return "Free";
-    return state.tier === "yearly" ? "Pro Yearly" : "Pro Monthly";
+    if (state.plan === "studio") return "Studio";
+    if (state.plan === "pro") return "Pro";
+    return "Free";
   }
   function publish() {
     try {
@@ -357,9 +358,10 @@
       name: raw && raw.name ? String(raw.name) : null,
       picture: raw && typeof raw.picture === "string" ? raw.picture : null
     };
-    state.plan = String(d.plan || (raw && raw.plan) || "free").toLowerCase() === "pro" ? "pro" : "free";
+    var plan = String(d.plan || (raw && raw.plan) || "free").toLowerCase();
+    state.plan = plan === "pro" || plan === "studio" ? plan : "free";
     var tier = String(d.tier || d.billing_period || d.waffo_plan || "").toLowerCase();
-    state.tier = state.plan === "pro" ? (tier === "yearly" ? "yearly" : "monthly") : "free";
+    state.tier = state.plan;
     state.proUntil = typeof d.pro_until === "number" ? d.pro_until
       : (d.pro_until_iso ? (Date.parse(d.pro_until_iso) || null) : null);
     state.usage = readUsage(d);
@@ -370,7 +372,7 @@
       : (browserLimit == null ? null : Number(browserLimit));
     var fileMax = d.cloud_file_max_minutes != null ? d.cloud_file_max_minutes : u.cloud_file_max_minutes;
     state.fileMaxMinutes = fileMax != null ? Number(fileMax)
-      : (state.tier === "yearly" ? 180 : state.tier === "monthly" ? 60 : 15);
+      : (state.tier === "studio" ? 180 : state.tier === "pro" ? 120 : 90);
     return true;
   }
   function fetchJson(url, opts) {
