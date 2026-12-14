@@ -247,8 +247,76 @@
       footer.site .fine{color:var(--ink2);font-size:.86rem;line-height:1.65;margin:14px 0 0;max-width:460px}
       .foot-brand{font-weight:800;font-size:1.02rem;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:9px}
     </style>
-  <script defer data-domain="speechtotext.biz" src="https://plausible.shipsolo.io/js/script.js"></script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidf9pizx");</script>
+  <script>
+    (function () {
+      "use strict";
+
+      async function loadAnalytics() {
+        if (new URLSearchParams(location.search).get("build_env") !== "production") return;
+
+        var config;
+        try {
+          var response = await fetch("/lib/site-config.json", { cache: "no-store" });
+          if (!response.ok) return;
+          config = await response.json();
+        } catch (error) {
+          return;
+        }
+
+        var tags = config && config.analyticsTags;
+        if (!tags) return;
+
+        function appendScript(src, options) {
+          var script = document.createElement("script");
+          script.src = src;
+          script.async = options && options.async === true;
+          script.defer = options && options.defer === true;
+          if (options && options.domain) script.setAttribute("data-domain", options.domain);
+          if (options && options.cloudflare) {
+            script.setAttribute("data-cf-beacon", JSON.stringify({ token: options.cloudflare }));
+          }
+          document.head.appendChild(script);
+        }
+
+        if (tags.ga4) {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          window.gtag("js", new Date());
+          window.gtag("config", tags.ga4);
+          appendScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(tags.ga4), { async: true });
+        }
+
+        if (tags.clarity) {
+          window.clarity = window.clarity || function () {
+            (window.clarity.q = window.clarity.q || []).push(arguments);
+          };
+          appendScript("https://www.clarity.ms/tag/" + encodeURIComponent(tags.clarity), { async: true });
+        }
+
+        if (tags.gtm) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+          appendScript("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(tags.gtm), { async: true });
+        }
+
+        if (tags.cloudflare) {
+          appendScript("https://static.cloudflareinsights.com/beacon.min.js", {
+            defer: true,
+            cloudflare: tags.cloudflare
+          });
+        }
+
+        if (tags.plausible && tags.plausible.src && tags.plausible.domain) {
+          appendScript(tags.plausible.src, {
+            defer: true,
+            domain: tags.plausible.domain
+          });
+        }
+      }
+
+      loadAnalytics();
+    })();
+  </script>
 </head>
   <body>
     <header class="site">
