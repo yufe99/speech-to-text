@@ -471,7 +471,11 @@ function waffoMode(env) {
 const WAFFO_PRODUCTS = {
   monthly: { name: "Speech to Text Pro — monthly", amount: "4.99", billingPeriod: "monthly", days: 31 },
   yearly: { name: "Speech to Text Pro — yearly", amount: "39.00", billingPeriod: "yearly", days: 366 },
+  pro: { name: "Speech to Text Pro", amount: "9.99", billingPeriod: "monthly", days: 31 },
+  studio: { name: "Speech to Text Studio", amount: "19.99", billingPeriod: "monthly", days: 31 },
 };
+const WAFFO_CHECKOUT_PLANS = Object.freeze({ pro: "pro", studio: "studio" });
+const WAFFO_CHECKOUT_AMOUNTS = Object.freeze({ pro: "9.99", studio: "19.99" });
 // Waffo's currentPeriodEnd is not trustworthy as an entitlement expiry (a
 // monthly TEST subscription reported +13 months, 2026-12-13), so cap it:
 // monthly at most base+31d, yearly at most base+366d. Renewals extend from
@@ -558,37 +562,99 @@ async function waffoAdminSetup(request, env, url) {
   return json({ ok: true, environment: mode.environment, test_mode: mode.test, created_now: createdNow, setup });
 }
 
-async function waffoCheckout(request, env) {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+async function waffoCheckout(request, env, url) {
+  if (request.method !== "GET" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const requestedPlan = url.searchParams.get("plan");
+  if (!requestedPlan || !Object.prototype.hasOwnProperty.call(WAFFO_CHECKOUT_PLANS, requestedPlan)) {
+    return json({ error: "invalid_plan", allowed_plans: Object.keys(WAFFO_CHECKOUT_PLANS) }, 400);
+  }
+
+  const mode = waffoMode(env);
+  if (!mode.test) {
+    return json({ error: "test_environment_required", environment: mode.environment }, 403);
+  }
+  if (!waffoConfigured(env)) {
+    return json({ error: "waffo_not_configured", environment: "test", hint: `Set ${mode.privateKeyName} secret and ${mode.storeIdName} variable first.` }, 503);
+  }
+  if (!kvBound(env)) return kvNotBound();
+
+  const setup = await waffoReady(env);
+  if (!setup) return json({ error: "store_not_ready", environment: "test" }, 503);
+
+  const planKey = WAFFO_CHECKOUT_PLANS[requestedPlan];
+  const productId = setup.products?.[planKey];
+  if (!productId) return json({ error: "store_not_ready", environment: "test", plan: planKey }, 503);
+
   const session = await readSession(request, env);
   if (!session) return json({ error: "auth_required", sign_in: `/api/auth/google/start?returnTo=${PRICING_PATH}` }, 401);
-  let body = {}; try { body = await request.json(); } catch { /* default */ }
-  const alias = { pro: "monthly", "pro-annual": "yearly", annual: "yearly" };
-  const planKey = alias[body.plan] || body.plan || "monthly";
-  if (!WAFFO_PRODUCTS[planKey]) return json({ error: "unknown_plan" }, 400);
-  const mode = waffoMode(env);
-  if (mode.test && session.email.toLowerCase() !== WAFFO_OWNER) {
+  if (session.email.toLowerCase() !== WAFFO_OWNER) {
     return json({ error: "test_mode_owner_only", environment: "test" }, 403);
   }
-  const setup = await waffoReady(env);
-  if (!setup) return json({ error: "store_not_ready", environment: mode.environment }, 503);
-  const orderId = `ord_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 8)}`;
-  const order = {
-    id: orderId, email: session.email.toLowerCase(), plan: planKey,
-    amount: WAFFO_PRODUCTS[planKey].amount, status: "pending", created_at: new Date().toISOString(),
-    environment: mode.environment, test_mode: mode.test, source: mode.test ? "test" : "waffo",
+
+  const purchaseId = `purchase_${Date.now().toString(36)}_${crypto.randomUUID().slice(0, 8)}`;
+  const checkoutStartedId = `evt_${crypto.randomUUID()}`;
+  const createdAt = new Date().toISOString();
+  const purchase = {
+    id: purchaseId,
+    purchase_id: purchaseId,
+    email: session.email.toLowerCase(),
+    plan: planKey,
+    amount: WAFFO_CHECKOUT_AMOUNTS[planKey],
+    currency: "USD",
+    status: "checkout_started",
+    environment: "test",
+    test_mode: true,
+    source: "waffo_test",
+    checkout_started_event_id: checkoutStartedId,
+    created_at: createdAt,
   };
-  await kvPut(env, `waffo:order:${orderId}`, order);
+  await kvPut(env, `waffo:order:${purchaseId}`, purchase);
+  await kvPut(env, `waffo:event:${checkoutStartedId}`, {
+    id: checkoutStartedId,
+    type: "checkout_started",
+    event_type: "checkout_started",
+    purchase_id: purchaseId,
+    email: purchase.email,
+    plan: planKey,
+    amount: purchase.amount,
+    currency: purchase.currency,
+    status: purchase.status,
+    environment: "test",
+    test_mode: true,
+    created_at: createdAt,
+  });
+
   const sess = await waffoPost(env, "/v1/actions/checkout/create-session", {
-    productId: setup.products[planKey], currency: "USD", buyerEmail: order.email,
-    orderMerchantExternalId: orderId, metadata: { plan: planKey, email: order.email, environment: mode.environment },
+    productId, currency: "USD", buyerEmail: purchase.email,
+    orderMerchantExternalId: purchaseId,
+    metadata: { plan: planKey, email: purchase.email, amount: purchase.amount, currency: "USD", environment: "test" },
   });
   const d = unwrap(sess.data);
   const checkoutUrl = d && (d.checkoutUrl || (d.session && d.session.checkoutUrl));
-  if (sess.status >= 300 || !checkoutUrl) return json({ error: "checkout_failed", http_status: sess.status, response: sess.data }, 502);
-  order.waffo_session_id = d.sessionId || null;
-  await kvPut(env, `waffo:order:${orderId}`, order);
-  return json({ checkout_url: checkoutUrl, order_id: orderId, plan: planKey, environment: mode.environment, test_mode: mode.test });
+  if (sess.status >= 300 || !checkoutUrl) {
+    purchase.status = "checkout_failed";
+    purchase.updated_at = new Date().toISOString();
+    await kvPut(env, `waffo:order:${purchaseId}`, purchase);
+    return json({ error: "checkout_failed", http_status: sess.status, response: sess.data, purchase_id: purchaseId }, 502);
+  }
+
+  purchase.status = "pending";
+  purchase.checkout_url = checkoutUrl;
+  purchase.waffo_session_id = d.sessionId || null;
+  purchase.updated_at = new Date().toISOString();
+  await kvPut(env, `waffo:order:${purchaseId}`, purchase);
+  return json({
+    checkout_url: checkoutUrl,
+    order_id: purchaseId,
+    purchase_id: purchaseId,
+    event_id: checkoutStartedId,
+    plan: planKey,
+    amount: purchase.amount,
+    currency: purchase.currency,
+    status: purchase.status,
+    environment: "test",
+    test_mode: true,
+  });
 }
 
 // Waffo platform public keys (from official SDK; test then production).
@@ -743,7 +809,7 @@ export async function handleApi(request, env) {
   if (path === "/api/transcribe") return transcribe(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
-  if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
+  if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env, url);
   if (path === "/api/waffo/webhook") return waffoWebhook(request, env);
   if (path === "/api/pay/reconcile" || path === "/api/waffo/reconcile") return waffoReconcile(request, env);
   return json({ error: "not_found" }, 404);
