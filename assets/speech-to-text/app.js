@@ -20,9 +20,49 @@
  *
  * The script is defensive: it only touches elements that exist, is
  * idempotent, and never throws when a page lacks a section.
+ *
+ * It also owns the site's measurement helper. Interactive pages call
+ * window.STTEvents.track(name, props) when an action happens; the helper
+ * posts the event to the site's Worker and mirrors it to Clarity.
  */
 (function () {
   "use strict";
+
+  function trackEvent(name, props) {
+    var eventName = String(name || "");
+    if (!eventName) return;
+
+    window.clarity?.('event', eventName);
+    window.clarity?.('set', 'funnel_step', eventName);
+
+    var payload = {
+      name: eventName,
+      path: window.location.pathname || window.location.href,
+      props: props && typeof props === "object" ? props : {}
+    };
+
+    try {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(
+          "/api/_site/events",
+          new Blob([body], { type: "application/json" })
+        );
+        return;
+      }
+    } catch (e) { /* fall back to fetch below */ }
+
+    fetch("/api/_site/events", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function () { /* measurement must not affect the action */ });
+  }
+
+  window.STTEvents = {
+    track: trackEvent
+  };
 
   function ready(fn) {
     if (document.readyState === "loading") {
