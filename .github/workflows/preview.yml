@@ -68,15 +68,20 @@ jobs:
           broken=0
           for page in index.html pages/*.html; do
             [ -f "$page" ] || continue
-            links=$(grep -oE 'href="[^"]+"' "$page" \
-              | sed -E 's/^href="([^"]*)"$/\1/' || true)
+            dir=$(dirname "$page")
+            links=$(grep -oE "href=(\x22[^\x22]+\x22|'[^']+')" "$page" \
+              | sed -E "s/^href=[\x22']//; s/[\x22']$//" || true)
             for link in $links; do
               case "$link" in
-                \#*|mailto:*|tel:*|javascript:*|https://*|http://*) continue ;;
+                \#*|mailto:*|tel:*|javascript:*|data:*|https://*|http://*|/api/*) continue ;;
               esac
-              target=${link%%#*}
+              target=${link%%#*}; target=${target%%\?*}
               [ -n "$target" ] || continue
-              if [ ! -f "$target" ]; then
+              case "$target" in
+                /*) resolved=".${target}" ;;
+                *) resolved="$dir/$target" ;;
+              esac
+              if [ ! -f "$resolved" ] && [ ! -f "${resolved%/}/index.html" ]; then
                 echo "::error file=$page::link does not resolve: $link"
                 broken=1
               fi
@@ -94,7 +99,7 @@ jobs:
           set -euo pipefail
           for page in pages/*.html; do
             [ -f "$page" ] || continue
-            if ! grep -q 'href="[^"]*index\.html' "$page"; then
+            if ! grep -qE "href=[\"'][^\"']*index\.html" "$page"; then
               echo "::error file=$page::no link back to the home page"
               exit 1
             fi
@@ -102,7 +107,7 @@ jobs:
           for page in pages/*.html; do
             [ -f "$page" ] || continue
             name=$(basename "$page")
-            if ! grep -q "href=\"[^\"]*$name\"" index.html; then
+            if ! grep -qE "href=[\"'][^\"']*$name[\"']" index.html; then
               echo "::error file=index.html::no link to $name"
               exit 1
             fi
@@ -124,8 +129,9 @@ jobs:
           entries=$(grep -oE '<loc>[^<]+</loc>' sitemap.xml \
             | sed -E 's#</?loc>##g' || true)
           for url in $entries; do
-            path=$(printf '%s' "$url" | sed -E 's#^[a-zA-Z]+://[^/]+##; s#[?#].*$##')
-            if [ ! -f "$path" ] && [ ! -f "${path}index.html" ]; then
+            path=$(printf '%s' "$url" | sed -E 's#^[a-zA-Z]+://[^/]+##; s#[?#].*$##; s#^/##')
+            [ -n "$path" ] || path="index.html"
+            if [ ! -f "$path" ] && [ ! -f "${path%/}/index.html" ]; then
               echo "::error file=sitemap.xml::entry does not resolve: $url"
               exit 1
             fi
