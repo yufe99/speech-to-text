@@ -716,6 +716,82 @@ async function payStatus(env) {
   });
 }
 
+// --- Site events ------------------------------------------------------------
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+const RESERVED_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+]);
+
+function d1Binding(env) {
+  if (env.DB && typeof env.DB.prepare === "function") return { name: "DB", database: env.DB };
+  for (const [name, value] of Object.entries(env)) {
+    if (value && typeof value.prepare === "function" && typeof value.batch === "function") {
+      return { name, database: value };
+    }
+  }
+  return null;
+}
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `evt_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function validEventProps(props) {
+  if (props === undefined || props === null) return {};
+  if (!props || typeof props !== "object" || Array.isArray(props)) return null;
+  const entries = Object.entries(props);
+  if (entries.length > 20) return null;
+  const clean = {};
+  for (const [key, value] of entries) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) return null;
+    if (value !== null && !["string", "number", "boolean"].includes(typeof value)) return null;
+    if (typeof value === "string" && value.length > 200) return null;
+    clean[key] = value;
+  }
+  return clean;
+}
+
+async function recordSiteEvent(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const binding = d1Binding(env);
+  if (!binding) {
+    return json({ error: "d1_not_bound", hint: "Bind a D1 database to the Worker before recording events." }, 503);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "invalid_payload" }, 400);
+  }
+
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const path = typeof body.path === "string" ? body.path.trim() : "";
+  if (!EVENT_NAME_PATTERN.test(name)) return json({ error: "invalid_name" }, 400);
+  if (RESERVED_EVENT_NAMES.has(name)) return json({ error: "reserved_event_name" }, 400);
+  if (!path.startsWith("/") || path.startsWith("//") || path.length > 2048) {
+    return json({ error: "invalid_path" }, 400);
+  }
+  const props = validEventProps(body.props);
+  if (!props) return json({ error: "invalid_props" }, 400);
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+
+  const id = eventId();
+  const occurredAt = new Date().toISOString();
+  await binding.database.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+  ).bind(id, name, path, JSON.stringify(props), occurredAt, sid).run();
+
+  return json({ ok: true, id, occurred_at: occurredAt });
+}
+
 // --- Router -----------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -741,6 +817,7 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/logout") return logout(request);
   if (path === "/api/usage") return usageGet(request, env);
   if (path === "/api/transcribe") return transcribe(request, env);
+  if (path === "/api/_site/events") return recordSiteEvent(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
