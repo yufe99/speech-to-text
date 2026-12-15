@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <meta name="description" content="Free speech to text in two modes: browser Whisper transcription that never uploads your file (60 minutes a month), plus cloud transcription for long files — 10 free trial minutes a month when you sign in, Pro Monthly $4.99 for 300 cloud minutes or Pro Yearly $39 for 600." />
+    <meta name="description" content="Turn MP3, M4A, WAV or MP4 recordings into editable text with timestamps and speaker labels, then export TXT, SRT or VTT. Runs in your browser; the file is never" />
     <link rel="icon" href="data:," />
-    <title>Speech to Text — Free Browser Transcription</title>
+    <title>Speech to Text — Free Browser Transcription of Audio Files</title>
     <link rel="canonical" href="https://speechtotext.biz/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -407,6 +407,60 @@
 
         <div class="wrap-narrow" style="padding-bottom:90px">
           <section class="block">
+            <h2 class="sec">What is speech to text?</h2>
+            <p class="sec-lede"><strong>Speech to text</strong> turns the words in an audio recording into editable text. In other words, this audio to text and voice to text tool converts speech in MP3, M4A, WAV and MP4 files into a transcript with timestamps and speaker labels.</p>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">What happens after you upload a recording?</h2>
+            <div class="steps">
+              <div class="step"><span class="n">01</span><div><h3>Your browser reads the file</h3><p>Choose or drop an audio or video file. The browser reads it locally, so the recording itself is not uploaded.</p></div></div>
+              <div class="step"><span class="n">02</span><div><h3>Whisper creates a timestamped transcript</h3><p>The on-device Whisper model listens to the recording and writes each spoken passage with a timestamp and an estimated speaker label.</p></div></div>
+              <div class="step"><span class="n">03</span><div><h3>Review, correct and export</h3><p>Edit the text, correct names or speaker labels, then download the result as TXT, SRT or VTT using the <a href="#tool">speech to text tool</a>.</p></div></div>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">A real transcript output example</h2>
+            <p class="sec-lede">Here is how a short interview appears after transcription. Each line includes a timestamp and a speaker label that you can edit before export.</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th scope="col">Timestamp</th><th scope="col">Speaker</th><th scope="col">Transcript</th></tr></thead>
+                <tbody>
+                  <tr><td>00:00:03</td><td>Speaker 1</td><td>Welcome back. Today we are discussing how a small team can prepare a product launch.</td></tr>
+                  <tr><td>00:00:11</td><td>Speaker 2</td><td>We write the announcement before we build the feature, so the purpose stays clear.</td></tr>
+                  <tr><td>00:00:22</td><td>Speaker 1</td><td>That sounds backwards. Why start with the announcement?</td></tr>
+                  <tr><td>00:00:29</td><td>Speaker 2</td><td>If we cannot explain who it is for in two sentences, we are not ready to build it yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tbl-note">Click any timestamp in the live transcript to jump to that moment in the recording, and click a speaker label to correct it.</p>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">Supported file and export formats</h2>
+            <div class="feats">
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Input formats</h3><p><strong>MP3, M4A, WAV and MP4</strong> work directly. WebM and MOV video files are also supported, and the audio track is transcribed. Common FLAC and OGG audio files can be selected as well.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Export formats</h3><p>Download <strong>TXT</strong> for a clean editable transcript, or <strong>SRT</strong> and <strong>VTT</strong> for subtitles and captions.</p></div></div>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">Your recording stays on your device</h2>
+            <p class="sec-lede">In browser mode, the file is processed locally in your browser and is <strong>never uploaded</strong>. Only the AI model is downloaded once and cached by your browser. Decoding, transcription and exports happen on your device, so the recording does not leave it. Closing the tab clears the audio and transcript from memory.</p>
+          </section>
+
+          <section class="block faq">
+            <h2 class="sec">Speech to text FAQ</h2>
+            <details><summary>What is speech to text?</summary><p>Speech to text is the process of converting spoken words in an audio or video recording into written text. This tool adds timestamps and speaker labels, and lets you edit the transcript before exporting it.</p></details>
+            <details><summary>Which files can I transcribe?</summary><p>Use MP3, M4A, WAV or MP4 recordings. WebM and MOV video files are also supported because the tool transcribes their audio track. You can also choose compatible FLAC and OGG audio files.</p></details>
+            <details><summary>Is my recording uploaded?</summary><p>No. Browser mode processes the file locally in your browser and never uploads it. The Whisper model is downloaded once, but your recording stays on your device.</p></details>
+            <details><summary>Can I export subtitles?</summary><p>Yes. Download your transcript as TXT, SRT or VTT. SRT and VTT are subtitle formats you can use with video players, learning platforms and video editors.</p></details>
+            <details><summary>How accurate are the speaker labels?</summary><p>Speaker labels are inferred from pauses and are a helpful starting point rather than professional diarization. You can change any label in the transcript, and your correction carries into the export.</p></details>
+            <details><summary>Does it handle a YouTube video?</summary><p>For a saved or downloaded YouTube video file, use the <a href="/pages/youtube-transcript.html">youtube transcript</a> guide and the same browser transcription workflow.</p></details>
+          </section>
+
+          <section class="block">
             <h2 class="sec">What the tool gives you</h2>
             <p class="sec-lede">Browser mode happens entirely on this device — no upload, no queue, no account. Cloud mode below it trades an upload for long files and a larger model.</p>
             <div class="feats">
@@ -477,7 +531,7 @@
             <div class="scen">
               <a href="pages/realtime.html"><h3>Real-time voice typing</h3><p>Dictate with your voice and get an editable, timestamped transcript.</p><span class="go">Voice typing</span></a>
               <a href="pages/audio.html"><h3>Audio to text</h3><p>Transcribe audio files — MP3, WAV, M4A, MP4 — free in your browser.</p><span class="go">Transcribe audio</span></a>
-              <a href="pages/transcribe.html"><h3>Transcribe audio files</h3><p>MP3, M4A and WAV to text with timestamps — free in your browser.</p><span class="go">Audio to text</span></a>
+              <a href="#tool"><h3>Transcribe audio files</h3><p>MP3, M4A and WAV to text with timestamps — free in your browser.</p><span class="go">Audio to text</span></a>
               <a href="pages/export.html"><h3>Export transcripts</h3><p>TXT for documents, SRT and VTT for subtitles.</p><span class="go">Export formats</span></a>
               <a href="pages/word.html"><h3>Speech to text for Word</h3><p>Turn recordings into Word documents you can edit.</p><span class="go">Word workflow</span></a>
               <a href="pages/google-docs.html"><h3>Speech to text for Google Docs</h3><p>Transcribe and paste straight into a Doc.</p><span class="go">Google Docs workflow</span></a>
