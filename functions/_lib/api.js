@@ -716,6 +716,77 @@ async function payStatus(env) {
   });
 }
 
+// --- Site events -------------------------------------------------------------
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+const SERVER_EVENT_NAMES = new Set([
+  "checkout_started",
+  "checkout_completed",
+  "purchase",
+  "refund",
+  "paid_task",
+]);
+
+function eventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `evt_${Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function eventPath(value) {
+  if (typeof value !== "string" || !value.startsWith("/")) return "/";
+  try {
+    const url = new URL(value, SITE_ORIGIN);
+    return url.origin === SITE_ORIGIN ? `${url.pathname}${url.search}` : "/";
+  } catch {
+    return "/";
+  }
+}
+
+function eventProps(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const props = {};
+  for (const [key, item] of Object.entries(value).slice(0, 20)) {
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (item === null || ["string", "number", "boolean"].includes(typeof item)) props[key] = item;
+  }
+  return props;
+}
+
+async function siteEvents(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ error: "event_database_not_bound" }, 503);
+
+  const raw = await request.text();
+  if (raw.length > 16 * 1024) return json({ error: "invalid_event" }, 400);
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    body = { name: raw.trim(), path: "/", props: {} };
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "invalid_event" }, 400);
+
+  const name = String(body.name || "").trim();
+  if (!EVENT_NAME_PATTERN.test(name)) return json({ error: "invalid_event_name" }, 400);
+  if (SERVER_EVENT_NAMES.has(name)) return json({ error: "server_event_name_not_allowed" }, 400);
+
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+  const id = eventId();
+  const occurredAt = new Date().toISOString();
+  const props = JSON.stringify(eventProps(body.props));
+
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(id, name, eventPath(body.path), props, occurredAt, sid).run();
+  } catch (error) {
+    const unreadable = /no such table|shipsite_events|sqlite/i.test(String(error?.message || error));
+    return json({ error: unreadable ? "event_database_unreadable" : "event_write_failed" }, 503);
+  }
+
+  return json({ ok: true, id }, 201);
+}
+
 // --- Router -----------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -741,6 +812,7 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/logout") return logout(request);
   if (path === "/api/usage") return usageGet(request, env);
   if (path === "/api/transcribe") return transcribe(request, env);
+  if (path === "/api/_site/events") return siteEvents(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
