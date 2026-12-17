@@ -247,9 +247,76 @@
       footer.site .fine{color:var(--ink2);font-size:.86rem;line-height:1.65;margin:14px 0 0;max-width:460px}
       .foot-brand{font-weight:800;font-size:1.02rem;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:9px}
     </style>
-  <script defer data-domain="speechtotext.biz" src="https://plausible.shipsolo.io/js/script.js"></script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zlidf9pizx");</script>
-<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-HM24P9N4VT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HM24P9N4VT');</script></head>
+    <script>
+      (function () {
+        "use strict";
+
+        var siteConfig = {
+          analyticsTags: {
+            ga4: "G-HM24P9N4VT",
+            clarity: "zlidf9pizx",
+            cloudflare: "905f1f3619e44fcf8fad2eaad6e4bb57",
+            gtm: "GTM-NFPCFVRC",
+            plausible: {
+              src: "https://plausible.shipsolo.io/js/script.js",
+              domain: "speechtotext.biz"
+            }
+          }
+        };
+
+        function loadProductionAnalytics() {
+          var tags = siteConfig.analyticsTags || {};
+
+          function appendScript(src, attributes) {
+            var script = document.createElement("script");
+            script.src = src;
+            script.async = true;
+            Object.keys(attributes || {}).forEach(function (key) {
+              script.setAttribute(key, attributes[key]);
+            });
+            document.head.appendChild(script);
+          }
+
+          if (tags.ga4) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag("js", new Date());
+            window.gtag("config", tags.ga4);
+            appendScript("https://www.googletagmanager.com/gtag/js?id=" + tags.ga4);
+          }
+
+          if (tags.gtm) {
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+            appendScript("https://www.googletagmanager.com/gtm.js?id=" + tags.gtm);
+          }
+
+          if (tags.clarity) {
+            window.clarity = window.clarity || function () {
+              (window.clarity.q = window.clarity.q || []).push(arguments);
+            };
+            appendScript("https://www.clarity.ms/tag/" + tags.clarity);
+          }
+
+          if (tags.cloudflare) {
+            appendScript("https://static.cloudflareinsights.com/beacon.min.js", {
+              "data-cf-beacon": JSON.stringify({ token: tags.cloudflare })
+            });
+          }
+
+          if (tags.plausible && tags.plausible.src) {
+            appendScript(tags.plausible.src, {
+              "data-domain": tags.plausible.domain
+            });
+          }
+        }
+
+        if (window.NEXT_PUBLIC_BUILD_ENV === "production") {
+          loadProductionAnalytics();
+        }
+      })();
+    </script>
+  </head>
   <body>
     <header class="site">
       <div class="wrap-wide nav">
