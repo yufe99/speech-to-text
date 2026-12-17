@@ -696,6 +696,96 @@ async function waffoReconcile(request, env) {
   return json({ ok: true, upgraded: true, plan: "pro", waffo_plan: planKey, pro_until: user.pro_until, environment: mode.environment, status: best.status });
 }
 
+// --- Site events -----------------------------------------------------------
+const SITE_EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+const SITE_EVENT_MAX_PROPS_BYTES = 4096;
+
+function eventsDatabase(env) {
+  return env.DB || env.EVENTS_DB || null;
+}
+
+function eventsStorageUnavailable() {
+  return json({
+    error: "events_database_not_bound",
+    message: "Site events storage is unavailable because this site currently has no bound event database (only STT_KV is bound).",
+    hint: "Bind a Cloudflare D1 database and apply the shipsite_events migrations before storing site events.",
+  }, 503);
+}
+
+function siteEventPath(value) {
+  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.includes("?") || value.includes("#")) return null;
+  return value;
+}
+
+function siteEventProps(value) {
+  if (value == null) return {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  let serialized;
+  try { serialized = JSON.stringify(value); } catch { return null; }
+  if (typeof serialized !== "string" || new TextEncoder().encode(serialized).byteLength > SITE_EVENT_MAX_PROPS_BYTES) return null;
+  return value;
+}
+
+function siteEventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return `evt_${Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function siteEvents(request, env, url) {
+  const db = eventsDatabase(env);
+  if (!db) return eventsStorageUnavailable();
+
+  if (request.method === "GET") {
+    const limit = Math.min(100, Math.max(1, Number.parseInt(url.searchParams.get("limit") || "50", 10) || 50));
+    const result = await db.prepare(
+      "SELECT id, name, path, props, occurred_at, sid FROM shipsite_events ORDER BY occurred_at DESC LIMIT ?"
+    ).bind(limit).all();
+    const events = (result.results || []).map((row) => ({
+      id: row.id,
+      name: row.name,
+      path: row.path,
+      props: JSON.parse(row.props || "{}"),
+      occurred_at: row.occurred_at,
+      sid: row.sid || "",
+    }));
+    return json({ ok: true, events });
+  }
+
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json", message: "Send a JSON object containing name, path, props, and sid." }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ error: "invalid_event", message: "The event body must be a JSON object." }, 400);
+  }
+
+  const name = typeof body.name === "string" ? body.name : "";
+  const path = siteEventPath(body.path);
+  const props = siteEventProps(body.props);
+  const sid = typeof body.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+  if (!SITE_EVENT_NAME.test(name)) {
+    return json({ error: "invalid_event_name", message: "Event name must match ^[a-z][a-z0-9_]{1,39}$." }, 400);
+  }
+  if (!path) {
+    return json({ error: "invalid_event_path", message: "Event path must be an absolute page path without a query string or fragment." }, 400);
+  }
+  if (!props) {
+    return json({ error: "invalid_event_props", message: "Event props must be a JSON object no larger than 4096 bytes." }, 400);
+  }
+
+  const id = siteEventId();
+  const occurredAt = new Date().toISOString();
+  await db.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, path, JSON.stringify(props), occurredAt, sid).run();
+
+  return json({ ok: true, id, name, path, occurred_at: occurredAt, sid }, 201);
+}
+
 // --- Payments ---------------------------------------------------------------
 async function payStatus(env) {
   const mode = waffoMode(env);
@@ -741,6 +831,7 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/logout") return logout(request);
   if (path === "/api/usage") return usageGet(request, env);
   if (path === "/api/transcribe") return transcribe(request, env);
+  if (path === "/api/_site/events") return siteEvents(request, env, url);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
