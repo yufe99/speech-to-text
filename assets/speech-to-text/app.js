@@ -24,6 +24,62 @@
 (function () {
   "use strict";
 
+  var SITE_EVENTS_URL = "/api/_site/events";
+  var SITE_EVENT_NAMES = {
+    task_start: true,
+    task_complete: true,
+    export: true,
+    cta_click: true,
+    purchase: true,
+    page_view: true
+  };
+
+  function trackSiteEvent(name, props) {
+    if (!SITE_EVENT_NAMES[name]) return;
+    var event = {
+      name: name,
+      path: location.pathname || "/",
+      props: props && typeof props === "object" ? props : {}
+    };
+
+    window.__shipsiteEvents = window.__shipsiteEvents || [];
+    window.__shipsiteEvents.push({ name: event.name, path: event.path, at: new Date().toISOString() });
+
+    if (typeof window.gtag === "function") {
+      try { window.gtag("event", name, event.props); } catch (e) {}
+    }
+    if (typeof window.plausible === "function") {
+      try { window.plausible(name, { props: event.props }); } catch (e) {}
+    }
+    window.clarity?.("event", name);
+    window.clarity?.("set", "funnel_step", name);
+
+    var payload = JSON.stringify(event);
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(SITE_EVENTS_URL, new Blob([payload], { type: "text/plain;charset=utf-8" }));
+        return;
+      }
+    } catch (e) {}
+    fetch(SITE_EVENTS_URL, {
+      method: "POST",
+      credentials: "same-origin",
+      keepalive: true,
+      headers: { "content-type": "application/json" },
+      body: payload
+    }).catch(function () {});
+  }
+
+  window.ShipsiteEvents = {
+    track: trackSiteEvent,
+    task_start: function (props) { trackSiteEvent("task_start", props); },
+    task_complete: function (props) { trackSiteEvent("task_complete", props); },
+    export: function (props) { trackSiteEvent("export", props); },
+    cta_click: function (props) { trackSiteEvent("cta_click", props); },
+    purchase: function (props) { trackSiteEvent("purchase", props); },
+    page_view: function (props) { trackSiteEvent("page_view", props); }
+  };
+
   function ready(fn) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", fn);
@@ -62,6 +118,7 @@
     markLinks("a.fl");
     // "Related pages" block (class "related") — present on tool/scenario pages.
     markLinks(".related a");
+    trackSiteEvent("page_view");
   }
 
   ready(enhance);
