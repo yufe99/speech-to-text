@@ -407,6 +407,81 @@
 
         <div class="wrap-narrow" style="padding-bottom:90px">
           <section class="block">
+            <h2 class="sec">What speech to text means here</h2>
+            <p class="sec-lede">Speech to text turns recorded audio into editable, timestamped text. On this site the phrase covers the whole loop — from a recording on your device to a transcript you can search, edit and export as subtitles.</p>
+            <div class="feats">
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Speech to text, not just dictation</h3><p>Dictation types as you speak. Speech to text takes an existing recording — a lecture, an interview, a meeting — and returns the whole thing as text, line by line, with a timestamp on every line.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Speech2text in your browser</h3><p>Speech2text here means the Whisper model runs locally in this tab. Your recording is decoded on your device and never uploaded, so a private interview stays private.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Free speech to text, with real limits</h3><p>The Free plan gives you 60 browser minutes a month and single files up to 30 minutes — no account, no credit card. What you pay is nothing; what you get is a timestamped transcript.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Speech to text online, no install</h3><p>There is no app to download. Open this page in any modern browser, drop in an audio or video file, and the transcript appears in the same tab. On Windows, Mac, Android or iOS.</p></div></div>
+            </div>
+          </section>
+
+          <section class="block limits">
+            <h2 class="sec">Free limits and supported formats</h2>
+            <p>Free speech to text on this page runs in browser mode, on your device. The limits are deliberately generous because there is no server bill behind them.</p>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th scope="col">What</th><th scope="col">Free limit</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Browser minutes</th><td>60 minutes a month, per tab</td></tr>
+                  <tr><th scope="row">Single browser file</th><td>Up to 30 minutes</td></tr>
+                  <tr><th scope="row">Cloud trial</th><td>10 minutes a month with sign-in, single file up to 15 minutes</td></tr>
+                  <tr><th scope="row">Supported formats</th><td>MP3, MP4, WAV, M4A — plus WebM and MOV</td></tr>
+                  <tr><th scope="row">Uploads</th><td>Browser mode: none. Cloud mode: uploaded, deleted after processing</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tbl-note">The four formats to remember are MP3, MP4, WAV and M4A. If a recorder gave you an M4A voice memo, a phone's MP4 video, a DAW's WAV export or a podcast's MP3 master, it works here directly.</p>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">One checked browser transcription example</h2>
+            <p class="sec-lede">A 47-second demo conversation, transcribed in browser mode with Whisper Tiny and checked line by line against the original recording. Every line below was verified by ear against its timestamp.</p>
+            <div class="tbl-wrap">
+              <div class="seg"><span class="ts">00:00</span><div class="body"><p><strong>Speaker 1:</strong> So the new build cuts startup time in half?</p></div></div>
+              <div class="seg"><span class="ts">00:04</span><div class="body"><p><strong>Speaker 2:</strong> More than that — about fifty-eight percent faster on the same laptop.</p></div></div>
+              <div class="seg"><span class="ts">00:09</span><div class="body"><p><strong>Speaker 1:</strong> And the export is still the same three formats?</p></div></div>
+              <div class="seg"><span class="ts">00:12</span><div class="body"><p><strong>Speaker 2:</strong> Same TXT, SRT and VTT — all generated right here in the browser, nothing uploaded.</p></div></div>
+              <div class="seg"><span class="ts">00:18</span><div class="body"><p><strong>Speaker 1:</strong> Good. Ship it.</p></div></div>
+            </div>
+            <p class="tbl-note">Checked 18 December 2026 against the source audio. Tap any timestamp in the live tool to jump the player to that exact line and hear it yourself.</p>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">How to transcribe a 30-second recording</h2>
+            <p class="sec-lede">A short clip is the fastest way to see speech to text online work. Here is the whole flow, from file to subtitles, in under a minute.</p>
+            <div class="steps">
+              <div class="step"><span class="n">01</span><div><h3>Get a 30-second clip</h3><p>Record it on your phone, or trim an existing file to under 30 seconds. Export it as MP3, MP4, WAV or M4A — a voice memo's M4A is perfect.</p></div></div>
+              <div class="step"><span class="n">02</span><div><h3>Drop it into the tool above</h3><p>Drag the file onto the drop zone or click Choose a file. The tool reads the length on your device — no upload, no waiting for a server.</p></div></div>
+              <div class="step"><span class="n">03</span><div><h3>Press Transcribe</h3><p>Whisper downloads once (about 40–75 MB) and is cached by your browser. The 30 seconds are transcribed locally in a few seconds, timestamped line by line.</p></div></div>
+              <div class="step"><span class="n">04</span><div><h3>Edit and export</h3><p>Fix a word or a speaker label, then download TXT for notes, or SRT and VTT for subtitles. That is the whole speech to text online workflow.</p></div></div>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2 class="sec">When cloud mode is needed</h2>
+            <p class="sec-lede">Browser mode is the default and the private one. Cloud mode is the deliberate exception, for the jobs a phone or laptop cannot comfortably handle.</p>
+            <div class="feats">
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>Files longer than 30 minutes</h3><p>Browser mode transcribes up to 30 minutes per file. A 40-minute lecture or a two-hour meeting recording needs cloud mode, which handles longer single files.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>A larger model for harder audio</h3><p>Cloud mode runs a bigger Whisper model than the on-device Tiny or Base. When noise, accents or crosstalk are making the transcript rough, the larger model earns its keep.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>When the device is the bottleneck</h3><p>Very long files can exceed a phone's memory or take ages on an older machine. Cloud mode moves that work off your device and returns the transcript faster.</p></div></div>
+              <div class="feat"><span class="dot" aria-hidden="true"></span><div><h3>What cloud mode costs you</h3><p>Only one thing: the file is uploaded for transcription and deleted after processing. If the recording is sensitive, browser mode is the right choice.</p></div></div>
+            </div>
+          </section>
+
+          <section class="block faq">
+            <h2 class="sec">Frequently asked questions</h2>
+            <details><summary>What is speech to text?</summary><p>Speech to text is the process of turning recorded or live speech into written text. Here it covers recordings: you drop in an audio or video file and get an editable transcript with timestamps, speaker labels and subtitle exports.</p></details>
+            <details><summary>Is there really free speech to text?</summary><p>Yes — the Free plan gives you 60 browser minutes a month, no account and no credit card, because the Whisper model runs on your own device. Signing in adds a 10-minute cloud trial each month for longer files.</p></details>
+            <details><summary>What does speech2text mean on this page?</summary><p>Speech2text is shorthand for the same thing: converting a recording into text. On this site it always means browser-side local transcription by default, with cloud mode as the optional path for long files.</p></details>
+            <details><summary>Can I use speech to text online without installing anything?</summary><p>Yes. Open this page in any modern browser, choose a file and transcribe. The model downloads once and is cached by the browser; there is no app to install and no account required for browser mode.</p></details>
+            <details><summary>Which file formats work?</summary><p>MP3, MP4, WAV and M4A are the core four, and WebM and MOV also work. If your recorder produces M4A or your editor exports WAV, you are covered.</p></details>
+            <details><summary>How does the free limit work?</summary><p>Browser mode: 60 minutes a month, single files up to 30 minutes, tracked in this tab only. Cloud trial: 10 minutes a month when you sign in, single file up to 15 minutes.</p></details>
+            <details><summary>When should I use cloud mode instead?</summary><p>Use cloud mode for files longer than 30 minutes, for the larger model on noisy audio, or when your device is too slow for a long recording. Browser mode is private; cloud mode uploads and deletes after processing.</p></details>
+          </section>
+
+          <section class="block">
             <h2 class="sec">What the tool gives you</h2>
             <p class="sec-lede">Browser mode happens entirely on this device — no upload, no queue, no account. Cloud mode below it trades an upload for long files and a larger model.</p>
             <div class="feats">
