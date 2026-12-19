@@ -93,6 +93,31 @@ footer .fl:hover{color:var(--accent)}
       </div>
     </div>
   </section>
+  <div class='wrap'>
+    <section class='dictation' aria-labelledby='dictation-title'>
+      <h2 id='dictation-title'>Dictate right here</h2>
+      <p class='dictation-lede'>Choose Start dictation and speak. Your browser asks for the microphone, then short chunks are transcribed on this device with the site's local Whisper model. Text is appended in the order you speak it. The transcript stays editable while it fills in and after you stop.</p>
+      <div class='dictation-actions'>
+        <button class='btn primary' id='dictationStart' type='button'>Start dictation</button>
+        <button class='btn ghost' id='dictationStop' type='button' disabled>Stop dictation</button>
+        <button class='btn ghost' id='dictationCopy' type='button' disabled>Copy</button>
+      </div>
+      <p class='dictation-status' id='dictationStatus' role='status' aria-live='polite'>Ready when you are. The model loads on your first dictation.</p>
+      <label class='dictation-label' for='dictationText'>Transcript</label>
+      <textarea class='dictation-text' id='dictationText' rows='10' spellcheck='false' placeholder='Your words appear here as you speak.'></textarea>
+      <div class='dictation-recovery' id='dictationRecovery' hidden>
+        <h3>Microphone access is blocked</h3>
+        <p id='dictationRecoveryText'>Allow the microphone for this site, then try again.</p>
+        <ul>
+          <li>In your browser, open the site settings (the padlock or icon in the address bar) and set Microphone to Allow for speechtotext.biz.</li>
+          <li>Windows 11: Settings → Privacy &amp; security → Microphone. Mac: System Settings → Privacy &amp; Security → Microphone. Make sure the browser is allowed to use the microphone.</li>
+          <li>Microphone access needs a secure HTTPS connection. If the address starts with http://, open https://speechtotext.biz/pages/realtime.html instead.</li>
+        </ul>
+        <button class='btn ghost' id='dictationRetry' type='button'>Try again</button>
+      </div>
+      <p class='dictation-note'>Only the model and its library download. Audio and text stay in this tab and are never uploaded. Need a recording instead? Use <a href='audio.html'>audio file transcription</a>, then take the text to <a href='export.html'>TXT, SRT or VTT export</a>.</p>
+    </section>
+  </div>
   <div class="wrap prose page-pad">
     <h2>How voice typing works here</h2>
     <p>This transcriber turns recorded speech into text the moment you drop the file in — no upload, no queue, no account. The voice typing workflow is three steps:</p>
@@ -163,5 +188,6 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </div>
 </footer>
+<script src='../assets/speech-to-text/dictation.js?v=20261213-dictation'></script>
 </body>
 </html>
