@@ -10,6 +10,7 @@
 //   waffo:setup-test|setup-live  Waffo store setup record per mode
 //   waffo:order:<id>             pending/credited checkout orders
 //   waffo:dedup:<env>-<eventId>  webhook idempotency markers
+//   site-events:<iso>:<id>       browser event rows (90-day expiry)
 //
 // Every route answers honestly for the environment it runs in: with no
 // Google credentials, no Waffo key, or no Groq key bound, the affected
@@ -716,6 +717,114 @@ async function payStatus(env) {
   });
 }
 
+// --- Site events ------------------------------------------------------------
+// The measurement kit posts {name, path, props, sid} here. One row per event
+// is written to STT_KV with a 90-day expiry. When STT_KV is missing or the
+// write fails the route answers 503 instead of faking a success.
+const SITE_EVENTS_TTL_SEC = 90 * 24 * 3600;
+// Names that describe money or server state. Only the Worker's own code may
+// write them; a page that posts one gets a 400 and nothing is stored.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase", "refund", "paid_task",
+  "checkout_started", "checkout_completed", "checkout_expired",
+  "checkout_error", "payment_failed",
+]);
+const SITE_EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const SITE_EVENT_SID_RE = /^[0-9a-f]{16}$/;
+const SITE_EVENT_DROP_PROPS = new Set([
+  "sid", "order_id", "checkout_id", "checkout_url", "session_id",
+  "email", "buyer_email", "payment_id",
+]);
+const SITE_EVENT_SESSION_PROPS = new Set(["attempt_id", "ref", "sfr"]);
+
+function randomEventId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function sanitizeEventProps(value, session) {
+  if (value === undefined || value === null) return {};
+  if (typeof value !== "object" || Array.isArray(value)) return null;
+  const out = {};
+  let kept = 0;
+  for (const [key, raw] of Object.entries(value)) {
+    if (kept >= 24) break;
+    if (!/^[a-z][a-z0-9_]{0,39}$/.test(key)) continue;
+    if (SITE_EVENT_DROP_PROPS.has(key)) continue;
+    if (SITE_EVENT_SESSION_PROPS.has(key) && !session) continue;
+    let v;
+    if (typeof raw === "string") {
+      if (raw.length > 200) continue;
+      v = raw;
+    } else if (typeof raw === "number" && Number.isFinite(raw)) {
+      v = raw;
+    } else if (typeof raw === "boolean") {
+      v = raw;
+    } else if (raw === null) {
+      v = null;
+    } else {
+      continue; // short scalars only: never store nested objects or arrays
+    }
+    out[key] = v;
+    kept += 1;
+  }
+  return out;
+}
+
+function sanitizeEventPath(value) {
+  if (typeof value !== "string") return "";
+  const path = value.split(/[?#]/, 1)[0];
+  return path.startsWith("/") && path.length <= 300 ? path : "";
+}
+
+async function siteEvents(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "invalid_json", detail: "Send a JSON body: {name, path?, props?, sid?}." }, 400);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return json({ ok: false, error: "invalid_event", detail: "The body must be a JSON object with a name." }, 400);
+  }
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!SITE_EVENT_NAME_RE.test(name)) {
+    return json({ ok: false, error: "invalid_name", detail: "name must match ^[a-z][a-z0-9_]{1,39}$." }, 400);
+  }
+  if (SERVER_ONLY_EVENTS.has(name)) {
+    return json({ ok: false, error: "server_event_name", detail: `${name} is written only by the site's server code and cannot be reported from a page.` }, 400);
+  }
+  const sid = typeof body.sid === "string" && SITE_EVENT_SID_RE.test(body.sid) ? body.sid : "";
+  const props = sanitizeEventProps(body.props, Boolean(sid));
+  if (props === null) {
+    return json({ ok: false, error: "invalid_props", detail: "props must be a flat JSON object of short values." }, 400);
+  }
+  const visitorKey = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
+  if (rateLimited(`site-events:${visitorKey}`, 1200, 10 * 60 * 1000)) {
+    return json({ ok: false, error: "rate_limited", detail: "Too many events from this visitor; this one was not stored." }, 429);
+  }
+  if (!kvBound(env)) {
+    return json({ ok: false, error: "events_unavailable", detail: "Event storage is not available: the STT_KV namespace is not bound on this deployment, so the event was not recorded." }, 503);
+  }
+  const occurredAt = new Date().toISOString();
+  const id = `evt_${randomEventId()}`;
+  const record = {
+    id,
+    name,
+    path: sanitizeEventPath(body.path),
+    props,
+    sid,
+    occurred_at: occurredAt,
+  };
+  try {
+    await env.STT_KV.put(`site-events:${occurredAt}:${id}`, JSON.stringify(record), { expirationTtl: SITE_EVENTS_TTL_SEC });
+  } catch {
+    return json({ ok: false, error: "events_unavailable", detail: "The event store rejected the write, so the event was not recorded." }, 503);
+  }
+  return json({ ok: true, id }, 202);
+}
+
 // --- Router -----------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -746,5 +855,6 @@ export async function handleApi(request, env) {
   if (path === "/api/waffo/checkout" || path === "/api/pay/checkout") return waffoCheckout(request, env);
   if (path === "/api/waffo/webhook") return waffoWebhook(request, env);
   if (path === "/api/pay/reconcile" || path === "/api/waffo/reconcile") return waffoReconcile(request, env);
+  if (path === "/api/_site/events") return siteEvents(request, env);
   return json({ error: "not_found" }, 404);
 }
