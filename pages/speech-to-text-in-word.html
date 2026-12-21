@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="How to do speech to text in word: dictate live with Word's built-in dictation, or transcribe a recording in your browser and paste the timestamped text into Word. Upload an audio or video file, transcribe on your device, export TXT / SRT / VTT — files never uploaded." />
-<title>How to do speech to text in word: dictate live or transcribe a recording | Speech to Text</title>
+<meta name="description" content="How to do speech to text in Word: dictate live with Word's built-in dictation, or transcribe a recording in your browser and paste the timestamped text into Word. Upload an audio or video file, transcribe on your device, export TXT / SRT / VTT — files never uploaded." />
+<title>Speech to Text in Word</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/speech-to-text-in-word.html" />
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +39,11 @@ a{color:var(--accent)}
 .step .n{color:var(--accent);font-size:1.7rem;font-weight:800;line-height:1;flex:none;min-width:40px;font-variant-numeric:tabular-nums}
 .step h3{margin:2px 0 6px;font-size:1.08rem}
 .step p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.6}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0 0}
+.sample h3{margin:16px 0 6px;font-size:.8rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2)}
+.sample h3:first-child{margin-top:0}
+.sample pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--ink);background:var(--bg);border-radius:6px;padding:10px 12px}
+.sample .cap{margin:10px 0 0;font-size:.9rem;color:var(--ink2)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 20px;margin-bottom:10px}
 .faq summary{font-weight:700;cursor:pointer;padding:10px 0;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
@@ -97,8 +102,8 @@ footer .fl:hover{color:var(--accent)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Two ways to do speech to text in word: dictate live, or transcribe a recording.</h1>
-      <p class="lede">Turning a recording into speech to text in word comes down to two choices: dictate as you write with Word's built-in dictation, or transcribe the recording with our browser tool and paste the text in. This guide walks through both paths, start to finish.</p>
+      <h1>Speech to text in Word: dictate live, or transcribe a recording.</h1>
+      <p class="lede">To do speech to text in Word, pick the path that matches where the words are. Writing something new? Use Word's own dictation: on Windows and Mac open the Home tab, then click Dictate in the Dictate group; in Word for the web it is Home → Dictate; in the Word app on iOS or Android it is the microphone icon on the Home tab. Already have a recording? Upload it to our browser transcriber, get timestamped text, and paste it into Word. This page walks through both paths, the exact menus, and one worked example.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="transcribe.html">Transcribe a recording</a>
         <a class="btn ghost" href="../index.html#tool" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Open the transcribe tool</a>
@@ -106,14 +111,19 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>Two ways to get speech to text in word</h2>
-    <p>Doing speech to text in word is a two-part job: get the words, then land them in a document you can edit. There are two ways to get the words. Use <strong>live dictation</strong> when you are writing something new and the words are in your head, not in a file. Use <strong>recording transcription</strong> when you already have an audio or video file — an interview, a meeting recording, a lecture capture, a podcast master. The second path is what this site's transcriber does, and it is the one most people want when they look for speech to text in word.</p>
+    <h2>The short answer</h2>
+    <p><strong>To do speech to text in Word, decide whether the words are in your head or in a file.</strong> Writing something new? Dictate live: in Word for Windows and Word for Mac open the <strong>Home</strong> tab and click <strong>Dictate</strong> in the <strong>Dictate</strong> group; in Word for the web choose <strong>Home → Dictate</strong>; in the Word app on iOS or Android tap the <strong>microphone icon</strong> on the Home tab. Words already in a recording? Upload the file to the <a href="transcribe.html">transcriber</a>, then paste the text into Word. Dictation listens to the moment; the transcriber listens to a file. Most people searching for speech to text in Word have a recording, so path 2 is usually the one they need.</p>
+
+    <h2>Two ways to get speech to text in Word</h2>
+    <p>Doing speech to text in Word is a two-part job: get the words, then land them in a document you can edit. There are two ways to get the words. Use <strong>live dictation</strong> when you are writing something new and the words are in your head, not in a file. Use <strong>recording transcription</strong> when you already have an audio or video file — an interview, a meeting recording, a lecture capture, a podcast master. The second path is what this site's transcriber does, and it is the one most people want when they look for speech to text in Word.</p>
 
     <h2>Path 1 — dictate live in Word</h2>
     <p>Word's built-in dictation types as you speak into a live microphone. It is a good way to draft new text, but it cannot transcribe a recording you already have — dictation listens to the moment, not to a file.</p>
     <ul>
       <li><strong>Open Word</strong> and click where you want the text to appear.</li>
-      <li><strong>Turn on Dictate</strong> — the microphone button on the Home toolbar, or under Tools → Dictate — and allow microphone access when Word asks.</li>
+      <li><strong>Word for Windows and Word for Mac:</strong> open the <strong>Home</strong> tab and click <strong>Dictate</strong> in the <strong>Dictate</strong> group — the microphone button in the ribbon — then allow microphone access when Word asks.</li>
+      <li><strong>Word for the web:</strong> open the document in the browser and choose <strong>Home → Dictate</strong>.</li>
+      <li><strong>Word on iOS and Android:</strong> tap the <strong>microphone icon</strong> on the Home tab and start speaking.</li>
       <li><strong>Speak clearly.</strong> The words appear as you say them; say "period," "comma," "question mark" or "new line" for punctuation.</li>
       <li><strong>Edit as you go.</strong> Live dictation is for new writing. If the words already exist in a recording, skip to the next section.</li>
     </ul>
@@ -126,6 +136,26 @@ footer .fl:hover{color:var(--accent)}
       <div class="step"><span class="n">03</span><div><h3>Export TXT, SRT and VTT</h3><p>Download TXT for a Word document, SRT for subtitles and VTT for web players. Your corrections carry into every export.</p></div></div>
     </div>
     <p>Working from a video file instead of audio? The <a href="youtube-transcript.html">youtube transcript</a> page has the same upload-and-export flow tuned for video files.</p>
+
+    <h2>A worked example: one sentence, three formats</h2>
+    <p>Here is what a transcript looks like on its way into Word. Take a four-second clip of someone saying <strong>"Please review the quarterly numbers before Friday."</strong> Drop it into the <a href="transcribe.html">transcriber</a>, press Transcribe, and the line comes back with a timestamp. Export it and the same sentence arrives in three shapes — plain text for the document, SRT for a video platform, VTT for a web player:</p>
+    <div class="sample">
+      <h3>Transcript — plain text</h3>
+      <pre>Please review the quarterly numbers before Friday.</pre>
+      <h3>TXT export — what you paste into Word</h3>
+      <pre>[00:00] Speaker 1: Please review the quarterly numbers before Friday.</pre>
+      <h3>SRT export — a comma before the milliseconds</h3>
+      <pre>1
+00:00:00,000 --> 00:00:02,400
+Speaker 1: Please review the quarterly numbers before Friday.</pre>
+      <h3>VTT export — a dot, and a WEBVTT header</h3>
+      <pre>WEBVTT
+
+00:00:00.000 --> 00:00:02.400
+&lt;v Speaker 1&gt;Please review the quarterly numbers before Friday.&lt;/v&gt;</pre>
+      <p class="cap">Same words, same start and end times; only the separator changes. That comma-versus-dot difference is the single thing that breaks a subtitle file when it is pasted between tools.</p>
+    </div>
+    <p>Paste the TXT line into Word and you have editable text you can format, quote or search — or keep the bracketed timestamp so you can jump back to the audio later. <a href="transcribe.html">Upload your own recording and try it →</a></p>
 
     <h2>Paste the transcript into Word</h2>
     <div class="steps">
@@ -151,6 +181,7 @@ footer .fl:hover{color:var(--accent)}
       <details><summary>Which export should I paste into Word?</summary><p>Use TXT. It is clean text for documents. SRT and VTT are subtitle formats for video platforms and web players.</p></details>
       <details><summary>Can I transcribe a video file?</summary><p>Yes — upload the video file in the <a href="youtube-transcript.html">youtube transcript</a> tool; it transcribes the audio track in your browser and exports SRT, VTT and TXT.</p></details>
       <details><summary>Does pasting work the same in Word for the web?</summary><p>Yes. Word for the web, Word on Windows and Word on Mac all accept a plain-text paste, so the TXT export lands the same way in any version of Word.</p></details>
+      <details><summary>Where exactly is Dictate in Word?</summary><p>On Word for Windows and Word for Mac it sits on the <strong>Home</strong> tab, in the <strong>Dictate</strong> group — the microphone button in the ribbon. In Word for the web it is <strong>Home → Dictate</strong>. In the Word app on iOS and Android it is the <strong>microphone icon</strong> on the Home tab. If you cannot see it, update Word; Dictate ships with Microsoft 365 and Word 2016 or later.</p></details>
     </div>
     <p style="margin-top:26px"><a class="btn primary" href="transcribe.html">Transcribe a recording</a> <a class="btn ghost" href="../index.html#tool" style="margin-left:10px">Open the transcribe tool</a></p>
   </div>
