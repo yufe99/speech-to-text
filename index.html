@@ -63,6 +63,23 @@
       .hero-photo{margin:0}
       .hero-photo img{display:block;width:100%;height:100%;max-height:420px;object-fit:cover;border-radius:10px}
       @media (max-width:1023px){ .hero-photo img{max-height:300px} }
+      @media (max-width:640px){
+        .hero-grid{padding:20px 0 24px;gap:0}
+        .hero-band h1{font-size:2rem;line-height:1.12;margin:0 0 8px}
+        .hero-lede{font-size:1rem;line-height:1.5;max-width:none}
+        .hero-actions{display:none}
+        .hero-privacy{display:none}
+        .hero-photo{display:none}
+        .tool-wrap{margin-top:20px}
+        .tool{padding:18px 16px}
+        .drop{padding:20px 14px}
+      }
+      @media (max-width:480px){
+        .nav{padding:6px 0;gap:4px 8px}
+        .nav a.nl{font-size:.78rem;padding:6px 5px;min-height:2.25rem}
+        .brand{font-size:.95rem}
+      }
+      #tool{scroll-margin-top:88px}
 
       /* Buttons & fields */
       .btn{font-family:var(--sans);font-weight:700;font-size:1rem;border-radius:5px;border:1px solid transparent;cursor:pointer;padding:0 22px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;min-height:3rem}
@@ -289,7 +306,7 @@
           <div class="wrap-wide hero-grid">
             <div class="hero-copy">
               <h1>Turn recordings into text, right in your browser.</h1>
-              <p class="hero-lede">Upload a lecture, interview, podcast episode or meeting recording and get a timestamped transcript you can edit and export as TXT, SRT or VTT subtitles. Browser mode runs on your device; cloud mode handles long files.</p>
+              <p class="hero-lede">Free speech to text in your browser — drop in a recording and get timestamped text without uploading it.</p>
               <div class="hero-actions">
                 <button type="button" class="btn hero-btn" id="heroGo">Start transcribing — free</button>
                 <a class="hero-link" href="#pricing" data-nav="pricing">See pricing</a>
@@ -406,6 +423,93 @@
         </div>
 
         <div class="wrap-narrow" style="padding-bottom:90px">
+          <section class='block' id='what-is-speech-to-text'>
+            <h2 class='sec'>What is speech to text?</h2>
+            <p class='sec-lede'><strong>Speech to text</strong> is the process of turning spoken audio into written text, and this free browser tool does it with Whisper on your device so you can transcribe audio online without uploading the file.</p>
+          </section>
+
+          <section class='block' id='browser-vs-cloud'>
+            <h2 class='sec'>Browser mode vs cloud mode</h2>
+            <p class='sec-lede'>Browser mode runs the Whisper model locally in this tab: it handles MP3, MP4, WAV and M4A files, writes timestamped text with speaker labels, and never uploads the recording. Cloud mode uploads the file for transcription and deletes it after processing, which is the option for longer recordings and a larger model.</p>
+            <div class='tbl-wrap'>
+              <table class='tbl'>
+                <thead><tr><th scope='col'>Mode</th><th scope='col'>What it processes</th><th scope='col'>Where the file goes</th></tr></thead>
+                <tbody>
+                  <tr><th scope='row'>Browser mode</th><td>MP3, MP4, WAV, M4A (plus WebM and MOV), up to 30 minutes per file on Free</td><td>Stays on your device; decoded and transcribed in this tab</td></tr>
+                  <tr><th scope='row'>Cloud mode</th><td>Longer single files and a larger model</td><td>Uploaded for transcription and deleted after processing</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class='block' id='real-example'>
+            <h2 class='sec'>Real example: a meeting recording into timestamped text</h2>
+            <div class='callout'>
+              <p><strong>Status: 待定 (pending).</strong> This section is not published as a worked example yet because the repository does not contain an authorized, reproducible sample audio file plus an observed transcript. The runnable baseline is present: <code>models/Xenova/whisper-tiny.en/config.json</code> and the local Whisper path in <code>assets/speech-to-text/app.js</code>. That confirms the model path, not a sample result.</p>
+            </div>
+            <p class='sec-lede'>To turn this section into a real example, the handoff needs all five items below. Until then, no transcript, timing or speaker label is invented here.</p>
+            <div class='limits'>
+              <ul>
+                <li><strong>Missing:</strong> an authorized sample audio file with its license or consent note.</li>
+                <li><strong>Missing:</strong> the exact input — file name, format, duration and byte size.</li>
+                <li><strong>Missing:</strong> the settings used — model id, browser or cloud mode, and chunk settings.</li>
+                <li><strong>Missing:</strong> the observed transcript output, including timestamps and speaker labels.</li>
+                <li><strong>Missing:</strong> an independent cross-check of the transcript against the audio.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class='block' id='supported-files'>
+            <h2 class='sec'>Supported files, length and models</h2>
+            <p class='sec-lede'>Speech to text free in browser mode accepts the formats most recordings already use. The tool decodes the file locally, so the format list is about what your browser can read, not what a server will accept.</p>
+            <div class='tbl-wrap'>
+              <table class='tbl'>
+                <thead><tr><th scope='col'>Item</th><th scope='col'>What works</th></tr></thead>
+                <tbody>
+                  <tr><th scope='row'>Audio and video files</th><td>MP3, MP4, WAV, M4A, WebM, MOV, OGG and FLAC; the audio track of a video is what gets transcribed.</td></tr>
+                  <tr><th scope='row'>Browser length</th><td>Up to 30 minutes per file on Free, with 60 browser minutes a month; longer files can be transcribed up to the limit or sent to cloud mode.</td></tr>
+                  <tr><th scope='row'>Models</th><td>Whisper Tiny English is the default and fastest; Whisper Tiny multilingual covers 99 languages; Whisper Base English is slower and more accurate.</td></tr>
+                  <tr><th scope='row'>Output</th><td>Timestamped lines, speaker labels you can correct, and TXT, SRT or VTT export.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class='block' id='three-steps'>
+            <h2 class='sec'>Three steps to transcribe</h2>
+            <div class='steps'>
+              <div class='step'><span class='n'>01</span><div><h3>Drop in a recording</h3><p>Choose an MP3, MP4, WAV or M4A file in the tool at the top of this page. Nothing is uploaded in browser mode.</p></div></div>
+              <div class='step'><span class='n'>02</span><div><h3>Whisper transcribes on your device</h3><p>The model downloads once, then writes timestamped text in short chunks. Speaker labels are guessed from pauses and can be corrected line by line.</p></div></div>
+              <div class='step'><span class='n'>03</span><div><h3>Edit and export</h3><p>Fix names and labels, then export TXT for documents or SRT and VTT for subtitles. <a href='#tool'>Back to the tool</a>.</p></div></div>
+            </div>
+          </section>
+
+          <section class='block' id='export-formats'>
+            <h2 class='sec'>Export TXT, SRT and VTT</h2>
+            <p class='sec-lede'>Every export comes from the transcript you see, including your edits and speaker labels.</p>
+            <div class='limits'>
+              <ul>
+                <li><strong>TXT:</strong> a clean timestamped transcript for notes, documents and search.</li>
+                <li><strong>SRT:</strong> subtitle blocks with start and end times for most video platforms and editors.</li>
+                <li><strong>VTT:</strong> WebVTT captions for web players and YouTube uploads.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class='block faq' id='home-faq'>
+            <h2 class='sec'>FAQ</h2>
+            <details><summary>Is speech to text free?</summary><p>Browser mode is free with 60 minutes a month and files up to 30 minutes, no account needed. The free speech to text path runs on your device; cloud mode is the separate option for long files.</p></details>
+            <details><summary>Is my file uploaded?</summary><p>In browser mode, no. The file is decoded and transcribed in this tab and never uploaded. In cloud mode the file is uploaded for transcription and deleted after processing.</p></details>
+            <details><summary>Can it transcribe audio from an MP4 video?</summary><p>Yes. MP4, WebM and MOV files work in browser mode; the audio track is what gets transcribed.</p></details>
+            <details><summary>How accurate is the transcript?</summary><p>Clear speech in a quiet room transcribes best. Background noise, crosstalk, accents and jargon lower accuracy on any model. Every line is timestamped so you can check an important quote against the audio.</p></details>
+            <details><summary>Can I get subtitles?</summary><p>Yes. Export SRT or VTT from the transcript and attach the file in the platform you publish to.</p></details>
+          </section>
+
+          <section class='block' id='back-to-tool'>
+            <h2 class='sec'>Back to the tool</h2>
+            <p class='sec-lede'>Ready to transcribe audio online? <a class='btn primary' href='#tool'>Open the transcriber</a></p>
+          </section>
+
           <section class="block">
             <h2 class="sec">What the tool gives you</h2>
             <p class="sec-lede">Browser mode happens entirely on this device — no upload, no queue, no account. Cloud mode below it trades an upload for long files and a larger model.</p>
@@ -477,7 +581,7 @@
             <div class="scen">
               <a href="pages/realtime.html"><h3>Real-time voice typing</h3><p>Dictate with your voice and get an editable, timestamped transcript.</p><span class="go">Voice typing</span></a>
               <a href="pages/audio.html"><h3>Audio to text</h3><p>Transcribe audio files — MP3, WAV, M4A, MP4 — free in your browser.</p><span class="go">Transcribe audio</span></a>
-              <a href="pages/transcribe.html"><h3>Transcribe audio files</h3><p>MP3, M4A and WAV to text with timestamps — free in your browser.</p><span class="go">Audio to text</span></a>
+              <a href="#tool"><h3>Transcribe audio files</h3><p>MP3, M4A and WAV to text with timestamps — free in your browser.</p><span class="go">Audio to text</span></a>
               <a href="pages/export.html"><h3>Export transcripts</h3><p>TXT for documents, SRT and VTT for subtitles.</p><span class="go">Export formats</span></a>
               <a href="pages/word.html"><h3>Speech to text for Word</h3><p>Turn recordings into Word documents you can edit.</p><span class="go">Word workflow</span></a>
               <a href="pages/google-docs.html"><h3>Speech to text for Google Docs</h3><p>Transcribe and paste straight into a Doc.</p><span class="go">Google Docs workflow</span></a>
