@@ -248,3 +248,42 @@ footer.site .fine,.fine{color:var(--ink2);font-size:.86rem;line-height:1.65;marg
 /* Footer inner (scenario pages) */
 .foot-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px}
 @media(min-width:820px){.foot-inner{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:36px}}
+
+/* Homepage tool block: above the answer section, no side-scroll at 320px.
+   The tool card stays in normal flow directly under the hero, so it is always
+   reached before the "What is speech to text?" answer block; nothing here
+   reorders or detaches it. */
+html,body{max-width:100%;overflow-x:clip}
+img,video,audio,svg,canvas{max-width:100%}
+.nav-mid,.nav-right,.tool-grid>*,.tool-left,.tool-right,.hero-copy,.cloud-tool{min-width:0;max-width:100%}
+.tool-wrap{position:relative;z-index:1}
+.tool .drop .big,.tool .drop .small,.hint,.note,.filechip .fname,.cloud-meta,.def,.example .line,.faq summary{overflow-wrap:anywhere}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Small phones: shorten the hero so the drop zone and start control come early */
+@media (max-width:640px){
+  .hero-grid{padding:36px 0 40px;gap:26px}
+  .hero-band h1{font-size:clamp(1.95rem,7.2vw,2.5rem)}
+  .hero-photo img{max-height:170px}
+  .hero-actions{margin-top:22px}
+  .hero-privacy{margin-top:22px}
+  .tool-wrap{margin-top:24px}
+  .tool{padding:22px 16px}
+  .tool-grid{gap:24px}
+  .drop{padding:20px 14px}
+  .controls{margin-top:14px;gap:10px}
+  .stats{gap:14px;padding-bottom:18px}
+  .stat .bignum{font-size:clamp(2.4rem,10vw,3.2rem)}
+}
+@media (max-width:360px){
+  .tool{padding:20px 12px}
+  .drop{padding:16px 10px}
+}
+
+/* Short viewports (320×568): keep the file input and start control compact */
+@media (max-height:600px){
+  .drop{padding:14px 12px}
+  .drop .big{font-size:.98rem;margin:6px 0 2px}
+  .drop .choose{margin-top:10px}
+  .controls{margin-top:12px;gap:8px}
+}
