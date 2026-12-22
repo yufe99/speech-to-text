@@ -9,3 +9,7 @@
 /pricing/ /pages/pricing.html 301
 /burn-subtitles /pages/burn-subtitles.html 301
 /burn-subtitles/ /pages/burn-subtitles.html 301
+
+# /transcribe duplicate page merged into the homepage (permanent)
+/transcribe / 301
+/transcribe/ / 301
