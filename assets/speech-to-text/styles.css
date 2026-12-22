@@ -248,3 +248,94 @@ footer.site .fine,.fine{color:var(--ink2);font-size:.86rem;line-height:1.65;marg
 /* Footer inner (scenario pages) */
 .foot-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px}
 @media(min-width:820px){.foot-inner{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:36px}}
+
+/* ==================================================================
+   Homepage additions — answer block, worked example, export list,
+   and small-screen guarantees for the transcription tool.
+   Same tokens, type scale and 10–12px radii as the rules above.
+   Nothing here targets the pricing section.
+   ================================================================== */
+
+/* Answer block — sits directly under the tool, above the long-form sections */
+.answer-block{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px 32px;scroll-margin-top:88px}
+.answer-block h2,.answer-block h3{font-size:1.15rem;margin:0 0 8px;letter-spacing:-.01em;font-weight:800}
+.answer-block .answer{font-size:1.02rem;line-height:1.65;color:var(--ink);margin:0 0 14px;max-width:720px}
+.answer-block .answer strong{font-weight:700}
+.answer-block p{color:var(--ink2);line-height:1.7;margin:0 0 12px;max-width:720px}
+.answer-block p:last-child,.answer-block ul:last-child{margin-bottom:0}
+.answer-block ul{margin:0 0 12px;padding-left:20px;color:var(--ink2);line-height:1.7}
+.answer-block li{margin-bottom:6px}
+.answer-block li strong{color:var(--ink)}
+.answer-facts{display:grid;grid-template-columns:1fr;gap:10px 20px;margin:16px 0 0;padding:0;list-style:none}
+@media (min-width:680px){ .answer-facts{grid-template-columns:1fr 1fr} }
+.answer-facts li{display:flex;gap:10px;align-items:flex-start;color:var(--ink2);font-size:.95rem;line-height:1.6;margin:0}
+.answer-facts li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:8px}
+@media (max-width:640px){ .answer-block{padding:20px 18px;margin-top:28px} .answer-block .answer{font-size:1rem} }
+
+/* Worked example — source, exact input, settings, observed result */
+.example{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 18px}
+.example h3{margin:0 0 10px;font-size:1.05rem;letter-spacing:-.01em}
+.example dl{display:grid;grid-template-columns:1fr;gap:0 20px;margin:0}
+@media (min-width:680px){ .example dl{grid-template-columns:minmax(0,3fr) minmax(0,9fr)} }
+.example dt{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding-top:2px;margin-bottom:2px}
+.example dd{margin:0 0 12px;color:var(--ink);line-height:1.6;min-width:0;overflow-wrap:anywhere}
+@media (min-width:680px){ .example dt{margin-bottom:12px} }
+.example .example-note{font-size:.88rem;color:var(--ink2);line-height:1.6;margin:0}
+.example-pending{border-left:3px solid var(--accent);padding-left:14px;color:var(--ink2);font-size:.93rem;line-height:1.65}
+.example-pending strong{color:var(--ink)}
+pre.transcript{margin:0 0 14px;padding:14px 16px;max-width:100%;background:var(--bg);border:1px solid var(--line-soft);border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--bg);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.callout code{background:var(--bg)}
+
+/* Export formats — TXT / SRT / VTT */
+.exports{display:grid;grid-template-columns:1fr;gap:12px;margin:0;padding:0;list-style:none}
+@media (min-width:680px){ .exports{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.exports li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink2);font-size:.95rem;line-height:1.6;margin:0;min-width:0;overflow-wrap:anywhere}
+.exports li strong{display:block;color:var(--ink);font-size:1rem;font-weight:700;margin-bottom:4px}
+.exports li .fmt{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:6px}
+
+/* Keep the tool card from blowing out its column */
+.tool-grid > *{min-width:0}
+.tool-right{min-width:0}
+#tool{scroll-margin-top:88px}
+.seg p,.hint,.note,.usage,.cloud-meta,.tbl td,.tbl th{overflow-wrap:anywhere}
+.btn{max-width:100%}
+
+/* Small screens (320×568 and up): the file input, the choose button and
+   the primary Transcribe button stay fully visible, no sideways scroll. */
+@media (max-width:420px){
+  .wrap-wide,.wrap-narrow,.wrap{padding:0 14px}
+  .tool-wrap{margin-top:24px}
+  .tool{padding:18px 14px;border-radius:10px}
+  .tool-grid{gap:24px}
+  .drop{padding:20px 12px}
+  .drop .big{font-size:1rem;line-height:1.4;margin:8px 0 4px}
+  .drop .small{font-size:.82rem}
+  .drop .choose{width:100%;padding:0 16px;margin-top:14px}
+  .controls{gap:10px}
+  .controls .btn{width:100%;white-space:normal;text-align:center}
+  select,input[type="text"]{font-size:16px}
+  .filechip{padding:8px 10px}
+  .filechip button{margin-left:0;width:100%}
+  .stats{grid-template-columns:1fr;gap:14px}
+  .stat .bignum{font-size:2.6rem}
+  .result-head .btn.small{padding:0 10px;font-size:.82rem}
+  .seg{gap:8px;padding:10px 2px}
+  .seg .ts{font-size:.76rem}
+  .cloud-row{gap:10px}
+  .cloud-row .btn{width:100%}
+  .tbl-wrap{overflow-x:auto}
+  h2.sec{font-size:1.5rem}
+  section.block{margin-top:56px}
+  .step{gap:14px;padding:18px 0}
+  .step .n{font-size:1.5rem;min-width:38px}
+  .answer-block{padding:18px 16px}
+  .example{padding:18px 16px}
+}
+@media (max-width:360px){
+  .drop .choose{padding:0 12px}
+  .drop .big{font-size:.95rem}
+  .seg .ts{font-size:.72rem}
+  .brand{font-size:.95rem}
+}
+
