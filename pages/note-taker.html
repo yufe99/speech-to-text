@@ -132,7 +132,7 @@ audio#player{width:100%;margin:16px 0 0;display:none}
         </div>
         <div>
           <label class="f" for="fileInput">…or upload audio / video</label>
-          <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.mp4,.wav,.m4a,.webm,.mov,.ogg,.flac" />
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-filepick="fileInput">Choose file</button><span id="fileInputName" style="font-size:.9rem;word-break:break-all">No file chosen</span><input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.mp4,.wav,.m4a,.webm,.mov,.ogg,.flac" hidden /></div>
           <p class="hint" id="fileHint">MP3, MP4, WAV, M4A, WebM or MOV. Browser mode covers up to 30 minutes per file.</p>
         </div>
       </div>
@@ -589,5 +589,6 @@ updateUsage(); setRecUI();
 })();
 </script>
 <script src="/assets/account.js?v=20261213-account-panel"></script>
+<script>(function(){document.querySelectorAll('[data-filepick]').forEach(function(b){var i=document.getElementById(b.getAttribute('data-filepick'));if(!i)return;b.addEventListener('click',function(e){e.stopPropagation();i.click();});i.addEventListener('change',function(){var n=document.getElementById(i.id+'Name');if(n)n.textContent=i.files&&i.files.length?(i.files.length>1?i.files.length+' files chosen':i.files[0].name):'No file chosen';});});})();</script>
 </body>
 </html>
