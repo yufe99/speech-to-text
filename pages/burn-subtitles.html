@@ -128,12 +128,12 @@ textarea{min-height:84px;resize:vertical}
       <div class="grid">
         <div>
           <label class="f" for="videoFile">1. Video file</label>
-          <input type="file" id="videoFile" accept="video/*,.mkv" />
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-filepick="videoFile">Choose file</button><span id="videoFileName" style="font-size:.9rem;word-break:break-all">No file chosen</span><input type="file" id="videoFile" accept="video/*,.mkv" hidden /></div>
           <p class="hint">MP4 or WebM work best. The file stays on your device.</p>
         </div>
         <div>
           <label class="f" for="subFile">2. Subtitle file (SRT or VTT)</label>
-          <input type="file" id="subFile" accept=".srt,.vtt,text/plain" />
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button type="button" class="btn ghost small" data-filepick="subFile">Choose file</button><span id="subFileName" style="font-size:.9rem;word-break:break-all">No file chosen</span><input type="file" id="subFile" accept=".srt,.vtt,text/plain" hidden /></div>
           <p class="hint">No subtitle file? <a href="../index.html">Transcribe the video here</a> and export SRT, then come back.</p>
         </div>
       </div>
@@ -483,5 +483,6 @@ $('burnBtn').addEventListener('click',function(){
 });
 })();
 </script>
+<script>(function(){document.querySelectorAll('[data-filepick]').forEach(function(b){var i=document.getElementById(b.getAttribute('data-filepick'));if(!i)return;b.addEventListener('click',function(e){e.stopPropagation();i.click();});i.addEventListener('change',function(){var n=document.getElementById(i.id+'Name');if(n)n.textContent=i.files&&i.files.length?(i.files.length>1?i.files.length+' files chosen':i.files[0].name):'No file chosen';});});})();</script>
 </body>
 </html>
