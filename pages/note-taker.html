@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Free AI note taker: record or upload a lecture, meeting or interview and get editable, timestamped notes in your browser with Whisper — nothing is uploaded. Free 60 browser minutes a month plus a 10-minute cloud trial; Pro $4.99/month or $39/year. Export Markdown, TXT or SRT." />
+<title>AI Note Taker — Record, Transcribe &amp; Export Notes Free</title>
+<link rel="canonical" href="https://speechtotext.biz/pages/note-taker.html" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/speech-to-text/styles.css" />
+<style>
+:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#111;--ink2:#666;--line:#d8dad3;--accent:#b3122b;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.hero{background:var(--accent);color:#fff;padding:34px 0 52px}
+.hero h1{font-size:clamp(2rem,4.6vw,2.8rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 12px;font-weight:800}
+.hero .lede{font-size:1.05rem;line-height:1.6;color:rgba(255,255,255,.92);margin:0;max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:3rem;padding:0 22px;border-radius:5px;border:1px solid transparent;text-decoration:none;cursor:pointer;background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.rec{background:var(--ink);color:#fff}
+.btn.rec.live{background:var(--accent);color:#fff}
+.btn.small{min-height:2.6rem;padding:0 16px;font-size:.92rem}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.prose h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.015em;font-weight:800}
+.prose p,.prose li{color:var(--ink2);line-height:1.7}
+.prose strong{color:var(--ink)}
+.prose ul{padding-left:20px}
+.prose li{margin-bottom:7px}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
+.callout p{margin:0}
+.page-pad{padding:48px 0 24px}
+.related{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:8px 0 56px}
+.related h2{margin:0 0 6px;font-size:1.15rem}
+.related .rel-note{margin:0 0 14px;color:var(--ink2);font-size:.93rem}
+.related ul{display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:0;list-style:none}
+@media(min-width:640px){.related ul{grid-template-columns:1fr 1fr}}
+.related a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.related a:hover{color:var(--accent)}
+header.site{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:12px 20px;max-width:1100px;margin:0 auto}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:16px;flex:none}
+.bars i{display:block;width:3.5px;border-radius:2px;background:var(--accent)}
+.bars i:nth-child(1){height:7px}.bars i:nth-child(2){height:13px}.bars i:nth-child(3){height:16px}.bars i:nth-child(4){height:10px}.bars i:nth-child(5){height:14px}
+.nav-mid{display:flex;gap:2px;flex-wrap:wrap}
+.nav a.nl{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 7px;display:inline-flex;align-items:center;min-height:2.75rem}
+.nav a.nl:hover{color:var(--ink)}
+footer.site{border-top:1px solid var(--line);padding:40px 20px}
+.foot-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:820px){.foot-inner{grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,3fr) minmax(0,3fr);gap:36px}}
+footer h4{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 10px}
+footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;padding:4px 0;min-height:2rem}
+footer .fl:hover{color:var(--accent)}
+.foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
+.fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;margin:-34px 0 8px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.tool h2{margin:0 0 4px;font-size:1.25rem;font-weight:800;letter-spacing:-.015em}
+.tool .sub{color:var(--ink2);margin:0 0 18px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+label.f{display:block;font-size:.85rem;font-weight:700;margin:0 0 6px}
+input[type=file],input[type=text],select{width:100%;font-family:var(--sans);font-size:.95rem;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.hint{color:var(--ink2);font-size:.85rem;margin:6px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;align-items:center}
+.rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff}
+.rec.live .rec-dot{animation:pulse 1.1s infinite}
+@keyframes pulse{50%{opacity:.25}}
+#recTime{font-variant-numeric:tabular-nums;font-weight:800}
+.status{margin:14px 0 0;color:var(--ink2);font-size:.93rem;min-height:1.4em}
+.status.err{color:var(--accent);font-weight:600}
+.bar{height:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 0;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.usage{font-size:.88rem;color:var(--ink2);margin-top:14px}
+.usage .ubar{width:100%;height:6px;background:var(--line);overflow:hidden;margin-top:7px;border-radius:99px}
+.usage .ubar i{display:block;height:100%;background:var(--accent);width:0%}
+.usage b{color:var(--ink)}
+audio#player{width:100%;margin:16px 0 0;display:none}
+.notes{margin:20px 0 0;display:none}
+.notes.show{display:block}
+.seg{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:flex-start}
+.seg .ts{flex:none;font-family:var(--sans);font-weight:700;font-size:.85rem;color:var(--accent);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg p{margin:2px 0 0;flex:1;line-height:1.65;outline:none;border-radius:6px;padding:2px 6px}
+.seg p:focus{background:var(--bg)}
+.seg .del{flex:none;border:0;background:none;color:var(--ink2);cursor:pointer;font-size:1rem;padding:4px}
+.seg.playing{background:#fdf2f3}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Note Taker","url":"https://speechtotext.biz/pages/note-taker.html","applicationCategory":"ProductivityApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-HM24P9N4VT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HM24P9N4VT');</script></head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
+    <nav class="nav-mid" aria-label="Tools">
+      <a class="nl" href="note-taker.html" aria-current="page">Note taker</a>
+      <a class="nl" href="realtime.html">Realtime</a>
+      <a class="nl" href="audio.html">Audio</a>
+      <a class="nl" href="export.html">Export</a>
+      <a class="nl" href="burn-subtitles.html">Burn subtitles</a>
+      <a class="nl" href="word.html">Word</a>
+      <a class="nl" href="google-docs.html">Google Docs</a>
+      <a class="nl" href="privacy.html">Privacy</a>
+      <a class="nl" href="pricing.html">Pricing</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>AI note taker, right in your browser.</h1>
+      <p class="lede">Record a lecture, meeting or interview — or upload the audio — and Whisper turns it into editable, timestamped notes on this device. Nothing is uploaded in browser mode. Free for 60 browser minutes a month.</p>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="tool" id="notetaker" aria-label="AI note taker">
+      <h2>Take notes from speech</h2>
+      <p class="sub">Record with your microphone or add a file, transcribe, then edit the notes and export them. Your recording never leaves this tab.</p>
+      <div class="grid">
+        <div>
+          <label class="f">1. Record</label>
+          <div class="actions" style="margin:0">
+            <button class="btn rec" id="recBtn" type="button"><span class="rec-dot" aria-hidden="true"></span><span id="recLabel">Start recording</span></button>
+            <span id="recTime" aria-live="off">00:00</span>
+          </div>
+          <p class="hint">Your browser will ask for microphone permission. Pause and resume any time.</p>
+        </div>
+        <div>
+          <label class="f" for="fileInput">…or upload audio / video</label>
+          <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.mp4,.wav,.m4a,.webm,.mov,.ogg,.flac" />
+          <p class="hint" id="fileHint">MP3, MP4, WAV, M4A, WebM or MOV. Browser mode covers up to 30 minutes per file.</p>
+        </div>
+      </div>
+      <audio id="player" controls preload="metadata"></audio>
+      <div class="grid" style="margin-top:16px">
+        <div>
+          <label class="f" for="modelSel">2. Whisper model</label>
+          <select id="modelSel">
+            <option value="Xenova/whisper-tiny.en" selected>Whisper Tiny — fastest (English)</option>
+            <option value="Xenova/whisper-tiny">Whisper Tiny — 99 languages</option>
+            <option value="Xenova/whisper-base.en">Whisper Base — more accurate, slower (English)</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="noteTitle">Note title</label>
+          <input type="text" id="noteTitle" placeholder="e.g. Biology lecture — cell division" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="transcribeBtn" type="button" disabled>3. Transcribe into notes</button>
+        <button class="btn ghost small" id="demoBtn" type="button">See sample notes</button>
+      </div>
+      <div class="bar" id="bar"><i id="barFill"></i></div>
+      <p class="status" id="status" role="status">Record or add a file to begin. The first transcription downloads the Whisper model once (about 40–75 MB) and caches it.</p>
+      <div class="usage">Free plan: <b id="usageText">0 of 60 min used</b> (browser minutes per month) · <a href="pricing.html">Pro: unlimited browser minutes + cloud</a>
+        <div class="ubar"><i id="usageBar"></i></div>
+      </div>
+      <div class="notes" id="notesBox">
+        <h2 style="font-size:1.1rem;margin:8px 0 2px">Your notes</h2>
+        <p class="hint" id="notesMeta">Click a timestamp to replay from there. Click any line to edit it — edits auto-save in this browser.</p>
+        <div id="segBox"></div>
+        <div class="actions">
+          <button class="btn ghost small" id="addLineBtn" type="button">+ Add note line</button>
+          <button class="btn ghost small" id="clearNotesBtn" type="button">Clear notes</button>
+        </div>
+        <div class="actions">
+          <button class="btn primary small" id="dlMd" type="button">Export Markdown</button>
+          <button class="btn ghost small" id="dlTxt" type="button">Export TXT</button>
+          <button class="btn ghost small" id="dlSrt" type="button">Export SRT</button>
+          <button class="btn ghost small" id="copyBtn" type="button">Copy notes</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="wrap prose page-pad">
+    <h2>How the note taker works</h2>
+    <ul>
+      <li><strong>Record or upload.</strong> Capture a lecture, meeting, interview or voice memo with your microphone, or drop in an existing audio or video file.</li>
+      <li><strong>Whisper transcribes on your device.</strong> The open-source Whisper model runs locally in this tab via Transformers.js and writes timestamped lines as it goes — in browser mode your recording is never uploaded.</li>
+      <li><strong>Edit like a document.</strong> Fix names and terms inline, add your own note lines, delete the small talk. Notes auto-save in this browser, so a refresh does not lose them.</li>
+      <li><strong>Export anywhere.</strong> Download Markdown for Notion or Obsidian, plain TXT for any editor, or SRT if the notes double as subtitles — or copy the text straight into your doc.</li>
+    </ul>
+    <h2>Good for lectures, meetings and interviews</h2>
+    <p>Students can record a lecture and leave with searchable, timestamped notes instead of a two-hour audio file they will never replay. Teams get meeting notes they can skim and quote, with every line one click from the moment it was said. Journalists and researchers can transcribe interviews privately — because browser mode runs on your own device, sensitive recordings never travel to a server.</p>
+    <h2>What it costs</h2>
+    <p>The <strong>Free plan includes 60 browser minutes a month</strong> (single file up to 30 minutes), no account and no credit card, plus a <strong>10-minute cloud trial each month when you sign in</strong> for longer files. <strong>Pro Monthly is $4.99/month</strong> for unlimited browser minutes and 300 cloud minutes a month (single cloud file up to 1 hour); <strong>Pro Yearly is $39/year</strong> for unlimited browser minutes and 600 cloud minutes a month (single file up to 3 hours). Same plans as the rest of Speech to Text — see the <a href="pricing.html">pricing page</a>.</p>
+    <div class="actions">
+      <button type="button" class="btn primary" data-checkout-plan="monthly" disabled>Monthly — $4.99/month</button>
+      <button type="button" class="btn primary" data-checkout-plan="yearly" disabled>Yearly — $39/year (best value)</button>
+    </div>
+    <div class="callout"><p><strong>Honest limits.</strong> Browser transcription speed depends on your device — the Tiny model is the fastest and best for clean English; Base is slower but more accurate. Background noise, heavy accents and overlapping speakers lower accuracy on any plan. Keep this tab open while transcribing, and export your notes before clearing browser data: auto-saved notes live only in this browser.</p></div>
+    <h2>Frequently asked questions</h2>
+    <h2 style="font-size:1.05rem">Is my recording uploaded?</h2>
+    <p>Not in browser mode: recording, transcription, editing and export all happen in this tab, and only the Whisper model is downloaded. Cloud transcription on the <a href="../index.html">main transcriber</a> is the deliberate exception for long files — files there are uploaded for transcription and deleted after processing.</p>
+    <h2 style="font-size:1.05rem">How long can a recording be?</h2>
+    <p>On Free, browser mode covers up to 30 minutes per file and 60 minutes a month. Pro makes browser minutes unlimited; cloud mode takes single files up to 1 hour on Monthly and 3 hours on Yearly.</p>
+    <h2 style="font-size:1.05rem">Can I edit the notes before exporting?</h2>
+    <p>Yes — every line is editable, you can add your own lines and delete lines you do not need, and edits auto-save in this browser. Exports always use the edited text.</p>
+    <h2 style="font-size:1.05rem">Which export should I pick?</h2>
+    <p>Markdown keeps the title, date and timestamps and pastes cleanly into Notion, Obsidian and most note apps. TXT is plain text for anywhere. SRT is for subtitles — pair it with the <a href="burn-subtitles.html">subtitle burner</a> to bake captions into a video.</p>
+    <p style="margin-top:26px"><a class="btn primary" href="#notetaker">Take notes now</a></p>
+  </div>
+  <div class="wrap">
+    <div class="related">
+      <h2>Related pages</h2>
+      <p class="rel-note">Every way to use speech to text, one page each.</p>
+      <ul>
+        <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
+        <li><a href="realtime.html">Real-time voice typing</a></li>
+        <li><a href="audio.html">Audio to text</a></li>
+        <li><a href="export.html">Export transcripts — TXT, SRT and VTT</a></li>
+        <li><a href="burn-subtitles.html">Burn subtitles into video</a></li>
+        <li><a href="word.html">Speech to text for Word</a></li>
+        <li><a href="google-docs.html">Speech to text for Google Docs</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech to Text</div>
+      <p class="fine">Speech to Text runs OpenAI's open-source Whisper model locally in your browser via Transformers.js in browser mode — files are never uploaded. Cloud mode uploads your file for transcription and deletes it after processing. Free plan: 60 browser minutes/month plus 10 cloud trial minutes/month with sign-in. Contact: <a href="mailto:hello@speechtotext.biz">hello@speechtotext.biz</a></p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a class="fl" href="note-taker.html">AI note taker</a>
+      <a class="fl" href="realtime.html">Real-time voice typing</a>
+      <a class="fl" href="audio.html">Audio to text</a>
+      <a class="fl" href="export.html">Export transcripts</a>
+      <a class="fl" href="burn-subtitles.html">Burn subtitles into video</a>
+      <a class="fl" href="privacy.html">Privacy</a>
+      <a class="fl" href="pricing.html">Pricing</a>
+    </div>
+    <div>
+      <h4>Scenarios</h4>
+      <a class="fl" href="word.html">Speech to text for Word</a>
+      <a class="fl" href="google-docs.html">Speech to text for Google Docs</a>
+      <a class="fl" href="shortcut.html">Keyboard shortcuts</a>
+      <a class="fl" href="windows-11.html">Voice typing on Windows 11</a>
+      <a class="fl" href="mac.html">Dictation on Mac</a>
+    </div>
+    <div>
+      <h4>Support &amp; legal</h4>
+      <a class="fl" href="../index.html#about">About</a>
+      <a class="fl" href="privacy.html">Privacy</a>
+      <a class="fl" href="terms.html">Terms</a>
+      <a class="fl" href="contact.html">Contact</a>
+      <a class="fl" href="refund.html">Refund policy</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var FREE_LIMIT_SEC=60*60, FREE_FILE_MAX_SEC=30*60;
+var browserUnlimited=false, busy=false;
+var currentFile=null, objectUrl=null, segments=[], transcriber=null, loadedModel=null;
+var player=$("player"), statusEl=$("status"), bar=$("bar"), barFill=$("barFill");
+var monthKey="stt-note-browser-sec-"+new Date().toISOString().slice(0,7);
+var usedSec=0;
+try{ usedSec=parseFloat(localStorage.getItem(monthKey))||0; }catch(e){}
+function saveUsage(){ try{ localStorage.setItem(monthKey,String(usedSec)); }catch(e){} }
+function fmtTime(s){ s=Math.max(0,Math.floor(s)); var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;
+  function p(n){return (n<10?"0":"")+n}
+  return h>0 ? h+":"+p(m)+":"+p(r) : p(m)+":"+p(r); }
+function fmtClock(s){ var h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=Math.floor(s%60);
+  function p(n){return (n<10?"0":"")+n} return p(h)+":"+p(m)+":"+p(sec); }
+function padMs(s){ var ms=Math.floor((s-Math.floor(s))*1000),str=""+ms; while(str.length<3)str="0"+str; return str; }
+function setStatus(msg,isErr){ statusEl.textContent=msg; statusEl.className="status"+(isErr?" err":""); }
+function setStage(msg,pct){ setStatus(msg,false); bar.style.display="block";
+  barFill.style.width=(pct===null||pct===undefined?0:Math.min(100,pct))+"%"; }
+function updateUsage(){
+  if(browserUnlimited){ $("usageText").textContent="Pro — unlimited browser minutes"; $("usageBar").style.width="0%"; }
+  else{ $("usageText").textContent=Math.floor(usedSec/60)+" of 60 min used";
+    $("usageBar").style.width=Math.min(100,usedSec/FREE_LIMIT_SEC*100)+"%"; }
+}
+document.addEventListener("stt:account",function(e){
+  browserUnlimited=!!(e.detail&&e.detail.plan==="pro"); updateUsage();
+});
+
+/* ---------- Notes state + autosave ---------- */
+function saveNotes(){
+  try{ localStorage.setItem("stt-note-draft",JSON.stringify({title:$("noteTitle").value,segments:segments})); }catch(e){}
+}
+function renderSegments(){
+  var box=$("segBox"); box.innerHTML="";
+  segments.forEach(function(seg,idx){
+    var row=document.createElement("div"); row.className="seg";
+    var ts=document.createElement("button"); ts.type="button"; ts.className="ts"; ts.textContent=fmtTime(seg.start);
+    ts.setAttribute("aria-label","Play from "+fmtTime(seg.start));
+    ts.addEventListener("click",function(){ if(player.src){ player.currentTime=seg.start; player.play(); } });
+    var p=document.createElement("p"); p.textContent=seg.text; p.contentEditable="true"; p.spellcheck=false;
+    p.addEventListener("input",function(){ seg.text=p.textContent.trim(); saveNotes(); });
+    var del=document.createElement("button"); del.type="button"; del.className="del"; del.textContent="×";
+    del.setAttribute("aria-label","Delete this note line");
+    del.addEventListener("click",function(){ segments.splice(idx,1); renderSegments(); saveNotes(); });
+    row.appendChild(ts); row.appendChild(p); row.appendChild(del); box.appendChild(row);
+  });
+  $("notesBox").classList.toggle("show",segments.length>0);
+}
+player.addEventListener("timeupdate",function(){
+  var t=player.currentTime,rows=$("segBox").children;
+  for(var i=0;i<segments.length;i++){ if(rows[i]) rows[i].classList.toggle("playing",t>=segments[i].start&&t<segments[i].end); }
+});
+$("noteTitle").addEventListener("input",saveNotes);
+$("addLineBtn").addEventListener("click",function(){
+  var at=segments.length?segments[segments.length-1].end:0;
+  segments.push({start:at,end:at,text:""}); renderSegments(); saveNotes();
+  var rows=$("segBox").children; if(rows.length){ var p=rows[rows.length-1].querySelector("p"); if(p)p.focus(); }
+});
+$("clearNotesBtn").addEventListener("click",function(){
+  segments=[]; $("noteTitle").value=""; renderSegments();
+  try{ localStorage.removeItem("stt-note-draft"); }catch(e){}
+  setStatus("Notes cleared. Record or add a file to start again.",false);
+});
+try{
+  var draft=JSON.parse(localStorage.getItem("stt-note-draft")||"null");
+  if(draft&&draft.segments&&draft.segments.length){
+    segments=draft.segments; $("noteTitle").value=draft.title||""; renderSegments();
+    $("notesMeta").textContent="Restored your auto-saved notes from this browser. Click a timestamp to replay (needs the recording loaded again), click any line to edit.";
+  }
+}catch(e){}
+
+/* ---------- Recording ---------- */
+var mediaRecorder=null, recChunks=[], recStream=null, recTimer=null, recStart=0, recElapsed=0, recState="idle";
+function recTick(){ $("recTime").textContent=fmtTime(recElapsed+(Date.now()-recStart)/1000); }
+function setRecUI(){
+  var btn=$("recBtn"),label=$("recLabel");
+  btn.classList.toggle("live",recState==="recording");
+  label.textContent=recState==="idle"?"Start recording":recState==="recording"?"Pause":"Resume";
+  var stop=$("stopBtn"); if(stop) stop.hidden=(recState==="idle");
+}
+var stopBtn=document.createElement("button");
+stopBtn.type="button"; stopBtn.id="stopBtn"; stopBtn.className="btn ghost"; stopBtn.textContent="Stop & use recording"; stopBtn.hidden=true;
+$("recBtn").parentNode.appendChild(stopBtn);
+$("recBtn").addEventListener("click",function(){
+  if(recState==="recording"&&mediaRecorder&&mediaRecorder.pause){
+    mediaRecorder.pause(); recElapsed+=(Date.now()-recStart)/1000; clearInterval(recTimer); recState="paused"; setRecUI(); return;
+  }
+  if(recState==="paused"&&mediaRecorder&&mediaRecorder.resume){
+    mediaRecorder.resume(); recStart=Date.now(); recTimer=setInterval(recTick,500); recState="recording"; setRecUI(); return;
+  }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==="undefined"){
+    setStatus("Recording is not supported in this browser — upload an audio file instead.",true); return;
+  }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    recStream=stream; recChunks=[]; recElapsed=0;
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); };
+    mediaRecorder.onstop=function(){
+      clearInterval(recTimer);
+      if(recStream) recStream.getTracks().forEach(function(t){t.stop()});
+      var type=mediaRecorder.mimeType||"audio/webm";
+      var ext=type.indexOf("mp4")!==-1?"m4a":type.indexOf("ogg")!==-1?"ogg":"webm";
+      var blob=new Blob(recChunks,{type:type});
+      var d=new Date(),name="note-"+d.toISOString().slice(0,10)+"-"+("0"+d.getHours()).slice(-2)+("0"+d.getMinutes()).slice(-2)+"."+ext;
+      setFile(new File([blob],name,{type:type}));
+      recState="idle"; recElapsed=0; $("recTime").textContent="00:00"; setRecUI();
+    };
+    mediaRecorder.start(1000);
+    recStart=Date.now(); recTimer=setInterval(recTick,500); recState="recording"; setRecUI();
+    setStatus("Recording… speak now, then Stop & use recording.",false);
+  }).catch(function(){
+    setStatus("Microphone permission was denied. Allow microphone access, or upload an audio file instead.",true);
+  });
+});
+stopBtn.addEventListener("click",function(){ if(mediaRecorder&&recState!=="idle") mediaRecorder.stop(); });
+
+/* ---------- File ---------- */
+function setFile(file){
+  if(!file) return;
+  var ok=/^(audio|video)\//.test(file.type)||/\.(mp3|mp4|wav|m4a|webm|mov|ogg|flac)$/i.test(file.name);
+  if(!ok){ setStatus("That file type is not supported. Use MP3, MP4, WAV, M4A, WebM or MOV.",true); return; }
+  currentFile=file;
+  if(objectUrl) URL.revokeObjectURL(objectUrl);
+  objectUrl=URL.createObjectURL(file); player.src=objectUrl; player.style.display="block";
+  $("transcribeBtn").disabled=false;
+  $("fileHint").textContent=file.name+" · "+(file.size>1048576?(file.size/1048576).toFixed(1)+" MB":Math.round(file.size/1024)+" KB")+" — ready to transcribe.";
+  setStatus("Ready. Pick a model and transcribe into notes.",false);
+}
+$("fileInput").addEventListener("change",function(){ if(this.files[0]) setFile(this.files[0]); });
+
+/* ---------- Whisper stack (same as homepage) ---------- */
+function decodeTo16k(file){
+  return file.arrayBuffer().then(function(buf){
+    var AC=window.AudioContext||window.webkitAudioContext, ctx=new AC();
+    if(ctx.resume) ctx.resume();
+    return ctx.decodeAudioData(buf).then(function(decoded){
+      var dur=decoded.duration;
+      var off=new OfflineAudioContext(1,Math.max(1,Math.ceil(dur*16000)),16000);
+      var src=off.createBufferSource(); src.buffer=decoded; src.connect(off.destination); src.start();
+      return off.startRendering().then(function(rendered){
+        if(ctx.close) ctx.close();
+        return {samples:rendered.getChannelData(0),duration:dur};
+      });
+    });
+  });
+}
+var LIB_URLS=[
+  "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js",
+  "https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js",
+  "https://registry.npmmirror.com/@xenova/transformers/2.17.2/files/dist/transformers.min.js"
+];
+var MODEL_HOSTS=["LOCAL","https://huggingface.co"], libPromise=null;
+function loadLibrary(){
+  if(typeof transformers!=="undefined") return Promise.resolve();
+  if(libPromise) return libPromise;
+  libPromise=(function tryNext(i){
+    if(i>=LIB_URLS.length){ libPromise=null;
+      return Promise.reject(new Error("The transcription library could not be loaded from any source. Check your connection and try again.")); }
+    var url=LIB_URLS[i];
+    var timeout=new Promise(function(resolve,reject){ setTimeout(function(){reject(new Error("CDN timeout"))},25000); });
+    return Promise.race([import(url),timeout]).then(function(mod){
+      if(!mod||!mod.pipeline) return tryNext(i+1);
+      window.transformers=mod;
+      try{ var wasm=mod.env.backends&&mod.env.backends.onnx&&mod.env.backends.onnx.wasm;
+        if(wasm) wasm.wasmPaths=url.replace(/transformers\.min\.js$/,""); }catch(e){}
+    },function(){ return tryNext(i+1); });
+  })(0);
+  return libPromise;
+}
+function installModelFetchPatch(){
+  if(window.__sttFetchPatched) return; window.__sttFetchPatched=true;
+  var origFetch=window.fetch.bind(window);
+  window.fetch=function(input,init){
+    var url=typeof input==="string"?input:((input&&input.url)||"");
+    if(url.indexOf("/models/")!==-1&&url.indexOf("decoder_model_merged_quantized.onnx")!==-1&&url.indexOf(".part")===-1){
+      return Promise.all([origFetch(url+".part00"),origFetch(url+".part01")]).then(function(rs){
+        if(!rs[0].ok||!rs[1].ok) throw new Error("Model part download failed");
+        return Promise.all([rs[0].arrayBuffer(),rs[1].arrayBuffer()]);
+      }).then(function(bufs){
+        var out=new Uint8Array(bufs[0].byteLength+bufs[1].byteLength);
+        out.set(new Uint8Array(bufs[0]),0); out.set(new Uint8Array(bufs[1]),bufs[0].byteLength);
+        return new Response(out.buffer,{headers:{"Content-Type":"application/octet-stream","Content-Length":String(out.byteLength)}});
+      });
+    }
+    return origFetch(input,init);
+  };
+}
+function loadModel(modelId){
+  if(transcriber&&loadedModel===modelId) return Promise.resolve(transcriber);
+  setStage("Loading the transcription engine…",0);
+  return loadLibrary().then(function(){
+    transformers.env.allowLocalModels=false;
+    try{ var wasm=transformers.env.backends&&transformers.env.backends.onnx&&transformers.env.backends.onnx.wasm;
+      if(wasm) wasm.numThreads=1; }catch(e){}
+    var attempt=function(hi){
+      var host=MODEL_HOSTS[hi];
+      if(host==="LOCAL"&&modelId!=="Xenova/whisper-tiny.en") return attempt(hi+1);
+      installModelFetchPatch();
+      transformers.env.allowLocalModels=host==="LOCAL";
+      transformers.env.allowRemoteModels=host!=="LOCAL";
+      transformers.env.localModelPath="/models/";
+      transformers.env.remoteHost=host==="LOCAL"?"https://huggingface.co":host;
+      var fileProgress={};
+      setStage("Downloading the Whisper model (one-time)…",0);
+      return transformers.pipeline("automatic-speech-recognition",modelId,{
+        progress_callback:function(p){
+          if(p.status==="progress"&&p.file){
+            fileProgress[p.file]=p.progress||0;
+            var keys=Object.keys(fileProgress),sum=0;
+            for(var i=0;i<keys.length;i++) sum+=fileProgress[keys[i]];
+            setStage("Downloading the Whisper model (one-time)…",Math.min(99,sum/keys.length));
+          }else if(p.status==="ready"){ setStage("Model ready.",100); }
+        }
+      }).then(function(t){ transcriber=t; loadedModel=modelId; return t; },
+      function(err){
+        if(hi+1<MODEL_HOSTS.length){ setStage("Model source unreachable — trying a mirror…",0); return attempt(hi+1); }
+        throw err;
+      });
+    };
+    return attempt(0);
+  });
+}
+function transcribe(){
+  if(busy||!currentFile) return;
+  var remaining=browserUnlimited?Infinity:FREE_LIMIT_SEC-usedSec;
+  if(remaining<=0){
+    setStatus("You have used up your 60 free browser minutes for this month. Sign in for a 10-minute cloud trial, or upgrade to Pro for unlimited browser minutes plus 300 cloud minutes a month (600 on Yearly).",true);
+    return;
+  }
+  busy=true; $("transcribeBtn").disabled=true;
+  var modelId=$("modelSel").value, t0=Date.now();
+  loadModel(modelId).then(function(){
+    setStage("Reading your recording on this device…",0);
+    return decodeTo16k(currentFile);
+  }).then(function(dec){
+    var limitSec=Math.min(dec.duration,FREE_FILE_MAX_SEC,remaining);
+    var useSamples=Math.floor(limitSec*16000), CH=30*16000, chunks=[];
+    for(var off=0;off<useSamples;off+=CH) chunks.push(off);
+    segments=[]; renderSegments();
+    var chain=Promise.resolve();
+    chunks.forEach(function(off,ci){
+      chain=chain.then(function(){
+        setStage("Transcribing into notes… part "+(ci+1)+" of "+chunks.length,ci/chunks.length*100);
+        var slice=dec.samples.slice(off,Math.min(off+CH,useSamples));
+        return transcriber(slice,{return_timestamps:"chunk",chunk_length_s:30,stride_length_s:5}).then(function(out){
+          var base=off/16000;
+          var parts=(out.chunks&&out.chunks.length)?out.chunks:[{timestamp:[0,slice.length/16000],text:out.text}];
+          parts.forEach(function(c){
+            var st=base+(c.timestamp?c.timestamp[0]:0);
+            var en=base+(c.timestamp&&c.timestamp[1]!==null?c.timestamp[1]:slice.length/16000);
+            var text=(c.text||"").trim(); if(!text) return;
+            segments.push({start:st,end:en,text:text});
+          });
+          renderSegments(); saveNotes();
+        });
+      });
+    });
+    return chain.then(function(){
+      usedSec+=limitSec; saveUsage(); updateUsage();
+      var secs=Math.round((Date.now()-t0)/1000);
+      setStage("Done — "+segments.length+" note lines in "+secs+"s. Edit any line, then export.",100);
+      $("notesMeta").textContent=currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper ran on your device · edits auto-save in this browser.";
+      if(dec.duration>limitSec+0.5){
+        setStatus("Only the first "+fmtTime(limitSec)+" was transcribed (browser-mode limit). Cloud transcription on the main transcriber covers full-length files — up to 1 hour on Pro Monthly, 3 hours on Pro Yearly.",true);
+      }
+    });
+  }).catch(function(e){
+    console.error(e);
+    setStatus("Transcription failed: "+(e&&e.message?e.message:"something went wrong")+". Large files can exceed your device's memory — try the Tiny model or a shorter recording.",true);
+    bar.style.display="none";
+  }).then(function(){ busy=false; $("transcribeBtn").disabled=false; });
+}
+$("transcribeBtn").addEventListener("click",transcribe);
+$("demoBtn").addEventListener("click",function(){
+  segments=[
+    {start:0,end:8,text:"Welcome everyone. Today we are planning the product launch and splitting the work for the next two weeks."},
+    {start:9,end:18,text:"First decision: the announcement post goes out on Tuesday, and the landing page copy is due Friday."},
+    {start:19,end:27,text:"Action item for me: draft the pricing FAQ and send it to the team before Monday's standup."},
+    {start:28,end:36,text:"This is sample notes — record or upload your own audio above, then edit and export the real thing."}
+  ];
+  if(!$("noteTitle").value) $("noteTitle").value="Sample meeting notes";
+  renderSegments(); saveNotes();
+  setStatus("Sample notes loaded — try editing a line and exporting Markdown.",false);
+});
+
+/* ---------- Export ---------- */
+function download(name,content,mime){
+  var blob=new Blob([content],{type:mime||"text/plain;charset=utf-8"});
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+function baseName(){
+  var t=$("noteTitle").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return t||(currentFile?currentFile.name.replace(/\.[^.]+$/,""):"notes");
+}
+function needSegments(){
+  if(!segments.length){ setStatus("There are no notes to export yet — record, upload or load the sample first.",true); return false; }
+  return true;
+}
+$("dlMd").addEventListener("click",function(){
+  if(!needSegments()) return;
+  var title=$("noteTitle").value.trim()||"Notes";
+  var lines=segments.map(function(s){ return "- **["+fmtTime(s.start)+"]** "+s.text; });
+  download(baseName()+".md","# "+title+"\n\n_"+new Date().toISOString().slice(0,10)+" · transcribed with Speech to Text note taker_\n\n"+lines.join("\n")+"\n","text/markdown;charset=utf-8");
+});
+$("dlTxt").addEventListener("click",function(){
+  if(!needSegments()) return;
+  var title=$("noteTitle").value.trim()||"Notes";
+  var lines=segments.map(function(s){ return "["+fmtTime(s.start)+"] "+s.text; });
+  download(baseName()+".txt",title+"\n\n"+lines.join("\n\n")+"\n");
+});
+$("dlSrt").addEventListener("click",function(){
+  if(!needSegments()) return;
+  var out=segments.map(function(s,i){
+    return (i+1)+"\n"+fmtClock(s.start)+","+padMs(s.start)+" --> "+fmtClock(Math.max(s.end,s.start+1))+","+padMs(s.end)+"\n"+s.text;
+  });
+  download(baseName()+".srt",out.join("\n\n")+"\n");
+});
+$("copyBtn").addEventListener("click",function(){
+  if(!needSegments()) return;
+  var title=$("noteTitle").value.trim()||"Notes";
+  var text=title+"\n\n"+segments.map(function(s){ return "["+fmtTime(s.start)+"] "+s.text; }).join("\n");
+  var done=function(){ $("copyBtn").textContent="Copied"; setTimeout(function(){$("copyBtn").textContent="Copy notes"},1600); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done,done); else done();
+});
+updateUsage(); setRecUI();
+})();
+</script>
+<script src="/assets/account.js?v=20261213-account-panel"></script>
+</body>
+</html>
