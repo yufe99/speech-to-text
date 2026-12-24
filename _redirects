@@ -1,3 +1,7 @@
+# Retired /transcribe page -> homepage (content merged into /, canonical already /)
+/transcribe / 301
+/transcribe/ / 301
+
 # Old directory-style transcript paths -> canonical /pages/*.html (sitemap + canonical set)
 /youtube-transcript /pages/youtube-transcript.html 301
 /youtube-transcript/ /pages/youtube-transcript.html 301
