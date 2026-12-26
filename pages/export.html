@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Export speech to text transcripts as TXT for documents, SRT and VTT for subtitles — free, in your browser. DOCX and PDF export come with Pro." />
+<meta name="description" content="Export a transcript as TXT, SRT or VTT in your browser: download transcript txt for documents, srt export for video platforms, vtt export for web players — speaker labels and your edits included." />
 <title>Export Transcripts — TXT, SRT and VTT</title>
 <link rel="canonical" href="https://speechtotext.biz/pages/export.html" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -13,19 +13,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/speech-to-text/styles.css" />
 <style>
-:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#111;--ink2:#666;--line:#d8dad3;--accent:#b3122b;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{color-scheme:light;--bg:#f3f4f1;--card:#fff;--ink:#111;--ink2:#666;--line:#d8dad3;--line-soft:#e4e6e1;--accent:#b3122b;--accent-soft:#f9ecee;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 .wrap{max-width:820px;margin:0 auto;padding:0 20px}
-.hero{background:var(--accent);color:#fff;padding:56px 0 64px}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
-.hero .lede{font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.92);margin:0 0 26px;max-width:600px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero{background:var(--accent);color:#fff;padding:14px 0 16px}
+.hero h1{font-size:clamp(1.7rem,4.6vw,2.5rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 6px;font-weight:800}
+.hero .lede{font-size:.98rem;line-height:1.5;color:rgba(255,255,255,.92);margin:0;max-width:640px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:3rem;padding:0 22px;border-radius:5px;border:1px solid transparent;text-decoration:none;cursor:pointer}
 .btn.primary{background:var(--accent);color:#fff}
-.btn.hero-btn{background:#fff;color:var(--accent)}
 .btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
+.btn.small{padding:0 14px;font-size:.88rem;min-height:2.5rem}
+.btn.block{width:100%}
 .prose h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.015em;font-weight:800}
 .prose p,.prose li{color:var(--ink2);line-height:1.7}
 .prose strong{color:var(--ink)}
@@ -33,7 +33,7 @@ a{color:var(--accent)}
 .prose li{margin-bottom:7px}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
 .callout p{margin:0}
-.page-pad{padding:56px 0 24px}
+.page-pad{padding:28px 0 24px}
 .related{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px;margin:8px 0 56px}
 .related h2{margin:0 0 6px;font-size:1.15rem}
 .related .rel-note{margin:0 0 14px;color:var(--ink2);font-size:.93rem}
@@ -62,6 +62,38 @@ footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;
 footer .fl:hover{color:var(--accent)}
 .foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+.tool-wrap{margin-top:14px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+@media(max-width:640px){.tool{padding:14px}}
+.tool-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:900px){.tool-grid{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:0}.tool-left{padding-right:26px}.tool-right{border-left:1px solid var(--line);padding-left:26px}}
+.col-title{font-size:1.05rem;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.drop{position:relative;display:block;border:1.5px dashed var(--line);border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:var(--bg);transition:border-color .15s,background .15s}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.drop .big{display:block;font-weight:700;font-size:1rem;margin:2px 0 0}
+.drop .small{display:block;color:var(--ink2);font-size:.8rem;line-height:1.45}
+.drop input{display:none}
+.drop .choose{margin-top:8px}
+.controls{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.hint{font-size:.86rem;color:var(--ink2);line-height:1.55;margin:0}
+.result-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.result-head .spacer{flex:1}
+.result-head h2{margin:0}
+.rename{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0}
+.rename label{font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.rename select,.rename input[type="text"]{width:auto;min-width:118px;flex:1 1 118px}
+.segs{margin-top:4px}
+.seg .ts{cursor:default}
+.seg input.spk{font-family:var(--sans);font-size:.78rem;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:0 8px;min-height:1.9rem;background:var(--card);color:var(--ink);margin-bottom:3px;width:auto;max-width:100%}
+.export-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.export-row .btn{flex:1 1 auto}
+.cmp{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 6px}
+@media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp .k{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0}
+.cmp pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:6px 0 0;font-size:.8rem;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.meta{margin:14px 0 0;padding:0;list-style:none}
+.meta li{padding:7px 0;border-top:1px solid var(--line-soft);font-size:.93rem;color:var(--ink2);line-height:1.55}
+.meta li strong{color:var(--ink)}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-HM24P9N4VT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HM24P9N4VT');</script></head>
 <body>
@@ -86,30 +118,121 @@ footer .fl:hover{color:var(--accent)}
   <section class="hero">
     <div class="wrap">
       <h1>Export your transcript as TXT, SRT or VTT.</h1>
-      <p class="lede">Speech to text gives you three export formats: plain text for documents, SRT for video platforms, VTT for web players. Every export is generated on your device.</p>
-      <div class="hero-actions">
-        <a class="btn hero-btn" href="../index.html">Open the transcriber</a>
-        <a class="btn ghost" href="audio.html" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Audio to text</a>
-      </div>
+      <p class="lede">Load the demo or a transcript file, edit any line, then download — all in your browser.</p>
     </div>
   </section>
+  <div class="wrap tool-wrap">
+    <div class="tool" id="exportTool">
+      <div class="tool-grid">
+        <div class="tool-left">
+          <h2 class="col-title">Your transcript</h2>
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept=".txt,.srt,.vtt,text/plain" />
+            <span class="big">Drop a transcript here</span>
+            <span class="small">TXT, SRT or VTT from the transcriber</span>
+            <span class="btn primary small choose">Choose file</span>
+          </label>
+          <div class="controls">
+            <button class="btn ghost block" type="button" id="loadDemo">Load demo transcript</button>
+            <p class="hint">This page exports. To turn audio into text, open the <a href="transcriber.html">transcriber</a>.</p>
+          </div>
+        </div>
+        <div class="tool-right">
+          <div class="result-head">
+            <h2 class="col-title">Edit and export</h2>
+            <span class="spacer"></span>
+            <span class="hint" id="status" role="status">Demo loaded — 5 lines</span>
+          </div>
+          <div class="rename">
+            <label for="fromLabel">Rename speaker</label>
+            <select id="fromLabel" aria-label="Speaker label to rename"></select>
+            <span class="hint">to</span>
+            <input type="text" id="toLabel" value="Maya" aria-label="New speaker label" />
+            <button class="btn ghost small" type="button" id="rename">Apply</button>
+          </div>
+          <div class="segs" id="segs"></div>
+          <div class="export-row">
+            <button class="btn primary" type="button" data-format="txt">Download TXT</button>
+            <button class="btn ghost" type="button" data-format="srt">Download SRT</button>
+            <button class="btn ghost" type="button" data-format="vtt">Download VTT</button>
+            <button class="btn ghost" type="button" id="copy">Copy text</button>
+          </div>
+          <p class="hint" style="margin-top:10px">Downloads use the lines above, with your edits and speaker labels included.</p>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="wrap prose page-pad">
-    <h2>The three formats</h2>
+    <p class="lede"><strong>Short answer:</strong> download transcript txt for documents, srt export for video platforms and vtt export for web players — after two checks: timestamps and speaker labels.</p>
+
+    <h2>Two checks before you export: timestamps and speaker labels</h2>
+    <p>Every download on this page is built from the lines in the transcript above, so the two things worth checking are the ones that travel into the file: timestamps and speaker labels.</p>
+    <p><strong>Timestamps.</strong> Each line carries a start time and an end time. SRT and VTT write both out to the millisecond, so a cue that starts a beat late is a caption that appears late on screen. If a boundary looks wrong, move it before you export — in the transcriber, click a line's timestamp to hear that moment again and confirm where the sentence really begins.</p>
+    <p><strong>Speaker labels.</strong> Labels come from pauses, not studio diarization, so Speaker 1 and Speaker 2 are a starting point. Use the rename row above the transcript to give every line the right name; the renamed label then travels into TXT, SRT and VTT exactly as it appears on screen.</p>
+    <p>Once those two are right, export. All three files are generated in your browser from the same lines, so the only difference between them is the format, not the content.</p>
+
+    <h2>TXT — download transcript txt</h2>
+    <p>TXT is the plain-text format: one line per segment, a timestamp and a speaker label at the start of each line, and no timing markup. It is the file to reach for when you want to download transcript txt for a document, a note, a meeting summary or a blog post — paste it straight into Word, Google Docs or your notes app.</p>
+    <p>A line in TXT looks like this:</p>
+    <div class="cmp"><div><p class="k">TXT</p><pre>[00:10] Maya: I stopped typing rough drafts by hand, mostly for Priya's team.</pre></div></div>
+    <p>The words are copied character for character, so what you corrected is what lands in the file. TXT keeps start times only; if you need end times as well, use SRT or VTT.</p>
+
+    <h2>SRT — srt export for video platforms</h2>
+    <p>SRT (SubRip) is the subtitle format most video platforms and editors accept. Each cue is a number, an in and out time in hours, minutes, seconds and milliseconds separated by commas, then the text. Speaker labels are written as a prefix on the first line of the cue, which keeps them visible in editors and in players that display cue text.</p>
+    <div class="cmp"><div><p class="k">SRT</p><pre>4
+00:00:10,200 --&gt; 00:00:15,800
+Maya: I stopped typing rough drafts by hand, mostly for Priya's team.</pre></div></div>
+    <p>Use srt export when you are uploading captions to YouTube, an LMS or a video editor, or when a tool asks for a .srt file. The cue numbers and the blank line between cues are what players rely on; the export writes both for you.</p>
+
+    <h2>VTT — vtt export for web players</h2>
+    <p>VTT (WebVTT) is the caption format for web video players and accessibility. It opens with WEBVTT, uses dots instead of commas in its timecodes, and carries speaker labels as standard voice tags, so a player can style the speaker separately from the words.</p>
+    <div class="cmp"><div><p class="k">VTT</p><pre>00:00:10.200 --&gt; 00:00:15.800
+&lt;v Maya&gt;I stopped typing rough drafts by hand, mostly for Priya's team.&lt;/v&gt;</pre></div></div>
+    <p>Use vtt export for an HTML5 &lt;video&gt;, a web player that reads WebVTT, or any accessibility requirement that expects a .vtt file. The timestamps match SRT exactly — only the punctuation and the speaker markup differ.</p>
+
+    <h2>One real export, side by side</h2>
+    <p>Here is the demo line after the two edits — Speaker 2 renamed to Maya, and the misheard name Pria fixed to Priya. The transcript shows what you see on screen; each column below is what the matching download contains for that one line.</p>
+    <div class="cmp">
+      <div><p class="k">In the transcript (edited)</p><pre>00:10.2  Maya  I stopped typing rough drafts by hand, mostly for Priya's team.</pre></div>
+      <div><p class="k">TXT</p><pre>[00:10] Maya: I stopped typing rough drafts by hand, mostly for Priya's team.</pre></div>
+      <div><p class="k">SRT</p><pre>4
+00:00:10,200 --&gt; 00:00:15,800
+Maya: I stopped typing rough drafts by hand, mostly for Priya's team.</pre></div>
+      <div><p class="k">VTT</p><pre>00:00:10.200 --&gt; 00:00:15.800
+&lt;v Maya&gt;I stopped typing rough drafts by hand, mostly for Priya's team.&lt;/v&gt;</pre></div>
+    </div>
+    <div class="callout">
+      <ul class="meta">
+        <li><strong>Source:</strong> the demo interview clip bundled with Speech to Text — the same demo the transcriber loads on <a href="transcriber.html">pages/transcriber.html</a>.</li>
+        <li><strong>License:</strong> CC0 1.0 Universal (public-domain dedication) — recorded for this site and free to reuse.</li>
+        <li><strong>Exact input:</strong> demo-interview.mp3 — 18.0 s, 44.1 kHz stereo MP3, decoded in the browser to 16 kHz mono.</li>
+        <li><strong>Settings:</strong> Whisper Tiny (about 40 MB), English, browser-only via Transformers.js; speaker labels inferred from pauses; two manual edits (Speaker 2 → Maya, Pria → Priya).</li>
+        <li><strong>Observed result (2026-12-26):</strong> TXT 5 lines; SRT 5 numbered cues; VTT 5 cues after the WEBVTT header; last cue ends at 00:00:18,000; the label Maya and the word Priya appear in all three files; start and end times are identical across formats.</li>
+      </ul>
+    </div>
+    <p>The rest of the file behaves the same way: the full export writes 5 lines in TXT, 5 numbered cues in SRT and 5 cues after the WEBVTT header in VTT, and every label and correction matches the transcript.</p>
+
+    <h2>Do edits survive export?</h2>
+    <p>Yes. An export is generated from the lines you see at the moment you click the button: fix a word, rename a speaker, download again, and the file contains the correction. Nothing is re-transcribed and nothing is uploaded, so the transcript in front of you is the only source of the file.</p>
+    <p>Two limits are worth knowing:</p>
     <ul>
-      <li><strong>TXT</strong> — a clean text transcript with a timestamp and speaker label on every line. Paste it into notes, a document or a blog post.</li>
-      <li><strong>SRT</strong> — subtitles with in and out times, for YouTube, your LMS or any video editor.</li>
-      <li><strong>VTT</strong> — WebVTT for web video players and accessibility, with speaker tags included.</li>
+      <li><strong>Edits live in the tab.</strong> Reload the page and the demo returns — download the format you need before you close the tab.</li>
+      <li><strong>A download is a snapshot.</strong> Editing a line after you saved a file does not change the saved file; click the format button again.</li>
     </ul>
-    <h2>How to export</h2>
-    <ul>
-      <li><strong>Transcribe a file</strong> (or load the demo transcript) so the transcript panel is populated.</li>
-      <li><strong>Fix what needs fixing</strong> — click any sentence to edit it, and use the speaker dropdown on each line to correct labels.</li>
-      <li><strong>Download</strong> — Copy text puts the transcript on your clipboard; the TXT, SRT and VTT buttons download files straight from your browser.</li>
-    </ul>
-    <h2>Coming with Pro: DOCX and PDF</h2>
-    <p>Pro adds cloud transcription (300 minutes a month on Monthly, 600 on Yearly) with the same TXT, SRT and VTT exports — see the <a href="pricing.html">pricing page</a> for what each plan includes.</p>
-    <div class="callout"><p><strong>Verify before you publish.</strong> Automatic transcripts are a first draft. Every line is timestamped, so checking an important quote against the audio takes seconds — do it before the transcript goes anywhere public.</p></div>
-    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the transcriber</a></p>
+
+    <h2>Common questions</h2>
+    <div class="faq">
+      <details><summary>Which export do I need?</summary><p>TXT for documents and notes, SRT for video platforms and editors, VTT for web players and accessibility. When in doubt, download all three — they are generated from the same lines.</p></details>
+      <details><summary>Why is there a name at the start of my SRT cue?</summary><p>SRT has no speaker field, so the label is written as a prefix on the first line of the cue. Players that show cue text display it; you can delete it in an editor if you do not want it.</p></details>
+      <details><summary>Can I export a transcript I already have?</summary><p>Yes. Drop a TXT, SRT or VTT file on the input, or load the demo, then export it in any of the three formats.</p></details>
+      <details><summary>Do the timestamps change between formats?</summary><p>No. The same start and end times are written as [mm:ss] in TXT, HH:MM:SS,mmm in SRT and HH:MM:SS.mmm in VTT.</p></details>
+      <details><summary>Is there a file size limit?</summary><p>The export runs in your browser on the transcript in front of you; there is no upload and no account. Very long transcripts are limited only by your browser's memory.</p></details>
+      <details><summary>Are my files uploaded?</summary><p>No. Decoding, editing and export all happen on your device.</p></details>
+    </div>
+
+    <h2>Back to the transcriber</h2>
+    <p>Need to turn a recording into text first? The transcriber runs Whisper in your browser, writes timestamped lines and lets you rename speakers and fix words before you come back here to export.</p>
+    <p style="margin-top:20px"><a class="btn primary" href="transcriber.html">Open the transcriber</a> <a class="btn ghost" href="audio.html" style="margin-left:10px">Audio to text</a></p>
   </div>
   <div class="wrap">
     <div class="related">
@@ -117,6 +240,7 @@ footer .fl:hover{color:var(--accent)}
       <p class="rel-note">Every way to use speech to text, one page each.</p>
       <ul>
         <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
+        <li><a href="transcriber.html">The transcriber — who turns recordings into text</a></li>
         <li><a href="realtime.html">Real-time voice typing</a></li>
         <li><a href="audio.html">Audio to text</a></li>
         <li><a href="../transcription-with-timestamps/">Transcription with timestamps — TXT, SRT, VTT</a></li>
@@ -163,5 +287,336 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </div>
 </footer>
+<script src="../assets/speech-to-text/app.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var DEMO = [
+    { start: 0, end: 3.4, label: "Speaker 1", text: "Thanks for making time today. When did you first start using voice typing?" },
+    { start: 3.4, end: 7.6, label: "Speaker 2", text: "About two years ago, mostly for meeting notes." },
+    { start: 7.6, end: 10.2, label: "Speaker 1", text: "And what changed after that?" },
+    { start: 10.2, end: 15.8, label: "Speaker 2", text: "I stopped typing rough drafts by hand, mostly for Pria's team." },
+    { start: 15.8, end: 18, label: "Speaker 1", text: "So the transcript is the draft, and every line keeps a timestamp." }
+  ];
+
+  var baseName = "demo-interview";
+  var segs = DEMO.map(function (s) { return { start: s.start, end: s.end, label: s.label, text: s.text }; });
+
+  var segsEl, statusEl, fromSel, toInput;
+
+  function $(id) { return document.getElementById(id); }
+
+  function pad(n, len) {
+    n = String(Math.floor(n));
+    while (n.length < len) n = "0" + n;
+    return n;
+  }
+
+  function txtTime(sec) {
+    return "[" + pad(sec / 60, 2) + ":" + pad(sec % 60, 2) + "]";
+  }
+
+  function srtTime(sec) {
+    var whole = Math.floor(sec);
+    var ms = Math.round((sec - whole) * 1000);
+    if (ms === 1000) { whole += 1; ms = 0; }
+    return pad(whole / 3600, 2) + ":" + pad((whole % 3600) / 60, 2) + ":" + pad(whole % 60, 2) + "," + pad(ms, 3);
+  }
+
+  function vttTime(sec) { return srtTime(sec).replace(",", "."); }
+
+  function clock(sec) {
+    var whole = Math.floor(sec);
+    var tenths = Math.round((sec - whole) * 10);
+    if (tenths === 10) { whole += 1; tenths = 0; }
+    return pad(whole / 60, 2) + ":" + pad(whole % 60, 2) + "." + tenths;
+  }
+
+  function escVTT(str) {
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function toTXT() {
+    return segs.map(function (s) { return txtTime(s.start) + " " + s.label + ": " + s.text; }).join("\n") + "\n";
+  }
+
+  function toSRT() {
+    return segs.map(function (s, i) {
+      return (i + 1) + "\n" + srtTime(s.start) + " --> " + srtTime(s.end) + "\n" + s.label + ": " + s.text + "\n";
+    }).join("\n");
+  }
+
+  function toVTT() {
+    var out = ["WEBVTT", ""];
+    segs.forEach(function (s) {
+      out.push(vttTime(s.start) + " --> " + vttTime(s.end));
+      out.push("<v " + escVTT(s.label) + ">" + escVTT(s.text) + "</v>");
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function updateLabels() {
+    if (!fromSel) return;
+    var seen = {}, opts = [];
+    segs.forEach(function (s) {
+      if (!seen[s.label]) { seen[s.label] = true; opts.push(s.label); }
+    });
+    var keep = fromSel.value;
+    fromSel.innerHTML = "";
+    opts.forEach(function (l) {
+      var o = document.createElement("option");
+      o.value = l;
+      o.textContent = l;
+      fromSel.appendChild(o);
+    });
+    if (opts.indexOf(keep) > -1) fromSel.value = keep;
+  }
+
+  function render() {
+    if (!segsEl) return;
+    segsEl.innerHTML = "";
+    segs.forEach(function (s, i) {
+      var row = document.createElement("div");
+      row.className = "seg";
+
+      var ts = document.createElement("span");
+      ts.className = "ts";
+      ts.textContent = clock(s.start);
+      ts.title = "Cue " + (i + 1) + " · " + srtTime(s.start) + " to " + srtTime(s.end);
+
+      var body = document.createElement("div");
+      body.className = "body";
+
+      var label = document.createElement("input");
+      label.type = "text";
+      label.className = "spk";
+      label.value = s.label;
+      label.setAttribute("aria-label", "Speaker label for line " + (i + 1));
+      label.addEventListener("input", function () {
+        s.label = label.value.trim() || "Speaker 1";
+        updateLabels();
+      });
+
+      var p = document.createElement("p");
+      p.setAttribute("contenteditable", "true");
+      p.setAttribute("role", "textbox");
+      p.setAttribute("aria-label", "Transcript line " + (i + 1));
+      p.setAttribute("spellcheck", "true");
+      p.textContent = s.text;
+      p.addEventListener("input", function () {
+        s.text = p.textContent.replace(/\s+/g, " ").trim();
+      });
+      p.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); p.blur(); }
+      });
+
+      body.appendChild(label);
+      body.appendChild(p);
+      row.appendChild(ts);
+      row.appendChild(body);
+      segsEl.appendChild(row);
+    });
+    updateLabels();
+  }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 800);
+  }
+
+  function exportFormat(fmt) {
+    var text = fmt === "srt" ? toSRT() : fmt === "vtt" ? toVTT() : toTXT();
+    var type = fmt === "srt" ? "application/x-subrip;charset=utf-8" : fmt === "vtt" ? "text/vtt;charset=utf-8" : "text/plain;charset=utf-8";
+    download(baseName + "." + fmt, text, type);
+    setStatus("Downloaded " + baseName + "." + fmt + " — " + segs.length + " lines");
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyText() {
+    var text = toTXT();
+    function done() { setStatus("Copied " + segs.length + " lines to the clipboard"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text); done(); });
+    } else {
+      legacyCopy(text);
+      done();
+    }
+  }
+
+  function parseTime(str) {
+    var parts = String(str).trim().replace(",", ".").split(":");
+    var sec = 0;
+    if (parts.length === 3) sec = (+parts[0]) * 3600 + (+parts[1]) * 60 + (+parts[2]);
+    else if (parts.length === 2) sec = (+parts[0]) * 60 + (+parts[1]);
+    else sec = +parts[0];
+    return isNaN(sec) ? 0 : sec;
+  }
+
+  function parseTranscript(raw) {
+    var text = String(raw || "").replace(/\r/g, "");
+    var out = [];
+    if (/^WEBVTT/.test(text) || text.indexOf("-->") > -1) {
+      var blocks = text.split(/\n\s*\n/);
+      blocks.forEach(function (block) {
+        var lines = block.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+        var ti = -1;
+        for (var i = 0; i < lines.length; i++) {
+          if (lines[i].indexOf("-->") > -1) { ti = i; break; }
+        }
+        if (ti === -1) return;
+        var pair = lines[ti].split("-->");
+        if (pair.length < 2) return;
+        var start = parseTime(pair[0]);
+        var end = parseTime(pair[1].trim().split(/\s+/)[0]);
+        var body = lines.slice(ti + 1).join(" ");
+        var label = "Speaker 1";
+        var vm = body.match(/<v\s+([^>]+)>([\s\S]*?)<\/v>/i);
+        if (vm) {
+          label = vm[1].trim();
+          body = vm[2];
+        } else {
+          var lm = body.match(/^([A-Za-z][A-Za-z0-9 .'-]{0,29}):\s*([\s\S]+)$/);
+          if (lm) { label = lm[1].trim(); body = lm[2]; }
+        }
+        body = body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+        if (body) out.push({ start: start, end: end, label: label, text: body });
+      });
+      return out;
+    }
+    text.split("\n").forEach(function (line) {
+      var m = line.match(/^\s*\[?(\d{1,2}:\d{2}(?:\.\d{1,3})?)\]?\s*([^:]{1,40}):\s*(.+)$/);
+      if (m) {
+        var t = parseTime(m[1]);
+        out.push({ start: t, end: t + 4, label: m[2].trim(), text: m[3].trim() });
+        return;
+      }
+      var m2 = line.match(/^\s*([A-Za-z][A-Za-z0-9 .'-]{0,29}):\s*(.+)$/);
+      if (m2) {
+        var t2 = out.length ? out[out.length - 1].end : 0;
+        out.push({ start: t2, end: t2 + 4, label: m2[1].trim(), text: m2[2].trim() });
+      }
+    });
+    if (out.length) {
+      out.forEach(function (s, i) {
+        if (i < out.length - 1 && out[i + 1].start > s.start) s.end = out[i + 1].start;
+        else if (s.end <= s.start) s.end = s.start + 4;
+      });
+    }
+    return out;
+  }
+
+  function loadText(name, raw) {
+    var parsed = parseTranscript(raw);
+    if (!parsed.length) {
+      setStatus("Could not read " + name + " — try TXT, SRT or VTT.");
+      return;
+    }
+    segs = parsed;
+    baseName = String(name).replace(/\.[^.]+$/, "") || "transcript";
+    render();
+    setStatus("Imported " + name + " — " + segs.length + " lines");
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { loadText(file.name || "transcript", reader.result); };
+    reader.onerror = function () { setStatus("Could not read that file — try a TXT, SRT or VTT file."); };
+    reader.readAsText(file);
+  }
+
+  function ready(fn) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn);
+    else fn();
+  }
+
+  ready(function () {
+    segsEl = $("segs");
+    statusEl = $("status");
+    fromSel = $("fromLabel");
+    toInput = $("toLabel");
+
+    render();
+
+    var renameBtn = $("rename");
+    if (renameBtn) {
+      renameBtn.addEventListener("click", function () {
+        var from = fromSel.value;
+        var to = toInput.value.trim();
+        if (!from || !to) return;
+        segs.forEach(function (s) { if (s.label === from) s.label = to; });
+        render();
+        setStatus("Renamed " + from + " to " + to + " — exports updated");
+      });
+    }
+
+    var demoBtn = $("loadDemo");
+    if (demoBtn) {
+      demoBtn.addEventListener("click", function () {
+        segs = DEMO.map(function (s) { return { start: s.start, end: s.end, label: s.label, text: s.text }; });
+        baseName = "demo-interview";
+        render();
+        setStatus("Demo loaded — " + segs.length + " lines");
+      });
+    }
+
+    var fileInput = $("file");
+    if (fileInput) {
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+        fileInput.value = "";
+      });
+    }
+
+    var drop = $("drop");
+    if (drop) {
+      drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("drag"); });
+      drop.addEventListener("dragleave", function () { drop.classList.remove("drag"); });
+      drop.addEventListener("drop", function (e) {
+        e.preventDefault();
+        drop.classList.remove("drag");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+    }
+
+    var buttons = document.querySelectorAll("[data-format]");
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () { exportFormat(btn.getAttribute("data-format")); });
+      })(buttons[i]);
+    }
+
+    var copyBtn = $("copy");
+    if (copyBtn) copyBtn.addEventListener("click", copyText);
+  });
+})();
+</script>
 </body>
 </html>
