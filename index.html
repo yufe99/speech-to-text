@@ -293,15 +293,7 @@
           <div class="wrap-wide hero-grid">
             <div class="hero-copy">
               <h1>Turn recordings into text, right in your browser.</h1>
-              <p class="hero-lede">Upload a lecture, interview, podcast or meeting recording and get a timestamped transcript you can edit and export as TXT, SRT or VTT — free, right in your browser.</p>
-              <div class="hero-actions">
-                <button type="button" class="btn hero-btn" id="heroGo">Start transcribing — free</button>
-                <a class="hero-link" href="#pricing" data-nav="pricing">See pricing</a>
-              </div>
-              <p class="hero-privacy">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-                <span><strong>Two modes, your choice.</strong> Browser mode: your file is processed on this device with an on-device Whisper AI model and is never uploaded. Cloud mode: your file is uploaded for transcription and deleted after processing.</span>
-              </p>
+              <p class="hero-lede">Drop an audio or video file below — the transcript appears on your device, free.</p>
             </div>
           </div>
         </section>
@@ -829,7 +821,7 @@
           <a class="fl" href="pages/tiktok-transcript.html">tiktok transcript</a>
           <a class="fl" href="tiktok-transcript-extractor/">tiktok transcript extractor</a>
           <a class="fl" href="pages/instagram-transcript.html">instagram transcript</a>
-          <a class="fl" href="pages/speech-to-text-in-word.html">speech to text in word</a>
+          <a class="fl" href="pages/word.html">speech to text in word</a>
           <a class="fl" href="pages/transcriber.html">Online transcriber</a>
           <a class="fl" href="pages/what-is.html">What is speech to text?</a>
         </div>
@@ -880,7 +872,8 @@
       window.addEventListener("hashchange", route);
 
       /* ---------- Hero CTA: scroll to the tool ---------- */
-      $("heroGo").addEventListener("click", function(){
+      var heroGo = $("heroGo");
+      if (heroGo) heroGo.addEventListener("click", function(){
         var t = $("tool");
         if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
       });
