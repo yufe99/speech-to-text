@@ -107,12 +107,36 @@
   </div>
 
   <div class='wrap-narrow page-pad prose'>
-    <h2>Upload a short video file, transcription starts immediately</h2>
+    <h2>Get a TikTok transcript in three steps</h2>
+    <p>To get a TikTok transcript, <strong>upload the downloaded TikTok video file</strong> to the <a href='#tool'>transcriber on this page</a>, let Whisper <strong>transcribe TikTok</strong> on your device into a timestamped <strong>tiktok video to text</strong> transcript, then <strong>export TXT, SRT or VTT</strong> with the <strong>tiktok transcript download</strong> buttons. That is the whole workflow: choose the saved video file, press Transcribe, review the timestamped lines, and download the result.</p>
+    <p><a class='btn primary' href='#tool'>Upload a downloaded TikTok video file</a></p>
+    <h3>Upload a short video file, transcription starts immediately</h3>
     <p>Drop a short TikTok video file into the tool above and transcription starts immediately — this page is the tiktok transcript tool. Whisper writes out a timestamped tiktok video to text transcript on your device, so transcribe tiktok video right in your browser: no upload, no queue, no account, and tiktok captions from video are one export away.</p>
+
+    <h2>Real example: a timestamped transcript</h2>
+    <div class='callout'>
+      <p><strong>Pending reproducible baseline (TODO).</strong> This page does not yet include a verified real-world TikTok transcript. Before a real example can be published, we need: the video source and licence/authorization, the exact input file, the Whisper model and settings, the measured output, and an independent check. The block below is an explicitly labelled placeholder that shows the expected structure only — it is not a real transcription and must not be quoted as one.</p>
+    </div>
+    <div class='callout' aria-label='Placeholder transcript structure, not a real transcription'>
+      <p><strong>Placeholder — structure only, not a real transcript.</strong></p>
+      <ul>
+        <li><strong>[00:00] Speaker 1:</strong> Placeholder line — the real example will show the spoken words here.</li>
+        <li><strong>[00:04] Speaker 2:</strong> Placeholder line — timestamps will mark each segment.</li>
+        <li><strong>[00:09] Speaker 1:</strong> Placeholder line — export-ready text will follow the same structure.</li>
+      </ul>
+    </div>
+
+    <h2>What to do when a TikTok video has no captions</h2>
+    <p>If the video has no captions or you need the exact spoken words, upload the saved video file to the <a href='#tool'>tool above</a>. The browser transcriber decodes the audio track and writes a timestamped transcript; you can then fix words and speaker labels before exporting. For a video that is already published, download your own video file (or a file you have the right to use) where TikTok's terms and local law allow, then transcribe that file. We do not fetch TikTok links.</p>
+    <p>If the video is mostly music or sound effects with little speech, expect gaps; edit the transcript or trim those parts. If speakers overlap or the audio is noisy, choose a clearer model or a shorter clip for better accuracy.</p>
+
+    <h2>Export SRT / VTT for editing</h2>
+    <h3>Export SRT / VTT as captions</h3>
+    <p>Download SRT for most video platforms or VTT for web players and accessibility. tiktok captions from video are generated in your browser, so the transcript you edit is exactly what you export.</p>
+    <p>For an editor, SRT is the usual hand-off: import the .srt into Premiere Pro, DaVinci Resolve, Final Cut Pro or CapCut to align captions to the timeline. VTT is the web standard and also works in many editors; use it when your player or publishing pipeline expects WebVTT. Review names and line breaks first — every edit in the tool carries into both exports.</p>
+
     <h2>Fix typos and speaker labels</h2>
     <p>Click any sentence to correct a word, name or term. Speaker labels are guessed from pauses, so tap the label on each line to fix attribution. When you transcribe a TikTok video, these corrections carry into every export.</p>
-    <h2>Export SRT / VTT as captions</h2>
-    <p>Download SRT for most video platforms or VTT for web players and accessibility. tiktok captions from video are generated in your browser, so the transcript you edit is exactly what you export.</p>
     <h2>How to attach captions in TikTok</h2>
     <ul>
       <li><strong>1. Export the transcript.</strong> Use the SRT or VTT export in the tool above after you review the text.</li>
@@ -123,8 +147,12 @@
     </ul>
     <h2>What we can't do: fetch TikTok links for you</h2>
     <p>We can't pull a TikTok video from a tiktok.com link or transcribe a video you don't have a file for. Upload the video file you saved or recorded; if you only have a link, download the video yourself where your rights and TikTok's terms allow, then drop the file here.</p>
+
     <h2>FAQ</h2>
     <div class='faq'>
+      <details><summary>Do I need to download the TikTok video first?</summary><p>Yes. The tool transcribes a video file you already have on your device — it does not fetch TikTok links. Download your own video (or a file you have the right to use) where TikTok's terms and local law allow, then upload it above.</p></details>
+      <details><summary>Will the transcript include the TikTok watermark?</summary><p>No. The watermark is a visual overlay and is not part of the audio transcript. The transcript is text from the spoken audio; if you need a clean video, use the original file you exported or recorded.</p></details>
+      <details><summary>Which languages can I transcribe?</summary><p>The default Whisper Tiny model is English. Choose the multilingual Whisper Tiny option in the Model menu for 99 languages; accuracy varies by language, accent and background noise.</p></details>
       <details><summary>Is this a TikTok transcript generator?</summary><p>Yes — drop a saved TikTok video file into the tool above and it generates a timestamped transcript you can edit and export as TXT, SRT or VTT.</p></details>
       <details><summary>Can I transcribe a TikTok video from a link?</summary><p>No. Upload the video file itself; we don't fetch TikTok links.</p></details>
       <details><summary>What formats work?</summary><p>MP4, MOV, WebM and M4A work well. The Free plan covers files up to 30 minutes.</p></details>
