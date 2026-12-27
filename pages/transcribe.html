@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <meta name="description" content="Audio to text in your browser: transcribe audio files — MP3, M4A, WAV — with timestamps and speaker labels, free. Files are processed locally and never uploaded." />
 <title>Audio to Text — Transcribe Audio Files Free in Your Browser | Speech to Text</title>
-<link rel="canonical" href="https://speechtotext.biz/pages/transcribe.html" />
+<link rel="canonical" href="https://speechtotext.biz/transcribe" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,6 +57,34 @@ footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;
 footer .fl:hover{color:var(--accent)}
 .foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 24px}
+.answer p{margin:0 0 10px;color:var(--ink2);line-height:1.7}
+.answer p:last-child{margin-bottom:0}
+.example{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
+.example .ex-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.example .ex-row:last-of-type{border-bottom:none}
+.example .ex-ts{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums;flex:none;min-width:44px}
+.example .ex-spk{font-weight:700;flex:none;min-width:76px}
+.example .ex-text{flex:1;min-width:0;outline:none;border-radius:4px}
+.example .ex-text:focus{background:var(--bg);box-shadow:0 0 0 2px var(--accent)}
+.example .todo{border:1px dashed var(--accent);background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:10px 12px;font-size:.9rem;margin:12px 0 0}
+@media(max-width:640px){
+  header.site .nav{flex-wrap:nowrap;overflow-x:auto;gap:10px}
+  header.site .nav-mid{flex-wrap:nowrap;margin:0}
+  .hero{padding:14px 0 0}
+  .hero h1{font-size:1.55rem;margin-bottom:6px}
+  .hero .lede{font-size:.95rem;margin-bottom:10px}
+  .tool{margin-top:12px;padding:14px}
+  .tool h2.col-title{font-size:1rem;margin-bottom:8px}
+  .drop{padding:16px 12px}
+  .drop .big{font-size:.95rem;margin:6px 0 2px}
+  .drop .small{font-size:.78rem}
+  .drop .choose{margin-top:10px}
+  .controls{margin-top:12px;gap:8px}
+  .example .ex-row{flex-wrap:wrap;gap:4px 10px}
+  .example .ex-spk{min-width:0}
+  .example .ex-text{flex-basis:100%}
+}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-HM24P9N4VT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HM24P9N4VT');</script></head>
 <body>
@@ -82,12 +110,12 @@ footer .fl:hover{color:var(--accent)}
   <section class="hero">
     <div class="wrap">
       <h1>Audio to text, free, right in your browser.</h1>
-      <p class="lede">Audio to text without the upload: drop an MP3, M4A or WAV file and transcribe audio on your own device. Every line gets a timestamp and a speaker label you can fix.</p>
+      <p class="lede">Drop an MP3, M4A or WAV and transcribe audio on your own device — no upload, no account.</p>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="tool" id="tool" style="margin-top:24px">
+    <div class="tool" id="tool" style="margin-top:12px">
       <div class="tool-grid">
         <div class="tool-left">
           <h2 class="col-title">Upload &amp; settings</h2>
@@ -159,46 +187,63 @@ footer .fl:hover{color:var(--accent)}
   </div>
 
   <div class="wrap prose page-pad">
-    <h2>What audio to text means here</h2>
-    <p>This page is the audio to text tool: choose an MP3, M4A or WAV file, press Transcribe, and Whisper writes out a timestamped transcript on your device. There is no upload, no queue and no account — transcribe audio the moment the file lands in the drop zone, and edit the text before you export it.</p>
+    <div class="answer">
+      <p><strong>This page is the audio to text tool.</strong> Choose an MP3, M4A or WAV file, pick a model, and press Transcribe: Whisper writes out a timestamped transcript on your device. There is no upload, no queue and no account — transcribe audio the moment the file lands in the drop zone, and edit the text before you export it.</p>
+      <p>Speech to text online works here without an account, and speech to text free of uploads is the point: the file is decoded and transcribed inside this browser tab. Every line gets a timestamp and a speaker label you can fix, and you can export TXT, SRT or VTT.</p>
+    </div>
 
-    <h2>What formats you can transcribe audio from</h2>
+    <h2>Three steps: drop in, transcribe, export</h2>
     <ul>
-      <li><strong>MP3</strong> — the everyday format: podcasts, downloads, exports from recorders and editors.</li>
-      <li><strong>M4A</strong> — voice memos and masters from phones and Apple tools; the format most voice-memo apps export.</li>
-      <li><strong>WAV</strong> — uncompressed masters and recordings straight from a recorder or editing session.</li>
-      <li><strong>Video files work too</strong> — MP4, WebM and MOV exports from Zoom, Meet or Teams; the audio track is what gets transcribed.</li>
-      <li><strong>Up to 30 minutes per file</strong> on the Free plan, with 60 browser minutes of transcription a month — no account and no credit card.</li>
+      <li><strong>1. Drop the file in</strong> — or click the drop zone and browse. Nothing is uploaded.</li>
+      <li><strong>2. Pick a model and press Transcribe</strong> — Whisper Tiny for speed on clean speech, Whisper Base when accuracy matters more than the wait. The model downloads once (about 40–75 MB) and is cached by your browser for next time.</li>
+      <li><strong>3. Edit and export</strong> — fix names, correct speaker labels, then download TXT, SRT or VTT. Up to 30 minutes per file on the Free plan, with 60 browser minutes of transcription a month — no account and no credit card.</li>
     </ul>
+    <p><strong>Formats:</strong> MP3 (podcasts, downloads, exports from recorders and editors), M4A (voice memos and masters from phones and Apple tools), WAV (uncompressed masters and recordings straight from a recorder or editing session), and video files MP4, WebM and MOV from Zoom, Meet or Teams — the audio track is what gets transcribed.</p>
 
-    <h2>How to transcribe audio</h2>
+    <h2>A sample transcript you can edit</h2>
+    <p>This is the same editable example the tool's <strong>Try a demo transcript</strong> button loads. Click any sentence to fix a word, change the speaker label on a line, and use the timestamp buttons to see how a transcript behaves. It is a demo, not a recording.</p>
+    <div class="example" id="example-transcript" aria-label="Editable sample transcript">
+      <div class="ex-row"><span class="ex-ts">00:00</span><span class="ex-spk">Speaker 1</span><span class="ex-text" contenteditable="true" spellcheck="false">Welcome to the demo — this is what an audio to text transcript looks like, with timestamps and speaker labels.</span></div>
+      <div class="ex-row"><span class="ex-ts">00:07</span><span class="ex-spk">Speaker 2</span><span class="ex-text" contenteditable="true" spellcheck="false">Every line carries a timestamp, so you can tap it and jump straight to that moment in the audio.</span></div>
+      <div class="ex-row"><span class="ex-ts">00:16</span><span class="ex-spk">Speaker 1</span><span class="ex-text" contenteditable="true" spellcheck="false">And when you are done, download TXT for the plain transcript, or SRT and VTT for subtitles.</span></div>
+      <div class="ex-row"><span class="ex-ts">00:25</span><span class="ex-spk">Speaker 2</span><span class="ex-text" contenteditable="true" spellcheck="false">This sample shows the timestamps, speaker labels and export buttons — try copying or downloading it.</span></div>
+      <div class="ex-row"><span class="ex-ts">00:37</span><span class="ex-spk">Speaker 1</span><span class="ex-text" contenteditable="true" spellcheck="false">Then drop your own MP3, M4A or WAV file in the tool above and transcribe audio on your device.</span></div>
+      <p class="todo"><strong>Real example pending:</strong> a verified real recording is not included yet because the repository has no reproducible baseline (source, exact input, model and settings, measured result, independent check). Replace this demo with a checked example once that evidence exists.</p>
+    </div>
+
+    <h2>Browser mode vs cloud mode, sentence by sentence</h2>
     <ul>
-      <li><strong>Drop the file in</strong> — or click the drop zone and browse. Nothing is uploaded.</li>
-      <li><strong>Pick a model</strong> — Whisper Tiny for speed on clean speech, Whisper Base when accuracy matters more than the wait.</li>
-      <li><strong>Press Transcribe</strong> — the model downloads once (about 40–75 MB) and is cached by your browser for next time.</li>
-      <li><strong>Edit and export</strong> — fix names, correct speaker labels, then download TXT, SRT or VTT.</li>
+      <li><strong>Browser mode runs here.</strong> The file is decoded and transcribed inside this browser tab with an on-device Whisper model; nothing is uploaded.</li>
+      <li><strong>Cloud mode runs on a server.</strong> It is for long files and a larger model; your file is uploaded for transcription and deleted after processing.</li>
+      <li><strong>Browser mode is the free mode.</strong> The Free plan gives 60 browser minutes a month and files up to 30 minutes each, with no account and no credit card.</li>
+      <li><strong>Cloud mode is not changed by this page.</strong> Plan details and limits live on the <a href="pricing.html">pricing page</a>; this page's tool is browser mode.</li>
+      <li><strong>Privacy follows the mode.</strong> In browser mode the audio never leaves your device; in cloud mode the file is uploaded and deleted after processing.</li>
     </ul>
+    <p>When you choose a file in browser mode, your browser reads it locally — this site has no transcription server to send it to. The Whisper model is fetched once from a public model host and cached by your browser; only the model travels over the network, never your audio. Decoding, transcription and every export happen inside this tab, and closing it deletes everything. We do not store, sell or share your recordings or transcripts, because we never receive them.</p>
+    <div class="callout"><p><strong>Nothing is uploaded in browser mode.</strong> The file is decoded and transcribed inside this browser tab. Close the tab and the audio and transcript are gone.</p></div>
 
-    <div class="callout"><p><strong>Nothing is uploaded.</strong> The file is decoded and transcribed inside this browser tab. Close the tab and the audio and transcript are gone.</p></div>
+    <h2>Jump with timestamps and fix speaker labels</h2>
+    <p>Every line in the transcript has a timestamp button. Tap it and the player jumps to that moment in the audio, so you can hear the exact wording before you quote it. Speaker labels are a best guess based on pauses in the conversation — use the label on each line to correct them. Click any sentence to fix a word or a name; the correction carries into every export. Names, places and jargon are where mistakes cluster, so do a find-and-replace pass right after transcribing.</p>
+    <p>For an important quote, verify against the original audio; every line is timestamped to make that take seconds. Automatic transcription is not a court reporter — clear speech in a quiet room transcribes best, and background noise, crosstalk and quiet speakers lower accuracy on any model.</p>
 
-    <h2>Privacy: your audio never leaves your device</h2>
-    <p>When you choose a file, your browser reads it locally — this site has no transcription server to send it to. The Whisper model is fetched once from a public model host and cached by your browser; only the model travels over the network, never your audio. Decoding, transcription and every export happen inside this tab, and closing it deletes everything. We do not store, sell or share your recordings or transcripts, because we never receive them.</p>
+    <h2>Export TXT, SRT or VTT</h2>
+    <p>Once you have the transcript, take it where you need it: download TXT for notes and documents, SRT or VTT for subtitles, or paste the text into <a href="word.html">Microsoft Word</a> or <a href="google-docs.html">Google Docs</a>. The export buttons sit above the transcript: <strong>Download TXT</strong> for the plain transcript, <strong>Download SRT</strong> for most video platforms, and <strong>Download VTT</strong> for web players and accessibility. Every export is generated in your browser, and your corrections carry into all of them.</p>
+    <p>Working from a video file instead? The <a href="youtube-transcript.html">YouTube transcript</a>, <a href="tiktok-transcript.html">TikTok transcript</a> and <a href="instagram-transcript.html">Instagram transcript</a> pages carry the same tool tuned for each platform.</p>
 
-    <h2>Accuracy and limits</h2>
-    <p>Automatic transcription is not a court reporter. Clear speech in a quiet room transcribes best; background noise, crosstalk and quiet speakers lower accuracy on any model. Names, places and jargon are where mistakes cluster — do a find-and-replace pass right after transcribing. For an important quote, verify against the original audio; every line is timestamped to make that take seconds.</p>
-
-    <h2>From audio to text to documents</h2>
-    <p>Once you have the transcript, take it where you need it: download TXT for notes and documents, SRT or VTT for subtitles, or paste the text into <a href="word.html">Microsoft Word</a> or <a href="google-docs.html">Google Docs</a>. Working from a video file instead? The <a href="youtube-transcript.html">YouTube transcript</a>, <a href="tiktok-transcript.html">TikTok transcript</a> and <a href="instagram-transcript.html">Instagram transcript</a> pages carry the same tool tuned for each platform.</p>
-
-    <h2>FAQ</h2>
+    <h2>FAQ: file limits, languages and long recordings</h2>
     <div class="faq">
-      <details><summary>Which audio formats work for audio to text?</summary><p>MP3, M4A and WAV work directly. MP4, WebM and MOV video files also work — the audio track is what gets transcribed. The Free plan covers files up to 30 minutes each.</p></details>
+      <details><summary>What is the file limit for audio to text?</summary><p>MP3, M4A and WAV work directly. MP4, WebM and MOV video files also work — the audio track is what gets transcribed. The Free plan covers files up to 30 minutes each, with 60 browser minutes of transcription a month.</p></details>
+      <details><summary>Which languages can I transcribe?</summary><p>Whisper Tiny is available in an English model and a 99-language multilingual model. Whisper Base is offered here as an English model. Choose the model in the dropdown before you press Transcribe.</p></details>
+      <details><summary>What happens with a long recording?</summary><p>Browser mode transcribes up to the 30-minute per-file limit. A longer file is transcribed up to that limit, and the tool warns you. Cloud mode is the option for long files and a larger model — see the <a href="pricing.html">pricing page</a> for plan details.</p></details>
       <details><summary>Is my audio uploaded to a server?</summary><p>No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</p></details>
       <details><summary>How long does transcription take?</summary><p>The first run downloads the model once (about 40–75 MB), then your browser caches it. After that, speed depends on your device — the Tiny model is fastest, the Base model is slower but more accurate.</p></details>
       <details><summary>Can I get captions or subtitles from the audio?</summary><p>Yes. Export SRT or VTT from the transcript and attach the file in whatever platform you publish to.</p></details>
       <details><summary>Is it free?</summary><p>The Free plan gives 60 browser minutes a month, files up to 30 minutes, no account. See the pricing page for plan details.</p></details>
     </div>
-    <p style="margin-top:26px"><a class="btn primary" href="../index.html">Open the full transcriber</a> <a class="btn ghost" href="export.html" style="margin-left:10px">Export formats</a></p>
+
+    <h2>Next: start transcribing</h2>
+    <p>Drop your file in the tool at the top of this page, or open the full browser Whisper transcriber. Files are not uploaded, every sentence gets a clickable timestamp, and you can export TXT, SRT or VTT.</p>
+    <p style="margin-top:18px"><a class="btn primary" href="#tool">Start transcribing</a> <a class="btn ghost" href="../index.html" style="margin-left:10px">Open the full transcriber</a> <a class="btn ghost" href="export.html" style="margin-left:10px">Export formats</a></p>
   </div>
 
   <div class="wrap">
