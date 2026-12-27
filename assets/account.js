@@ -440,6 +440,23 @@
     refresh: refresh
   };
 
+  /* ---------- site events helper (assets/analytics/events.js) ----------
+     One helper reports page_view, task_start, task_complete, export,
+     cta_click and purchase to Clarity and /api/_site/events. Loaded here so
+     the home page and the pricing page run it; it never blocks the page. */
+  function loadSiteEvents() {
+    if (window.STTEvents) return;
+    try {
+      if (document.querySelector('script[src*="/assets/analytics/events.js"]')) return;
+      var tag = document.createElement("script");
+      tag.src = "/assets/analytics/events.js";
+      tag.async = true;
+      tag.defer = true;
+      (document.head || document.documentElement).appendChild(tag);
+    } catch (e) { /* measurement must never break the account area */ }
+  }
+  loadSiteEvents();
+
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
