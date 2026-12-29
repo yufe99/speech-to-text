@@ -144,11 +144,20 @@ document.querySelectorAll("[data-filepick]").forEach(function(b){var i=$(b.getAt
 function setStatus(m,e){var s=$("status");s.textContent=m;s.className="status"+(e?" err":"")}
 $("demoBtn").addEventListener("click",function(){$("srcText").value="1\n00:00:01,000 --> 00:00:04,500\nWelcome back to the channel.\n\n2\n00:00:04,600 --> 00:00:08,000\nToday we are testing three budget microphones.\n\n3\n00:00:08,200 --> 00:00:11,000\nThe winner surprised everyone, including me.";setStatus("Sample loaded — translate it to Spanish, or pick another language.")});
 function isTiming(l){return /-->/.test(l)||/^WEBVTT/.test(l)||/^\d+$/.test(l.trim())||/^NOTE\b/.test(l)}
+var translatorCache={};
 async function trLine(text,src,dst){
+  if(window.Translator&&Translator.create){
+    try{
+      var key=src+"|"+dst;
+      if(!translatorCache[key])translatorCache[key]=await Translator.create({sourceLanguage:src,targetLanguage:dst});
+      return await translatorCache[key].translate(text);
+    }catch(e){/* fall through to public service */}
+  }
   var u="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(src+"|"+dst);
   var r=await fetch(u);var j=await r.json();
-  if(j&&j.responseData&&j.responseData.translatedText)return j.responseData.translatedText;
-  throw new Error((j&&j.responseDetails)||"translation failed");
+  var t=j&&j.responseData&&j.responseData.translatedText;
+  if(t&&!/MYMEMORY WARNING/.test(t))return t;
+  throw new Error("free daily translation limit reached — try Chrome (built-in translation) or retry tomorrow");
 }
 $("trBtn").addEventListener("click",async function(){
   var raw=$("srcText").value;if(!raw.trim()){setStatus("Paste subtitles or upload an .srt/.vtt file first.",true);return}
