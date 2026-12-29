@@ -716,6 +716,34 @@ async function payStatus(env) {
   });
 }
 
+// --- Email capture ------------------------------------------------------------
+// POST /api/lead {email, source} from the transcript result area. One record
+// per email in STT_KV under lead:<email>; no mail is sent from here.
+async function leadCapture(request, env) {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!kvBound(env)) return kvNotBound();
+  if (rateLimited(`lead:${clientIp(request)}`, 10, 60 * 60 * 1000)) {
+    return json({ error: "rate_limited" }, 429);
+  }
+  let body = {};
+  try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+  if (typeof body.company === "string" && body.company.trim()) return json({ ok: true }); // honeypot
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    return json({ error: "invalid_email" }, 422);
+  }
+  const source = typeof body.source === "string" ? body.source.slice(0, 60) : "result";
+  const now = new Date().toISOString();
+  const prev = await kvJson(env, `lead:${email}`);
+  await kvPut(env, `lead:${email}`, {
+    email, source,
+    first_seen: prev?.first_seen || now,
+    last_seen: now,
+    count: (prev?.count || 0) + 1,
+  });
+  return json({ ok: true });
+}
+
 // --- Router -----------------------------------------------------------------
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -740,6 +768,7 @@ export async function handleApi(request, env) {
   }
   if (path === "/api/auth/logout") return logout(request);
   if (path === "/api/usage") return usageGet(request, env);
+  if (path === "/api/lead") return leadCapture(request, env);
   if (path === "/api/transcribe") return transcribe(request, env);
   if (path === "/api/pay/status") return payStatus(env);
   if (path === "/api/waffo/admin-setup") return waffoAdminSetup(request, env, url);
