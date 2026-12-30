@@ -464,6 +464,21 @@
             </div>
           </section>
 
+          <section class="block limits" id="answer">
+            <h2 class="sec">How to turn a video file into text — the short answer</h2>
+            <p>Choose a video or audio file you already have on your device — MP4, MOV, WebM, MP3, WAV or M4A — press <strong>Transcribe</strong>, and OpenAI's open-source Whisper model writes a timestamped transcript inside this browser tab. Every line carries its start time, so you can tap a timestamp to hear that moment, click a sentence to fix a word, and export the result as TXT, SRT or VTT. In browser mode the file is decoded and transcribed on your own device: nothing is uploaded, there is no queue, and the Free plan needs no account. The tool only works with a file you already have — it cannot fetch a video from a tiktok.com, YouTube or Instagram link.</p>
+            <p>Limits to know before you start:</p>
+            <ul>
+              <li><strong>No link fetching.</strong> Pasting a video URL does nothing here — upload the video file itself.</li>
+              <li><strong>Speech only.</strong> Whisper transcribes what is spoken in the audio track. On-screen text, a platform's own captions, stickers and music-only clips are not turned into text, and heavy background music or overlapping voices reduce accuracy.</li>
+              <li><strong>Free plan size limits.</strong> Up to 30 minutes per file and 60 browser minutes a month. A longer file is transcribed up to the first 30 minutes only, and once the monthly minutes are used up the tool stops and asks you to sign in or upgrade.</li>
+              <li><strong>The model downloads once.</strong> Whisper is fetched the first time you transcribe (about 40–75 MB depending on the model) and cached by your browser; only the model travels over the network, never your audio.</li>
+              <li><strong>Speaker labels are a guess.</strong> They come from pauses in the conversation, not from recognising voices — correct any label with one tap and the correction carries into every export.</li>
+              <li><strong>It runs on your device.</strong> Speed depends on your machine, and very large files can exceed a device's memory — the Tiny model or a shorter file usually fixes that.</li>
+            </ul>
+            <p>For a <a href="pages/tiktok-transcript.html">TikTok transcript</a>, the same tool is tuned for short saved video files, with the full step-by-step and a real timestamped transcript example on that page.</p>
+          </section>
+
           <section class="block">
             <h2 class="sec">The two models, side by side</h2>
             <p class="sec-lede">Both models run on your device — the choice is speed against accuracy. Tiny is the default; switch to Base in the tool above when the recording matters more than the wait.</p>
