@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="How to do speech to text in word: dictate live with Word's built-in dictation, or transcribe a recording in your browser and paste the timestamped text into Word. Upload an audio or video file, transcribe on your device, export TXT / SRT / VTT — files never uploaded." />
-<title>How to do speech to text in word: dictate live or transcribe a recording | Speech to Text</title>
-<link rel="canonical" href="https://speechtotext.biz/pages/speech-to-text-in-word.html" />
+<meta name="description" content="Speech to text in word: transcribe an audio or video recording in your browser, get timestamped editable text, export TXT / SRT / VTT and paste it into Word. Processed on your device, files never uploaded, 60 free minutes a month." />
+<title>Speech to text in word — transcribe a recording and paste it into Word | Speech to Text</title>
+<link rel="canonical" href="https://speechtotext.biz/pages/speech-to-text-in-word" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,8 +97,8 @@ footer .fl:hover{color:var(--accent)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <h1>Two ways to do speech to text in word: dictate live, or transcribe a recording.</h1>
-      <p class="lede">Turning a recording into speech to text in word comes down to two choices: dictate as you write with Word's built-in dictation, or transcribe the recording with our browser tool and paste the text in. This guide walks through both paths, start to finish.</p>
+      <h1>Speech to text in word: turn a recording into text you can edit.</h1>
+      <p class="lede">To do speech to text in word, transcribe the recording in your browser with our tool and paste the timestamped text into Word. The tool turns an uploaded audio or video recording into editable text you can export as TXT, SRT or VTT — processed on your device, never uploaded, free for 60 minutes a month.</p>
       <div class="hero-actions">
         <a class="btn hero-btn" href="transcribe.html">Transcribe a recording</a>
         <a class="btn ghost" href="../index.html#tool" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Open the transcribe tool</a>
@@ -106,51 +106,56 @@ footer .fl:hover{color:var(--accent)}
     </div>
   </section>
   <div class="wrap prose page-pad">
-    <h2>Two ways to get speech to text in word</h2>
-    <p>Doing speech to text in word is a two-part job: get the words, then land them in a document you can edit. There are two ways to get the words. Use <strong>live dictation</strong> when you are writing something new and the words are in your head, not in a file. Use <strong>recording transcription</strong> when you already have an audio or video file — an interview, a meeting recording, a lecture capture, a podcast master. The second path is what this site's transcriber does, and it is the one most people want when they look for speech to text in word.</p>
+    <h2>The short answer</h2>
+    <p><strong>Speech to text in word</strong> means turning spoken words into a Word document you can edit. If the words are still in your head, dictate them live with Word's Dictate button. If the words already exist in a recording — an interview, a meeting, a lecture, a podcast — transcribe the file in your browser with our tool, export the text, and paste it into Word. The tool converts an uploaded audio or video recording into timestamped, editable text you can download as TXT, SRT or VTT. It runs on your own device, your file is never uploaded to a server, and the free plan covers 60 minutes of browser transcription a month.</p>
+    <p>Start in the <a href="../index.html#tool">transcribe tool on the homepage</a> or on the <a href="transcribe.html">transcribe page</a>: drop the recording in, wait for the lines to appear, fix what needs fixing, export, paste. Everything below is that same job, written out from the first upload to the final check.</p>
 
-    <h2>Path 1 — dictate live in Word</h2>
-    <p>Word's built-in dictation types as you speak into a live microphone. It is a good way to draft new text, but it cannot transcribe a recording you already have — dictation listens to the moment, not to a file.</p>
+    <h2>How to do speech to text in word, step by step</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Choose the recording you want in Word</h3><p>Any MP3, MP4, WAV, M4A, WebM or MOV file works — a phone voice memo, a Zoom or Teams export, a lecture capture, a podcast master. Drop it into the drop zone or click to browse. The file is read inside this browser tab and nothing is sent to a server; on the free plan a single file can run up to 30 minutes.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Get timestamped text on your device</h3><p>An on-device Whisper model transcribes the recording and writes the result as short lines, each with a timestamp and a guessed speaker label. The model downloads once (roughly 40–75 MB) and is cached by your browser, so the second file starts immediately.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Fix the words before they leave the tool</h3><p>Click any sentence in the transcript and correct a word, a name or a technical term, and change a speaker label when the guess is wrong. Every correction carries into all three exports, so what you see on screen is exactly what downloads.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>Export the format your document needs</h3><p>Download TXT for a Word document, SRT for subtitles and VTT for web players. The TXT export keeps a timestamp and a speaker label on every line, which is what keeps the text useful after it leaves the tool.</p></div></div>
+      <div class="step"><span class="n">05</span><div><h3>Paste into Word and organize</h3><p>Open a blank .docx and press Ctrl+V (Cmd+V on a Mac): the transcript lands as ordinary editable text. Turn speaker labels into paragraph breaks, keep bracketed timestamps like [04:12] where a quote matters, and delete the ones you do not need. Word for the web, Word on Windows and Word on Mac all accept the same plain-text paste.</p></div></div>
+      <div class="step"><span class="n">06</span><div><h3>Check the text against the timestamps, then finish</h3><p>Click a timestamp in the tool to jump the player to that line and listen. Confirm the wording of anything you plan to quote, correct the line if it is wrong, re-export if something changed, then save the document. When the words and the timestamps agree, the output is done.</p></div></div>
+    </div>
+    <p>Working from a video file rather than audio? The <a href="youtube-transcript.html">youtube transcript</a> page runs the same upload-and-export flow tuned for video, and the <a href="export.html">export page</a> explains what each of the three formats is for.</p>
+
+    <h2>A real example: one recording, one transcript</h2>
+    <p>Here is the whole job on a real file. Say you recorded a twelve-minute interview with a supplier as an M4A on your phone, and the piece is due tomorrow. You need quotes you can trust, inside a Word document your editor can mark up.</p>
+    <p>You open the transcribe tool, drop in the recording and press Transcribe. The model downloads the first time, then the lines appear in timestamped chunks while the progress bar fills. When it stops, the transcript reads something like this:</p>
     <ul>
-      <li><strong>Open Word</strong> and click where you want the text to appear.</li>
-      <li><strong>Turn on Dictate</strong> — the microphone button on the Home toolbar, or under Tools → Dictate — and allow microphone access when Word asks.</li>
+      <li>[00:04] Speaker 1: Thanks for making time today — I want to walk through the delivery schedule.</li>
+      <li>[00:11] Speaker 2: Happy to. The first batch ships on the fourteenth, and the second follows a week later.</li>
+      <li>[00:19] Speaker 1: And if the carrier is late?</li>
+      <li>[00:22] Speaker 2: Then we hold the second batch until the first one clears customs.</li>
+    </ul>
+    <p>The tool guessed the speakers from pauses in the conversation, so you read down the page, change one label where two voices were merged, and fix a company name that came out as a homophone. Because you edit inside the tool, those corrections are already in the export.</p>
+    <p>Next you press Download TXT and open Word. You paste, then turn each speaker label into a paragraph break so the interview reads like a conversation instead of a wall of text. You keep the bracketed timestamps beside the two lines you plan to quote and delete the rest.</p>
+    <p>Before you file the piece you verify. You click the [00:11] timestamp in the tool, the player jumps to that moment, and you hear the supplier say the fourteenth — exactly what the line says. One more timestamp, one more listen, and the audio, the transcript and the Word document agree. You save the .docx and send it. If the interview is also going out as video, you export SRT or VTT from the same corrected transcript instead of typing captions by hand.</p>
+
+    <h2>When live dictation is the better choice</h2>
+    <p>Word's built-in dictation types as you speak into a live microphone, and it is the right tool when the words do not exist anywhere yet — a first draft, a letter, notes you are thinking through out loud. It cannot transcribe a recording you already have, because dictation listens to the moment, not to a file.</p>
+    <ul>
+      <li><strong>Open Word</strong> and click where the text should appear.</li>
+      <li><strong>Turn on Dictate</strong> — the microphone button on the Home toolbar, or Tools → Dictate — and allow microphone access when Word asks.</li>
       <li><strong>Speak clearly.</strong> The words appear as you say them; say "period," "comma," "question mark" or "new line" for punctuation.</li>
-      <li><strong>Edit as you go.</strong> Live dictation is for new writing. If the words already exist in a recording, skip to the next section.</li>
+      <li><strong>Switch to the transcriber</strong> the moment the words are already in a file.</li>
     </ul>
 
-    <h2>Path 2 — transcribe the recording with our tool</h2>
-    <p>For recordings you already have, use the site's <a href="transcribe.html">transcribe tool</a>. It runs in your browser and never uploads your file — you can also start from the <a href="../index.html#tool">transcribe tool on the homepage</a>.</p>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><div><h3>Upload an audio or video file</h3><p>Drop an MP3, M4A, WAV, MP4, WebM or MOV file into the drop zone. The file is read locally in this browser tab; nothing is uploaded to a server.</p></div></div>
-      <div class="step"><span class="n">02</span><div><h3>Get timestamped text in your browser</h3><p>Whisper transcribes the recording on your device and writes out an editable transcript with a timestamp and a speaker label on every line.</p></div></div>
-      <div class="step"><span class="n">03</span><div><h3>Export TXT, SRT and VTT</h3><p>Download TXT for a Word document, SRT for subtitles and VTT for web players. Your corrections carry into every export.</p></div></div>
-    </div>
-    <p>Working from a video file instead of audio? The <a href="youtube-transcript.html">youtube transcript</a> page has the same upload-and-export flow tuned for video files.</p>
-
-    <h2>Paste the transcript into Word</h2>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><div><h3>Export TXT from the tool</h3><p>Download the TXT export. It keeps a timestamp and speaker label on every line, so the text stays useful after it leaves the tool.</p></div></div>
-      <div class="step"><span class="n">02</span><div><h3>Open Word and paste</h3><p>Open a blank .docx, press Ctrl+V (Cmd+V on a Mac), and the transcript lands as ordinary editable text.</p></div></div>
-      <div class="step"><span class="n">03</span><div><h3>Clean it up</h3><p>Fix names and technical terms, delete timestamps you do not need, and keep the ones that let you jump back to the audio for a quote.</p></div></div>
-      <div class="step"><span class="n">04</span><div><h3>Format it as a document</h3><p>Use the speaker labels as natural paragraph breaks, and keep bracketed timestamps like [04:12] where quotes matter.</p></div></div>
-    </div>
+    <h2>Where your recording goes, and what it costs</h2>
+    <p>In browser mode the recording never leaves your machine. The file is decoded and transcribed inside the tab, and only the AI model travels over the network — downloaded once and cached. Nothing is uploaded, there is no queue and no account, and closing the tab clears the audio and the transcript from memory. That is also why the free plan can be generous: 60 browser minutes a month, with files up to 30 minutes each, costs almost nothing to provide because your device does the work. The minute counter lives in the tab and resets when you close it.</p>
     <div class="callout"><p><strong>One rule:</strong> only transcribe recordings you have the right to make and share — interviews with consent, meetings everyone agreed to record, lectures your instructor allows.</p></div>
-
-    <h2>Which path should you use?</h2>
-    <ul>
-      <li><strong>Writing something new?</strong> Dictate live in Word. The words are in your head; Word's dictation puts them on the page as you speak.</li>
-      <li><strong>Already have a recording?</strong> Transcribe it with the browser tool. Dictation cannot listen to a file; the transcriber can.</li>
-      <li><strong>Need searchable notes from a long recording?</strong> Transcribe, export TXT and paste. A two-hour meeting becomes a document you can skim in two minutes.</li>
-    </ul>
 
     <h2>FAQ</h2>
     <div class="faq">
-      <details><summary>Can I dictate directly into Word instead?</summary><p>Yes, if you are writing new text. Word's dictation types as you speak into the microphone. This page is for transcribing recordings you already have — files, not live voice — which dictation cannot do.</p></details>
-      <details><summary>Does the transcript keep its timestamps in Word?</summary><p>Yes. The TXT export carries a timestamp and speaker label on every line. After pasting, Word treats them as ordinary text — keep the ones you need for quotes and delete the rest.</p></details>
+      <details><summary>What is the fastest way to do speech to text in word?</summary><p>Transcribe the recording in our browser tool, export TXT, and paste it into Word. The whole path is one upload, one export and one paste, and the text arrives with timestamps you can keep or strip.</p></details>
+      <details><summary>Can I dictate directly into Word instead?</summary><p>Yes, if you are writing new text. Word's dictation types as you speak into the microphone. It cannot transcribe a file you already have, which is what this page and this tool are for.</p></details>
+      <details><summary>Does the transcript keep its timestamps in Word?</summary><p>Yes. The TXT export carries a timestamp and a speaker label on every line. After pasting, Word treats them as ordinary text — keep the ones you need for quotes and delete the rest.</p></details>
       <details><summary>Does my recording get uploaded to a server?</summary><p>No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</p></details>
+      <details><summary>How much does it cost?</summary><p>The free plan includes 60 browser minutes a month with files up to 30 minutes each — no account and no credit card. See <a href="pricing.html">pricing</a> if you need more.</p></details>
       <details><summary>Which export should I paste into Word?</summary><p>Use TXT. It is clean text for documents. SRT and VTT are subtitle formats for video platforms and web players.</p></details>
       <details><summary>Can I transcribe a video file?</summary><p>Yes — upload the video file in the <a href="youtube-transcript.html">youtube transcript</a> tool; it transcribes the audio track in your browser and exports SRT, VTT and TXT.</p></details>
-      <details><summary>Does pasting work the same in Word for the web?</summary><p>Yes. Word for the web, Word on Windows and Word on Mac all accept a plain-text paste, so the TXT export lands the same way in any version of Word.</p></details>
     </div>
     <p style="margin-top:26px"><a class="btn primary" href="transcribe.html">Transcribe a recording</a> <a class="btn ghost" href="../index.html#tool" style="margin-left:10px">Open the transcribe tool</a></p>
   </div>
