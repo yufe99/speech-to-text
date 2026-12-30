@@ -107,6 +107,24 @@
   </div>
 
   <div class='wrap-narrow page-pad prose'>
+    <h2 id='answer'>How to turn a TikTok video into text — the short answer</h2>
+    <p class='lede'>Save the TikTok video as a file on your device, drop that file into the tool above, and OpenAI's Whisper model transcribes the speech in your browser into a timestamped transcript you can edit and export as TXT, SRT or VTT. The file is decoded and transcribed on your own device — nothing is uploaded to a server, there is no queue, and the Free plan needs no account. This tool only works with a video file you already have: it cannot fetch a video from a tiktok.com link.</p>
+    <h2>Steps</h2>
+    <ol>
+      <li><strong>Get the video file.</strong> Save your own TikTok from the app, or use a clip you have the right to transcribe. MP4, MOV, WebM and M4A all work.</li>
+      <li><strong>Drop it into the upload box</strong> (or press Choose a file). Transcription starts on its own as soon as the file is picked; the Transcribe button runs it again.</li>
+      <li><strong>Pick a model if you need to.</strong> Whisper Tiny (English) is the default and the fastest, Whisper Tiny (99 languages) covers other languages, and Whisper Base (English) is more accurate but slower. The model downloads once (about 40–75 MB) and your browser caches it for next time.</li>
+      <li><strong>Check the lines.</strong> Every line carries a start timestamp — tap it and the player jumps to that moment. Click a sentence to fix a word, and use the Speaker 1–4 label on a line to correct who is talking.</li>
+      <li><strong>Export.</strong> Copy the text, or download TXT (timestamp and speaker on every line), SRT for captions, or VTT for web players.</li>
+    </ol>
+    <h2>Limits you should know about</h2>
+    <ul>
+      <li><strong>No link fetching.</strong> Pasting a tiktok.com URL does nothing here — upload the video file itself.</li>
+      <li><strong>Free plan size limits.</strong> Up to 30 minutes per file and 60 browser minutes per month. A longer file is transcribed up to the first 30 minutes only, and once the monthly minutes are used up the tool stops and asks you to sign in or upgrade.</li>
+      <li><strong>It runs on your device.</strong> Speed depends on your machine, and very large files can run out of device memory — the tool then suggests the Tiny model or a shorter file.</li>
+      <li><strong>Speech only.</strong> Whisper transcribes what is spoken in the audio track. On-screen text, TikTok's own captions, stickers and music-only clips are not turned into text, and heavy background music or overlapping voices reduce accuracy.</li>
+      <li><strong>Speaker labels are a guess.</strong> They come from pauses in the conversation, not from recognising voices, so check them before you export.</li>
+    </ul>
     <h2>Upload a short video file, transcription starts immediately</h2>
     <p>Drop a short TikTok video file into the tool above and transcription starts immediately — this page is the tiktok transcript tool. Whisper writes out a timestamped tiktok video to text transcript on your device, so transcribe tiktok video right in your browser: no upload, no queue, no account, and tiktok captions from video are one export away.</p>
     <h2>Fix typos and speaker labels</h2>
@@ -123,6 +141,21 @@
     </ul>
     <h2>What we can't do: fetch TikTok links for you</h2>
     <p>We can't pull a TikTok video from a tiktok.com link or transcribe a video you don't have a file for. Upload the video file you saved or recorded; if you only have a link, download the video yourself where your rights and TikTok's terms allow, then drop the file here.</p>
+    <h2 id='example'>A real transcript example, with timestamps</h2>
+    <p>Below is a real transcript of real spoken audio, shown in the shape this tool writes: one line per phrase, the start time of that line in mm:ss, and the speaker label. The source is NASA's public-domain footage of the Apollo 11 launch — a published recording, not placeholder text and not a TikTok clip. A TikTok file you drop into the tool above produces the same kind of output.</p>
+    <div class='tbl-wrap'>
+      <table class='tbl'>
+        <thead><tr><th>Time</th><th>Speaker</th><th>Line</th></tr></thead>
+        <tbody>
+          <tr><td>00:00</td><td>Speaker 1</td><td>Twelve, eleven, ten, nine, ignition sequence start,</td></tr>
+          <tr><td>00:05</td><td>Speaker 1</td><td>six, five, four, three, two, one, zero, all engine running.</td></tr>
+          <tr><td>00:11</td><td>Speaker 1</td><td>Liftoff! We have a liftoff, thirty-two minutes past the hour.</td></tr>
+          <tr><td>00:16</td><td>Speaker 1</td><td>Liftoff on Apollo 11.</td></tr>
+          <tr><td>00:20</td><td>Speaker 1</td><td>Tower cleared.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class='tbl-note'>Source: NASA, Apollo 11 launch commentary — a US government work in the public domain. NASA's Apollo 11 mission page: <a href='https://www.nasa.gov/mission/apollo-11/'>nasa.gov/mission/apollo-11</a>. Timestamps are the start time of each line in the clip, the same mm:ss format the TXT export writes; drop your own file into the tool above to get your own line timings.</p>
     <h2>FAQ</h2>
     <div class='faq'>
       <details><summary>Is this a TikTok transcript generator?</summary><p>Yes — drop a saved TikTok video file into the tool above and it generates a timestamped transcript you can edit and export as TXT, SRT or VTT.</p></details>
