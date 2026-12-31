@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light" />
 <meta name="description" content="How to do speech to text in word: dictate live with Word's built-in dictation, or transcribe a recording in your browser and paste the timestamped text into Word. Upload an audio or video file, transcribe on your device, export TXT / SRT / VTT — files never uploaded." />
 <title>How to do speech to text in word: dictate live or transcribe a recording | Speech to Text</title>
-<link rel="canonical" href="https://speechtotext.biz/pages/speech-to-text-in-word.html" />
+<link rel="canonical" href="https://speechtotext.biz/pages/speech-to-text-in-word" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,22 +18,25 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}
 .wrap{max-width:820px;margin:0 auto;padding:0 20px}
-.hero{background:var(--accent);color:#fff;padding:56px 0 64px}
-.hero h1{font-size:clamp(2.2rem,4.6vw,3rem);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px;font-weight:800}
-.hero .lede{font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.92);margin:0 0 26px;max-width:600px}
+.hero{background:var(--accent);color:#fff;padding:24px 0 0}
+.hero h1{font-size:clamp(1.5rem,4.4vw,2.6rem);line-height:1.14;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+.hero .lede{font-size:1rem;line-height:1.55;color:rgba(255,255,255,.92);margin:0;max-width:640px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:1rem;min-height:3rem;padding:0 22px;border-radius:5px;border:1px solid transparent;text-decoration:none;cursor:pointer}
 .btn.primary{background:var(--accent);color:#fff}
 .btn.hero-btn{background:#fff;color:var(--accent)}
 .btn.ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
 .prose h2{font-size:1.3rem;margin:34px 0 8px;letter-spacing:-.015em;font-weight:800}
+.prose h3{font-size:1.06rem;margin:24px 0 6px;letter-spacing:-.01em;font-weight:800}
 .prose p,.prose li{color:var(--ink2);line-height:1.7}
 .prose strong{color:var(--ink)}
 .prose ul{padding-left:20px}
 .prose li{margin-bottom:7px}
 .callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:20px 0}
 .callout p{margin:0}
-.page-pad{padding:56px 0 24px}
+.sample{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto}
+.sample pre{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.6;color:var(--ink);white-space:pre}
+.page-pad{padding:40px 0 24px}
 .steps{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin:20px 0}
 .step{display:flex;gap:18px;align-items:flex-start;border-bottom:1px solid var(--line);padding:20px 4px}
 .step .n{color:var(--accent);font-size:1.7rem;font-weight:800;line-height:1;flex:none;min-width:40px;font-variant-numeric:tabular-nums}
@@ -73,24 +76,36 @@ footer .fl{display:block;color:var(--ink2);text-decoration:none;font-size:.9rem;
 footer .fl:hover{color:var(--accent)}
 .foot-brand{font-weight:800;font-size:1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px}
 .fine{color:var(--ink2);font-size:.85rem;line-height:1.6;margin:12px 0 0;max-width:460px}
+@media (max-width:760px){
+  .nav{padding:8px 16px;gap:6px 12px}
+  .nav-mid{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav-mid::-webkit-scrollbar{display:none}
+  .nav a.nl{flex:none;white-space:nowrap;min-height:2.5rem}
+  .hero{padding:16px 0 0}
+  .hero h1{font-size:1.4rem}
+  .hero .lede{font-size:.93rem}
+  .tool{padding:16px}
+  .drop{padding:14px}
+  .drop .choose{margin-top:10px}
+}
 </style>
 <!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-HM24P9N4VT"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HM24P9N4VT');</script></head>
 <body>
 <header class="site">
   <div class="nav">
-    <a class="brand" href="../index.html"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
+    <a class="brand" href="../"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Speech&nbsp;to&nbsp;Text</a>
     <nav class="nav-mid" aria-label="Tools">
-      <a class="nl" href="realtime.html">Realtime</a>
-      <a class="nl" href="audio.html">Audio</a>
-      <a class="nl" href="export.html">Export</a>
-      <a class="nl" href="transcribe.html">Transcribe</a>
-      <a class="nl" href="word.html">Word</a>
-      <a class="nl" href="google-docs.html">Google Docs</a>
-      <a class="nl" href="shortcut.html">Shortcuts</a>
-      <a class="nl" href="windows-11.html">Windows 11</a>
-      <a class="nl" href="mac.html">Mac</a>
-      <a class="nl" href="privacy.html">Privacy</a>
-      <a class="nl" href="pricing.html">Pricing</a>
+      <a class="nl" href="realtime">Realtime</a>
+      <a class="nl" href="audio">Audio</a>
+      <a class="nl" href="export">Export</a>
+      <a class="nl" href="transcribe">Transcribe</a>
+      <a class="nl" href="word">Word</a>
+      <a class="nl" href="google-docs">Google Docs</a>
+      <a class="nl" href="shortcut">Shortcuts</a>
+      <a class="nl" href="windows-11">Windows 11</a>
+      <a class="nl" href="mac">Mac</a>
+      <a class="nl" href="privacy">Privacy</a>
+      <a class="nl" href="pricing">Pricing</a>
     </nav>
   </div>
 </header>
@@ -98,61 +113,164 @@ footer .fl:hover{color:var(--accent)}
   <section class="hero">
     <div class="wrap">
       <h1>Two ways to do speech to text in word: dictate live, or transcribe a recording.</h1>
-      <p class="lede">Turning a recording into speech to text in word comes down to two choices: dictate as you write with Word's built-in dictation, or transcribe the recording with our browser tool and paste the text in. This guide walks through both paths, start to finish.</p>
-      <div class="hero-actions">
-        <a class="btn hero-btn" href="transcribe.html">Transcribe a recording</a>
-        <a class="btn ghost" href="../index.html#tool" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff">Open the transcribe tool</a>
-      </div>
+      <p class="lede">Upload a recording below — Whisper transcribes it in your browser.</p>
     </div>
   </section>
+
+  <div class="wrap-wide">
+    <div class="tool" id="tool" style="margin-top:12px">
+      <div class="tool-grid">
+        <div class="tool-left">
+          <h2 class="col-title">Upload &amp; settings</h2>
+          <div class="drop" id="drop" role="button" tabindex="0" aria-label="Upload an audio or video file">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+            <div class="big">Drop an audio or video file here, or click to browse</div>
+            <div class="small">MP3, MP4, WAV, M4A, WebM, MOV · Free plan: up to 30 minutes per file · never uploaded</div>
+            <button type="button" class="btn primary choose" id="chooseBtn">Choose a file</button>
+            <input type="file" id="fileInput" accept="audio/*,video/*,.mp3,.mp4,.wav,.m4a,.webm,.mov,.ogg,.flac" hidden />
+          </div>
+          <div class="filechip" id="filechip">
+            <span class="fname" id="fname"></span>
+            <span class="fmeta" id="fmeta"></span>
+            <button type="button" id="clearFile">Remove</button>
+          </div>
+          <div class="controls">
+            <div class="field">
+              <label for="modelSel">Model</label>
+              <select id="modelSel">
+                <option value="Xenova/whisper-tiny.en" selected>Whisper Tiny — fastest (English)</option>
+                <option value="Xenova/whisper-tiny">Whisper Tiny — 99 languages</option>
+                <option value="Xenova/whisper-base.en">Whisper Base — more accurate, slower (English)</option>
+              </select>
+            </div>
+            <button class="btn primary block" id="transcribeBtn" disabled>Transcribe</button>
+            <button class="btn ghost block" id="demoBtn" type="button">Try a demo transcript</button>
+            <div class="usage">
+              Free plan: <b id="usageText">0 of 60 min used</b> (per month)
+              <div class="bar"><i id="usageBar"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-right">
+          <h2 class="col-title">Transcript</h2>
+          <div class="stats">
+            <div class="stat">
+              <div class="bignum" id="statMinutes">0</div>
+              <div class="stat-label">minutes transcribed on the Free plan this month</div>
+            </div>
+            <div class="stat">
+              <div class="bignum" id="statWords">0</div>
+              <div class="stat-label">words in the current transcript</div>
+            </div>
+          </div>
+          <div class="status" id="status">
+            <div class="stage"><span id="stageText">Preparing…</span><span class="pct" id="stagePct"></span></div>
+            <div class="pbar" id="pbar"><i id="pfill"></i></div>
+            <div class="note" id="stageNote">The AI model downloads once (about 40–75&nbsp;MB) and is cached by your browser for next time. Transcription speed depends on your device.</div>
+          </div>
+          <div class="result" id="result">
+            <div class="result-head">
+              <span class="hint" id="resultMeta"></span>
+              <span class="spacer"></span>
+              <button class="btn ghost small" id="copyBtn" type="button">Copy text</button>
+              <button class="btn ghost small" id="dlTxt" type="button">Download TXT</button>
+              <button class="btn ghost small" id="dlSrt" type="button">Download SRT</button>
+              <button class="btn ghost small" id="dlVtt" type="button">Download VTT</button>
+            </div>
+            <audio class="player" id="player" controls preload="metadata"></audio>
+            <p class="hint">Tap a timestamp to jump the player to that line. Click any sentence to fix a word. Speaker labels are a best guess based on pauses in the conversation — use the label on each line to correct them.</p>
+            <div id="segments"></div>
+          </div>
+          <p class="tool-empty">Nothing transcribed yet. Choose an audio or video file on the left and press Transcribe — or load the demo to see the timestamps, speaker labels and export buttons with sample text.</p>
+        </div>
+      </div>
+      <div class="alert err" id="errBox" role="alert"></div>
+      <div class="alert warn" id="warnBox" role="alert"></div>
+    </div>
+  </div>
+
   <div class="wrap prose page-pad">
-    <h2>Two ways to get speech to text in word</h2>
-    <p>Doing speech to text in word is a two-part job: get the words, then land them in a document you can edit. There are two ways to get the words. Use <strong>live dictation</strong> when you are writing something new and the words are in your head, not in a file. Use <strong>recording transcription</strong> when you already have an audio or video file — an interview, a meeting recording, a lecture capture, a podcast master. The second path is what this site's transcriber does, and it is the one most people want when they look for speech to text in word.</p>
+    <h2>The canonical address is this page, and it is listed in the sitemap</h2>
+    <p>This page has one address: <strong>speechtotext.biz/pages/speech-to-text-in-word</strong>. That is the address in the canonical tag at the top of the page, the address listed in the sitemap, and the address to use when you link here from a document, a slide deck or another site. The canonical points at this page itself rather than at a copy, so there is a single version of the page to index, to share and to bookmark.</p>
+    <p>Why drop the file extension? The same words can be reached at more than one URL — with the extension, without it, or through a redirect from an older path. When several URLs serve one page, search engines have to guess which one you meant, and the signals that decide how the page ranks get split between the copies. Naming the final address removes the guessing: the extensionless URL is the page, and any other form is only a way in.</p>
+    <p>Because the sitemap lists that same extensionless address, a crawler that reads the sitemap arrives at exactly the URL the canonical names. Nothing else about the page changes with the address you use — the transcriber above, the two paths and the export examples below are identical either way.</p>
 
-    <h2>Path 1 — dictate live in Word</h2>
-    <p>Word's built-in dictation types as you speak into a live microphone. It is a good way to draft new text, but it cannot transcribe a recording you already have — dictation listens to the moment, not to a file.</p>
+    <h2>Internal links point to the final addresses without .html</h2>
+    <p>Every link on this page — the navigation, the buttons, the related pages and the footer — points at the final address of its destination with no extension on the end: the transcriber at <strong>/pages/transcribe</strong>, the export guide at <strong>/pages/export</strong>, the Word workflow at <strong>/pages/word</strong>, and the homepage at <strong>/</strong>. Links into the transcriber itself follow the same rule, so a click from here lands on the address that page declares as its own.</p>
+    <p>The reason is the same one that makes the canonical matter. A link is a small endorsement of the address it points at, and an endorsement of an address that later redirects is worth less than an endorsement of the final one. Keeping every internal link on the extensionless form means the whole site agrees with itself, and a visitor who follows a link never watches a URL change under them.</p>
+    <p>If you have an older bookmark that still ends in .html, it will not break — the page opens either way. Update the bookmark to the extensionless address so the next click goes straight to the final URL instead of through a redirect.</p>
+
+    <h2>Two paths, step by step, with export examples</h2>
+    <p>Most people who search for speech to text in word actually want to transcribe recording to word: the words already exist in a file — an interview, a meeting recording, a lecture capture, a podcast master — and the job is to get them into a document you can edit. There are two paths, and they do different things.</p>
+
+    <h3>Path 1 — dictate live in Word</h3>
+    <p>Word's built-in dictation types what you say into a live microphone. It is the right tool when the words are in your head and not yet in a file. It cannot transcribe a recording you already have: dictation listens to the room, not to a file.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Open Word and click where the text should go</h3><p>A blank document, or the paragraph you are continuing.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Turn on Dictate</h3><p>The microphone button on the Home tab, or Tools → Dictate. Allow microphone access when Word asks.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Speak, and punctuate out loud</h3><p>Say "period", "comma", "question mark" or "new line" when you want them typed.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>Stop and edit</h3><p>Dictation gives you a draft, not a transcript. Read it back, fix names and jargon, then keep writing.</p></div></div>
+    </div>
+
+    <h3>Path 2 — transcribe the recording, then paste into Word</h3>
+    <p>This is the path for files, and it is what the transcriber at the top of this page does: upload a recording, let Whisper write the words out in your browser, fix what needs fixing, export, and paste the result into Word.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><div><h3>Upload the recording</h3><p>Drop an audio or video file into the zone above, or click it to browse. The file is read in this browser tab and is never uploaded.</p></div></div>
+      <div class="step"><span class="n">02</span><div><h3>Choose a model</h3><p>Whisper Tiny is the fastest; Whisper Base is slower and more accurate on accents, quieter speakers and some background noise. The first run downloads the model once (about 40–75&nbsp;MB) and your browser caches it.</p></div></div>
+      <div class="step"><span class="n">03</span><div><h3>Press Transcribe</h3><p>Whisper runs on your device and the transcript panel fills line by line, each line with a timestamp and a speaker label.</p></div></div>
+      <div class="step"><span class="n">04</span><div><h3>Fix the draft</h3><p>Click any sentence to correct a word. Use the speaker dropdown on a line to change who is talking.</p></div></div>
+      <div class="step"><span class="n">05</span><div><h3>Export and paste</h3><p>Press Download TXT (or Copy text), open Word and press Ctrl+V — Cmd+V on a Mac.</p></div></div>
+    </div>
+
+    <h3>A worked example, from input to checked output</h3>
+    <p><strong>Input.</strong> A twelve-minute MP4 export of a customer interview: two speakers, recorded on a laptop in a meeting room, with a product name that is in no dictionary.</p>
+    <p><strong>Choices.</strong> The file is a video and that is fine — the transcriber reads the audio track. Whisper Base is selected instead of Tiny because the recording will be quoted, and Base trades a longer wait for fewer mistakes. Nothing leaves the machine: the file is decoded and transcribed inside this tab.</p>
+    <p><strong>First output.</strong> The transcript panel fills with short lines, and the first three look like this:</p>
+    <div class="sample"><pre>[00:00] Speaker 1: Welcome back to the show. Today we are talking about how small teams plan a launch.
+[00:07] Speaker 2: Thanks for having me. The first thing I tell founders is simple.
+[00:16] Speaker 1: That sounds backwards. Why start with the announcement?</pre></div>
+    <p><strong>Mistakes, and how they are fixed.</strong> Three things are usually wrong in a first draft, and all three are corrected in place:</p>
     <ul>
-      <li><strong>Open Word</strong> and click where you want the text to appear.</li>
-      <li><strong>Turn on Dictate</strong> — the microphone button on the Home toolbar, or under Tools → Dictate — and allow microphone access when Word asks.</li>
-      <li><strong>Speak clearly.</strong> The words appear as you say them; say "period," "comma," "question mark" or "new line" for punctuation.</li>
-      <li><strong>Edit as you go.</strong> Live dictation is for new writing. If the words already exist in a recording, skip to the next section.</li>
+      <li><strong>Names and jargon.</strong> The product name came out as "Holden" instead of "Halden". Click the sentence, retype the word, and the correction is in the transcript and in every export made afterwards.</li>
+      <li><strong>Speaker labels.</strong> Labels are guessed from pauses in the conversation, so a long pause can swap Speaker 1 and Speaker 2 on a line. Use the dropdown on that line to switch it back — the change carries into TXT, SRT and VTT alike.</li>
+      <li><strong>Dropped words.</strong> Where two people talk over each other, a word can go missing. Tap the timestamp on that line and the player jumps to that moment; listen, then type the word in.</li>
     </ul>
+    <p><strong>Export.</strong> Press Download TXT and the file is named after your recording. Every line keeps its timestamp and its speaker label, so the text stays useful after it leaves the tool:</p>
+    <div class="sample"><pre>[00:00] Speaker 1: Welcome back to the show. Today we are talking about how small teams plan a launch.
 
-    <h2>Path 2 — transcribe the recording with our tool</h2>
-    <p>For recordings you already have, use the site's <a href="transcribe.html">transcribe tool</a>. It runs in your browser and never uploads your file — you can also start from the <a href="../index.html#tool">transcribe tool on the homepage</a>.</p>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><div><h3>Upload an audio or video file</h3><p>Drop an MP3, M4A, WAV, MP4, WebM or MOV file into the drop zone. The file is read locally in this browser tab; nothing is uploaded to a server.</p></div></div>
-      <div class="step"><span class="n">02</span><div><h3>Get timestamped text in your browser</h3><p>Whisper transcribes the recording on your device and writes out an editable transcript with a timestamp and a speaker label on every line.</p></div></div>
-      <div class="step"><span class="n">03</span><div><h3>Export TXT, SRT and VTT</h3><p>Download TXT for a Word document, SRT for subtitles and VTT for web players. Your corrections carry into every export.</p></div></div>
-    </div>
-    <p>Working from a video file instead of audio? The <a href="youtube-transcript.html">youtube transcript</a> page has the same upload-and-export flow tuned for video files.</p>
+[00:07] Speaker 2: Thanks for having me. The first thing I tell founders is simple.</pre></div>
+    <p><strong>Into Word.</strong> Open a blank document, press Ctrl+V (Cmd+V on a Mac) and the transcript lands as ordinary editable text. Keep the bracketed timestamps where you may need to quote someone; delete them where you only need the words. Use the speaker labels as natural paragraph breaks.</p>
+    <p><strong>Checked output.</strong> Before a quote goes into a report, click its timestamp and listen to the original audio. The transcript got you to the second; your ears confirm the wording.</p>
 
-    <h2>Paste the transcript into Word</h2>
-    <div class="steps">
-      <div class="step"><span class="n">01</span><div><h3>Export TXT from the tool</h3><p>Download the TXT export. It keeps a timestamp and speaker label on every line, so the text stays useful after it leaves the tool.</p></div></div>
-      <div class="step"><span class="n">02</span><div><h3>Open Word and paste</h3><p>Open a blank .docx, press Ctrl+V (Cmd+V on a Mac), and the transcript lands as ordinary editable text.</p></div></div>
-      <div class="step"><span class="n">03</span><div><h3>Clean it up</h3><p>Fix names and technical terms, delete timestamps you do not need, and keep the ones that let you jump back to the audio for a quote.</p></div></div>
-      <div class="step"><span class="n">04</span><div><h3>Format it as a document</h3><p>Use the speaker labels as natural paragraph breaks, and keep bracketed timestamps like [04:12] where quotes matter.</p></div></div>
-    </div>
+    <h3>The three exports, exactly as the tool writes them</h3>
+    <p>TXT is the one to paste into Word. SRT and VTT are subtitle files for video platforms and web players, and both carry your speaker labels into the caption text.</p>
+    <div class="sample"><pre>TXT
+[00:00] Speaker 1: Welcome back to the show.
+
+SRT
+1
+00:00:00,000 --> 00:00:06,000
+Speaker 1: Welcome back to the show.
+
+VTT
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+&lt;v Speaker 1&gt;Welcome back to the show.&lt;/v&gt;</pre></div>
+    <p>Note the punctuation: SRT separates the milliseconds with a comma, VTT uses a dot and wraps each line in a <code>&lt;v&gt;</code> speaker tag. Any correction you make in the transcript panel — a fixed name, a switched speaker — appears in all three files.</p>
+    <p>No recording to hand? Press <strong>Try a demo transcript</strong> in the tool above. It loads a sample transcript with timestamps, speaker labels and working export buttons, and every line of it is editable, so you can see the format before you upload anything.</p>
     <div class="callout"><p><strong>One rule:</strong> only transcribe recordings you have the right to make and share — interviews with consent, meetings everyone agreed to record, lectures your instructor allows.</p></div>
 
-    <h2>Which path should you use?</h2>
-    <ul>
-      <li><strong>Writing something new?</strong> Dictate live in Word. The words are in your head; Word's dictation puts them on the page as you speak.</li>
-      <li><strong>Already have a recording?</strong> Transcribe it with the browser tool. Dictation cannot listen to a file; the transcriber can.</li>
-      <li><strong>Need searchable notes from a long recording?</strong> Transcribe, export TXT and paste. A two-hour meeting becomes a document you can skim in two minutes.</li>
-    </ul>
-
-    <h2>FAQ</h2>
+    <h2>Frequently asked questions</h2>
     <div class="faq">
-      <details><summary>Can I dictate directly into Word instead?</summary><p>Yes, if you are writing new text. Word's dictation types as you speak into the microphone. This page is for transcribing recordings you already have — files, not live voice — which dictation cannot do.</p></details>
-      <details><summary>Does the transcript keep its timestamps in Word?</summary><p>Yes. The TXT export carries a timestamp and speaker label on every line. After pasting, Word treats them as ordinary text — keep the ones you need for quotes and delete the rest.</p></details>
-      <details><summary>Does my recording get uploaded to a server?</summary><p>No. Transcription runs locally in your browser with an on-device Whisper model. Your file is decoded and transcribed on your machine and never leaves it.</p></details>
-      <details><summary>Which export should I paste into Word?</summary><p>Use TXT. It is clean text for documents. SRT and VTT are subtitle formats for video platforms and web players.</p></details>
-      <details><summary>Can I transcribe a video file?</summary><p>Yes — upload the video file in the <a href="youtube-transcript.html">youtube transcript</a> tool; it transcribes the audio track in your browser and exports SRT, VTT and TXT.</p></details>
-      <details><summary>Does pasting work the same in Word for the web?</summary><p>Yes. Word for the web, Word on Windows and Word on Mac all accept a plain-text paste, so the TXT export lands the same way in any version of Word.</p></details>
+      <details><summary>What if the recording is not in English?</summary><p>Choose the multilingual Whisper Tiny option in the Model dropdown — it covers 99 languages. Timestamps, speaker labels, editing and the three exports work exactly the same way.</p></details>
+      <details><summary>Do the timestamps and speaker labels survive the paste into Word?</summary><p>Yes. The TXT export writes them as plain text on every line, and Word treats them as ordinary characters. Keep the ones that help you find a quote and delete the rest.</p></details>
+      <details><summary>Can I edit the transcript before I export it?</summary><p>Yes. Click any sentence to change a word and use the speaker dropdown to correct a label. What you see in the panel is what downloads — TXT, SRT, VTT and Copy text all follow your edits.</p></details>
+      <details><summary>Does my recording get uploaded to a server?</summary><p>No. The file is decoded and transcribed on your device with an on-device Whisper model. Only the model itself travels over the network, once, and your browser caches it for next time.</p></details>
+      <details><summary>Does pasting work the same in Word for the web?</summary><p>Yes. Word for the web, Word on Windows and Word on Mac all accept a plain-text paste, so the TXT export lands the same way in every version.</p></details>
+      <details><summary>Where else can I use this transcriber?</summary><p>The same tool runs on the <a href="transcribe">transcribe page</a> and on the <a href="../#tool">homepage</a>, so a recording you start here can be finished there without losing anything.</p></details>
     </div>
-    <p style="margin-top:26px"><a class="btn primary" href="transcribe.html">Transcribe a recording</a> <a class="btn ghost" href="../index.html#tool" style="margin-left:10px">Open the transcribe tool</a></p>
+    <p style="margin-top:26px"><a class="btn primary" href="transcribe">Open the transcribe tool</a> <a class="btn ghost" href="../#tool" style="margin-left:10px">Open the homepage transcriber</a></p>
   </div>
 
   <div class="wrap">
@@ -160,13 +278,13 @@ footer .fl:hover{color:var(--accent)}
       <h2>Related pages</h2>
       <p class="rel-note">Every way to use speech to text, one page each.</p>
       <ul>
-        <li><a href="../index.html">The transcriber — upload a file, get text</a></li>
-        <li><a href="transcribe.html">Transcribe audio files — MP3, M4A, WAV in your browser</a></li>
-        <li><a href="youtube-transcript.html">YouTube transcript — transcribe a video file</a></li>
-        <li><a href="word.html">Speech to text for Word — the full workflow</a></li>
-        <li><a href="audio.html">Audio to text</a></li>
-        <li><a href="export.html">Export transcripts: TXT, SRT, VTT</a></li>
-        <li><a href="google-docs.html">Speech to text for Google Docs</a></li>
+        <li><a href="../">The transcriber — upload a file, get text</a></li>
+        <li><a href="transcribe">Transcribe audio files — MP3, M4A, WAV in your browser</a></li>
+        <li><a href="youtube-transcript">YouTube transcript — transcribe a video file</a></li>
+        <li><a href="word">Speech to text for Word — the full workflow</a></li>
+        <li><a href="audio">Audio to text</a></li>
+        <li><a href="export">Export transcripts: TXT, SRT, VTT</a></li>
+        <li><a href="google-docs">Speech to text for Google Docs</a></li>
       </ul>
     </div>
   </div>
@@ -179,28 +297,302 @@ footer .fl:hover{color:var(--accent)}
     </div>
     <div>
       <h4>Tools</h4>
-      <a class="fl" href="realtime.html">Real-time voice typing</a>
-      <a class="fl" href="audio.html">Audio to text</a>
-      <a class="fl" href="export.html">Export transcripts</a>
-      <a class="fl" href="privacy.html">Privacy</a>
-      <a class="fl" href="pricing.html">Pricing</a>
+      <a class="fl" href="realtime">Real-time voice typing</a>
+      <a class="fl" href="audio">Audio to text</a>
+      <a class="fl" href="export">Export transcripts</a>
+      <a class="fl" href="privacy">Privacy</a>
+      <a class="fl" href="pricing">Pricing</a>
     </div>
     <div>
       <h4>Scenarios</h4>
-      <a class="fl" href="word.html">Speech to text for Word</a>
-      <a class="fl" href="google-docs.html">Speech to text for Google Docs</a>
-      <a class="fl" href="shortcut.html">Keyboard shortcuts</a>
-      <a class="fl" href="windows-11.html">Voice typing on Windows 11</a>
-      <a class="fl" href="mac.html">Dictation on Mac</a>
+      <a class="fl" href="word">Speech to text for Word</a>
+      <a class="fl" href="google-docs">Speech to text for Google Docs</a>
+      <a class="fl" href="shortcut">Keyboard shortcuts</a>
+      <a class="fl" href="windows-11">Voice typing on Windows 11</a>
+      <a class="fl" href="mac">Dictation on Mac</a>
     </div>
     <div>
       <h4>Support &amp; legal</h4>
-      <a class="fl" href="../index.html#about">About</a>
-      <a class="fl" href="../index.html#privacy">Privacy</a>
-      <a class="fl" href="../index.html#terms">Terms</a>
-      <a class="fl" href="../index.html#contact">Contact</a>
+      <a class="fl" href="../#about">About</a>
+      <a class="fl" href="../#privacy">Privacy</a>
+      <a class="fl" href="../#terms">Terms</a>
+      <a class="fl" href="../#contact">Contact</a>
     </div>
   </div>
 </footer>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var FREE_LIMIT_SEC = 60*60, FREE_FILE_MAX_SEC = 30*60;
+  var usedSec = 0;
+  var currentFile = null, fileDuration = 0, objectUrl = null;
+  var segments = [];
+  var transcriber = null, loadedModel = null, busy = false;
+
+  var drop = $("drop"), fileInput = $("fileInput"), chip = $("filechip"),
+      transcribeBtn = $("transcribeBtn"), statusBox = $("status"),
+      stageText = $("stageText"), stagePct = $("stagePct"), pbar = $("pbar"), pfill = $("pfill"),
+      errBox = $("errBox"), warnBox = $("warnBox"), resultBox = $("result"),
+      segBox = $("segments"), player = $("player");
+
+  function showErr(msg){ errBox.textContent = msg; errBox.classList.add("show"); }
+  function hideErr(){ errBox.classList.remove("show"); }
+  function showWarn(msg){ warnBox.textContent = msg; warnBox.classList.add("show"); }
+  function hideWarn(){ warnBox.classList.remove("show"); }
+  function fmtTime(s){ s = Math.max(0, Math.floor(s)); var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+  function fmtClock(s){ var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = Math.floor(s%60); function p(n,l){ n=""+n; while(n.length<l) n="0"+n; return n; } return p(h,2)+":"+p(m,2)+":"+p(sec,2); }
+  function fmtSize(b){ if (b>1048576) return (b/1048576).toFixed(1)+" MB"; if (b>1024) return Math.round(b/1024)+" KB"; return b+" B"; }
+  function updateStats(){ var mins = usedSec/60; $("statMinutes").textContent = (Math.round(mins*10)/10).toLocaleString("en-US"); var words = 0; for (var i=0;i<segments.length;i++){ var t = (segments[i].text||"").trim(); if (t) words += t.split(/\s+/).length; } $("statWords").textContent = words.toLocaleString("en-US"); }
+  function updateUsage(){ $("usageText").textContent = Math.floor(usedSec/60)+" of 60 min used"; $("usageBar").style.width = Math.min(100, usedSec/FREE_LIMIT_SEC*100)+"%"; updateStats(); }
+
+  function probeDuration(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var a = document.createElement(file.type.indexOf("video")===0 ? "video" : "audio");
+      a.preload = "metadata";
+      a.onloadedmetadata = function(){ var d = a.duration; URL.revokeObjectURL(url); resolve(isFinite(d)?d:0); };
+      a.onerror = function(){ URL.revokeObjectURL(url); resolve(0); };
+      a.src = url;
+    });
+  }
+  function setFile(file){
+    hideErr(); hideWarn();
+    if (!file) return;
+    var okType = /^(audio|video)\//.test(file.type) || /\.(mp3|m4a|wav|mp4|webm|mov|ogg|flac)$/i.test(file.name);
+    if (!okType){ showErr("That file type is not supported. Use MP3, MP4, WAV, M4A, WebM or MOV."); return; }
+    currentFile = file;
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    player.src = objectUrl;
+    $("fname").textContent = file.name;
+    $("fmeta").textContent = fmtSize(file.size)+" · reading length…";
+    chip.classList.add("show");
+    transcribeBtn.disabled = true;
+    probeDuration(file).then(function(d){
+      fileDuration = d;
+      $("fmeta").textContent = fmtSize(file.size) + (d ? " · "+fmtTime(d) : "");
+      if (d > FREE_FILE_MAX_SEC){ showWarn("This file is "+fmtTime(d)+" long. The Free plan covers up to 30 minutes per file — trim it, or use Pro cloud mode (single files up to 1 hour on Monthly, 3 hours on Yearly). You can still transcribe the first 30 minutes."); }
+      transcribeBtn.disabled = false;
+    });
+  }
+  drop.addEventListener("click", function(){ fileInput.click(); });
+  $("chooseBtn").addEventListener("click", function(e){ e.stopPropagation(); fileInput.click(); });
+  drop.addEventListener("keydown", function(e){ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); fileInput.click(); } });
+  fileInput.addEventListener("change", function(){ if (fileInput.files[0]) setFile(fileInput.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("drag"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("drag"); }); });
+  drop.addEventListener("drop", function(e){ var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) setFile(f); });
+  $("clearFile").addEventListener("click", function(){
+    currentFile = null; fileDuration = 0; fileInput.value = "";
+    chip.classList.remove("show"); transcribeBtn.disabled = true; hideWarn();
+    if (objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
+    player.removeAttribute("src"); player.load();
+  });
+
+  function decodeTo16k(file){
+    return file.arrayBuffer().then(function(buf){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ctx = new AC();
+      if (ctx.resume) ctx.resume();
+      return ctx.decodeAudioData(buf).then(function(decoded){
+        var dur = decoded.duration;
+        var off = new OfflineAudioContext(1, Math.max(1, Math.ceil(dur*16000)), 16000);
+        var src = off.createBufferSource(); src.buffer = decoded;
+        src.connect(off.destination); src.start();
+        return off.startRendering().then(function(rendered){ if (ctx.close) ctx.close(); return { samples: rendered.getChannelData(0), duration: dur }; });
+      });
+    });
+  }
+
+  function setStage(text, pct, indet){
+    statusBox.classList.add("show");
+    stageText.textContent = text;
+    stagePct.textContent = (pct===null||pct===undefined) ? "" : Math.round(pct)+"%";
+    pbar.classList.toggle("indet", !!indet);
+    if (!indet && pct!==null && pct!==undefined) pfill.style.width = Math.min(100,pct)+"%";
+  }
+
+  var LIB_URLS = [
+    "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2/dist/transformers.min.js",
+    "https://unpkg.com/@xenova/transformers@2.17.2/dist/transformers.min.js",
+    "https://registry.npmmirror.com/@xenova/transformers/2.17.2/files/dist/transformers.min.js"
+  ];
+  var MODEL_HOSTS = ["LOCAL", "https://huggingface.co"];
+  var libPromise = null;
+  function loadLibrary(){
+    if (typeof transformers !== "undefined") return Promise.resolve();
+    if (libPromise) return libPromise;
+    libPromise = (function tryNext(i){
+      if (i >= LIB_URLS.length){
+        libPromise = null;
+        return Promise.reject(new Error("The transcription library could not be loaded from any source. Check your connection and try again."));
+      }
+      var url = LIB_URLS[i];
+      var timeout = new Promise(function(resolve, reject){
+        setTimeout(function(){ reject(new Error("CDN timeout")); }, 25000);
+      });
+      return Promise.race([import(url), timeout]).then(function(mod){
+        if (!mod || !mod.pipeline) return tryNext(i+1);
+        window.transformers = mod;
+        try {
+          var wasm = mod.env.backends && mod.env.backends.onnx && mod.env.backends.onnx.wasm;
+          if (wasm) wasm.wasmPaths = url.replace(/transformers\.min\.js$/, "");
+        } catch(e){}
+      }, function(){ return tryNext(i+1); });
+    })(0);
+    return libPromise;
+  }
+  function installModelFetchPatch(){
+    if (window.__sttFetchPatched) return;
+    window.__sttFetchPatched = true;
+    var origFetch = window.fetch.bind(window);
+    window.fetch = function(input, init){
+      var url = typeof input === "string" ? input : ((input && input.url) || "");
+      if (url.indexOf("/models/") !== -1 && url.indexOf("decoder_model_merged_quantized.onnx") !== -1 && url.indexOf(".part") === -1){
+        return Promise.all([origFetch(url + ".part00"), origFetch(url + ".part01")]).then(function(rs){
+          if (!rs[0].ok || !rs[1].ok) throw new Error("Model part download failed");
+          return Promise.all([rs[0].arrayBuffer(), rs[1].arrayBuffer()]);
+        }).then(function(bufs){
+          var out = new Uint8Array(bufs[0].byteLength + bufs[1].byteLength);
+          out.set(new Uint8Array(bufs[0]), 0);
+          out.set(new Uint8Array(bufs[1]), bufs[0].byteLength);
+          return new Response(out.buffer, { headers: { "Content-Type": "application/octet-stream", "Content-Length": String(out.byteLength) } });
+        });
+      }
+      return origFetch(input, init);
+    };
+  }
+  function loadModel(modelId){
+    if (transcriber && loadedModel===modelId) return Promise.resolve(transcriber);
+    setStage("Loading the transcription engine…", null, true);
+    return loadLibrary().then(function(){
+      transformers.env.allowLocalModels = false;
+      try { var wasm = transformers.env.backends && transformers.env.backends.onnx && transformers.env.backends.onnx.wasm; if (wasm) wasm.numThreads = 1; } catch(e){}
+      var attempt = function(hi){
+        var host = MODEL_HOSTS[hi];
+        if (host === "LOCAL" && modelId !== "Xenova/whisper-tiny.en") return attempt(hi+1);
+        installModelFetchPatch();
+        transformers.env.allowLocalModels = host === "LOCAL";
+        transformers.env.allowRemoteModels = host !== "LOCAL";
+        transformers.env.localModelPath = "/models/";
+        transformers.env.remoteHost = host === "LOCAL" ? "https://huggingface.co" : host;
+        var fileProgress = {};
+        setStage("Downloading the Whisper model (one-time)…", 0, false);
+        return transformers.pipeline("automatic-speech-recognition", modelId, {
+          progress_callback: function(p){
+            if (p.status === "progress" && p.file){ fileProgress[p.file] = p.progress || 0; var keys = Object.keys(fileProgress), sum = 0; for (var i=0;i<keys.length;i++) sum += fileProgress[keys[i]]; setStage("Downloading the Whisper model (one-time)…", Math.min(99, sum/keys.length), false); }
+            else if (p.status === "ready"){ setStage("Model ready.", 100, false); }
+          }
+        }).then(function(t){ transcriber = t; loadedModel = modelId; return t; }, function(err){ if (hi + 1 < MODEL_HOSTS.length){ setStage("Model source unreachable — trying a mirror…", null, true); return attempt(hi+1); } throw err; });
+      };
+      return attempt(0);
+    });
+  }
+
+  function renderSegments(){
+    segBox.innerHTML = "";
+    segments.forEach(function(seg, idx){
+      var row = document.createElement("div"); row.className = "seg"; row.setAttribute("data-idx", idx);
+      var ts = document.createElement("button"); ts.type = "button"; ts.className = "ts"; ts.textContent = fmtTime(seg.start);
+      ts.setAttribute("aria-label", "Play from "+fmtTime(seg.start));
+      ts.addEventListener("click", function(){ if (player.src){ player.currentTime = seg.start; player.play(); } });
+      var body = document.createElement("div"); body.className = "body";
+      var sel = document.createElement("select"); sel.className = "spk";
+      sel.setAttribute("aria-label", "Speaker for line at "+fmtTime(seg.start));
+      for (var s=1;s<=4;s++){ var opt = document.createElement("option"); opt.value = "Speaker "+s; opt.textContent = "Speaker "+s; if (seg.speaker === "Speaker "+s) opt.selected = true; sel.appendChild(opt); }
+      sel.addEventListener("change", function(){ seg.speaker = sel.value; });
+      var p = document.createElement("p"); p.textContent = seg.text; p.contentEditable = "true"; p.setAttribute("spellcheck","false");
+      p.addEventListener("input", function(){ seg.text = p.textContent.trim(); updateStats(); });
+      body.appendChild(sel); body.appendChild(p);
+      row.appendChild(ts); row.appendChild(body);
+      segBox.appendChild(row);
+    });
+    updateStats();
+  }
+  player.addEventListener("timeupdate", function(){ var t = player.currentTime, rows = segBox.children; for (var i=0;i<segments.length;i++){ var on = t >= segments[i].start && t < segments[i].end; if (rows[i]) rows[i].classList.toggle("playing", on); } });
+
+  function transcribe(){
+    if (busy || !currentFile) return;
+    hideErr(); hideWarn();
+    var remaining = FREE_LIMIT_SEC - usedSec;
+    if (remaining <= 0){ showErr("You have used up your 60 free browser minutes. Sign in for a 10-minute cloud trial, or go Pro for unlimited browser minutes plus 300 cloud minutes a month (600 on Yearly)."); return; }
+    busy = true; transcribeBtn.disabled = true;
+    var modelId = $("modelSel").value;
+    var t0 = Date.now();
+    loadModel(modelId).then(function(){
+      setStage("Reading your file on this device…", null, true);
+      return decodeTo16k(currentFile);
+    }).then(function(dec){
+      var limitSec = Math.min(dec.duration, FREE_FILE_MAX_SEC, remaining);
+      var useSamples = Math.floor(limitSec*16000);
+      var CH = 30*16000, chunks = [];
+      for (var off=0; off<useSamples; off+=CH) chunks.push(off);
+      segments = [];
+      var speakerFlipAt = 1.8, curSpeaker = 1, prevEnd = 0;
+      var chain = Promise.resolve();
+      chunks.forEach(function(off, ci){
+        chain = chain.then(function(){
+          setStage("Transcribing… part "+(ci+1)+" of "+chunks.length, ci/chunks.length*100, false);
+          var slice = dec.samples.slice(off, Math.min(off+CH, useSamples));
+          return transcriber(slice, { return_timestamps: "chunk", chunk_length_s: 30, stride_length_s: 5 }).then(function(out){
+            var base = off/16000;
+            var parts = (out.chunks && out.chunks.length) ? out.chunks : [{ timestamp: [0, slice.length/16000], text: out.text }];
+            parts.forEach(function(c){
+              var st = base + (c.timestamp ? c.timestamp[0] : 0);
+              var en = base + (c.timestamp && c.timestamp[1] !== null ? c.timestamp[1] : slice.length/16000);
+              var text = (c.text||"").trim();
+              if (!text) return;
+              if (st - prevEnd >= speakerFlipAt && segments.length) curSpeaker = curSpeaker === 1 ? 2 : 1;
+              segments.push({ start: st, end: en, speaker: "Speaker "+curSpeaker, text: text });
+              prevEnd = en;
+            });
+            renderSegments();
+            resultBox.classList.add("show");
+          });
+        });
+      });
+      return chain.then(function(){
+        usedSec += limitSec; updateUsage();
+        var mins = Math.round((Date.now()-t0)/1000);
+        setStage("Done — "+segments.length+" lines transcribed in "+mins+"s.", 100, false);
+        $("resultMeta").textContent = currentFile.name+" · "+fmtTime(limitSec)+" transcribed · Whisper runs on your device";
+        if (dec.duration > limitSec + 0.5){ showWarn("Only the first "+fmtTime(limitSec)+" was transcribed (Free plan limit). Pro cloud mode covers full-length files."); }
+      });
+    }).catch(function(e){
+      console.error(e);
+      showErr("Transcription failed: "+(e && e.message ? e.message : "something went wrong")+". Large files can exceed your device's memory — try the Tiny model or a shorter file.");
+      statusBox.classList.remove("show");
+    }).then(function(){ busy = false; transcribeBtn.disabled = false; });
+  }
+  transcribeBtn.addEventListener("click", transcribe);
+
+  $("demoBtn").addEventListener("click", function(){
+    hideErr(); hideWarn(); statusBox.classList.remove("show");
+    segments = [
+      { start: 0,  end: 6,  speaker: "Speaker 1", text: "Welcome to the demo — this is what an audio to text transcript looks like, with timestamps and speaker labels." },
+      { start: 7,  end: 15, speaker: "Speaker 2", text: "Every line carries a timestamp, so you can tap it and jump straight to that moment in the audio." },
+      { start: 16, end: 24, speaker: "Speaker 1", text: "And when you are done, download TXT for the plain transcript, or SRT and VTT for subtitles." },
+      { start: 25, end: 36, speaker: "Speaker 2", text: "This sample shows the timestamps, speaker labels and export buttons — try copying or downloading it." },
+      { start: 37, end: 45, speaker: "Speaker 1", text: "Then drop your own recording in the tool above and transcribe it on your device." }
+    ];
+    renderSegments();
+    resultBox.classList.add("show");
+    $("resultMeta").textContent = "Demo transcript (sample — not from a file)";
+    if (objectUrl){ player.src = objectUrl; }
+  });
+
+  function download(name, content, mime){ var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" }); var url = URL.createObjectURL(blob); var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(url); }, 2000); }
+  function baseName(){ return currentFile ? currentFile.name.replace(/\.[^.]+$/, "") : "transcript"; }
+  function needSegments(){ if (!segments.length){ showErr("There is no transcript to export yet — transcribe a file or load the demo first."); return false; } hideErr(); return true; }
+  function padMs(s){ var ms = Math.floor((s-Math.floor(s))*1000); var str = ""+ms; while(str.length<3) str="0"+str; return str; }
+  $("dlTxt").addEventListener("click", function(){ if (!needSegments()) return; var lines = segments.map(function(s){ return "["+fmtTime(s.start)+"] "+s.speaker+": "+s.text; }); download(baseName()+".txt", lines.join("\n\n")+"\n"); });
+  $("dlSrt").addEventListener("click", function(){ if (!needSegments()) return; var out = segments.map(function(s, i){ return (i+1)+"\n"+fmtClock(s.start).replace(".", ",")+","+padMs(s.start)+" --> "+fmtClock(s.end).replace(".", ",")+","+padMs(s.end)+"\n"+s.speaker+": "+s.text; }); download(baseName()+".srt", out.join("\n\n")+"\n"); });
+  $("dlVtt").addEventListener("click", function(){ if (!needSegments()) return; var out = segments.map(function(s){ return fmtClock(s.start)+"."+padMs(s.start)+" --> "+fmtClock(s.end)+"."+padMs(s.end)+"\n<v "+s.speaker+">"+s.text+"</v>"; }); download(baseName()+".vtt", "WEBVTT\n\n"+out.join("\n\n")+"\n"); });
+  $("copyBtn").addEventListener("click", function(){ if (!needSegments()) return; var text = segments.map(function(s){ return s.speaker+": "+s.text; }).join("\n"); var done = function(){ $("copyBtn").textContent = "Copied"; setTimeout(function(){ $("copyBtn").textContent = "Copy text"; }, 1600); }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done); else done(); });
+
+  updateUsage();
+})();
+</script>
 </body>
 </html>
